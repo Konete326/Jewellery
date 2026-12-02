@@ -94,8 +94,8 @@ export function AuthPage() {
                   {(user.name || user.email || "U").charAt(0).toUpperCase()}
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <h2 className="font-serif text-lg font-semibold text-foreground truncate">{user.name || "Customer"}</h2>
-                  <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                  <h2 className="font-serif text-lg font-semibold leading-snug text-foreground break-words">{user.name || "Customer"}</h2>
+                  <p className="text-xs text-muted-foreground break-all">{user.email}</p>
                 </div>
               </div>
 

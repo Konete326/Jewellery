@@ -59,8 +59,8 @@ export function RecentClientele({ users = [], loading = false }) {
                     <PatronMonogram name={client.name} size="size-8" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-medium text-xs text-foreground truncate line-clamp-1" title={client.name}>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-medium text-xs text-foreground break-words" title={client.name}>
                         {client.name || 'Anonymous Collector'}
                       </span>
                       {isAdmin && (
@@ -69,7 +69,7 @@ export function RecentClientele({ users = [], loading = false }) {
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-muted-foreground truncate" title={client.email}>
+                    <p className="text-[11px] text-muted-foreground break-all" title={client.email}>
                       {client.email}
                     </p>
                   </div>

@@ -381,10 +381,10 @@ export function ReviewsAdminView() {
                           alt={rev.masterpieceTitle || 'Piece'}
                         />
                         <div className="min-w-0">
-                          <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground block truncate">
+                          <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground block">
                             {rev.masterpieceCategory || 'Jewellery'}
                           </span>
-                          <span className="text-xs font-semibold text-foreground truncate block">
+                          <span className="text-xs font-semibold text-foreground leading-snug line-clamp-2 block">
                             {rev.masterpieceTitle || 'Untitled Masterpiece'}
                           </span>
                         </div>
@@ -393,7 +393,7 @@ export function ReviewsAdminView() {
                       {rev.masterpieceId && (
                         <Link
                           to={`/product/${rev.masterpieceId}`}
-                          className="text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-muted transition-colors cursor-pointer shrink-0"
+                          className="text-muted-foreground hover:text-foreground p-1.5 rounded-md hover:bg-muted transition-none cursor-pointer shrink-0"
                           title="View live piece on storefront"
                         >
                           <ExternalLink className="size-3.5" />
@@ -401,14 +401,14 @@ export function ReviewsAdminView() {
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <PatronMonogram name={rev.userName} size="size-7" />
                         <div className="min-w-0">
-                          <span className="text-xs font-medium text-foreground block truncate">
+                          <span className="text-xs font-medium text-foreground block break-words">
                             {rev.userName || 'Valued Patron'}
                           </span>
-                          <span className="text-[11px] text-muted-foreground font-mono block truncate">
+                          <span className="text-[11px] text-muted-foreground font-mono block break-all">
                             {rev.userEmail || 'In-store patron'}
                           </span>
                         </div>

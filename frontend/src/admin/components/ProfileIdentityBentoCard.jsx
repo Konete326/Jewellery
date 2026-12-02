@@ -58,15 +58,15 @@ export function ProfileIdentityBentoCard({
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-sm font-semibold text-foreground truncate">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-serif text-sm font-semibold text-foreground break-words">
                 {formData.name || 'Khalil & Sons Jewellers'}
               </span>
               <span className="text-[9px] font-mono text-muted-foreground px-1.5 py-0.2 rounded bg-muted border border-border/60 shrink-0">
                 Official Monogram
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground truncate font-light">
+            <p className="text-[11px] text-muted-foreground font-light">
               Master goldsmithing registered in Murshid Sunaar Tower, Saddar.
             </p>
           </div>

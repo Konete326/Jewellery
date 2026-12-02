@@ -32,7 +32,7 @@ export function GalleryProductCard({ item, onEdit, onDelete }) {
 
       <div className="p-3.5 flex flex-col flex-1 justify-between gap-3">
         <div>
-          <h4 className="font-serif text-sm sm:text-base font-semibold text-foreground line-clamp-1">
+          <h4 className="font-serif text-sm sm:text-base font-semibold text-foreground leading-snug line-clamp-2">
             {item.title}
           </h4>
           {item.description ? (

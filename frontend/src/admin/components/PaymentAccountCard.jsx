@@ -37,7 +37,7 @@ export function PaymentAccountCard({
       } ${!account.isActive ? 'opacity-65' : ''}`}
     >
       <div>
-        <div className="flex items-center justify-between gap-3 mb-4 pb-3.5 border-b border-border/60">
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-4 pb-3.5 border-b border-border/60">
           <div className="flex items-center gap-3 min-w-0">
             <BankLogo
               name={account.bankName}
@@ -46,7 +46,7 @@ export function PaymentAccountCard({
               className="size-9 rounded-md shrink-0"
             />
             <div className="min-w-0">
-              <h4 className="font-serif text-base font-semibold text-foreground tracking-tight truncate">
+              <h4 className="font-serif text-base font-semibold text-foreground tracking-tight leading-snug break-words">
                 {account.bankName}
               </h4>
               <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block">
@@ -105,7 +105,7 @@ export function PaymentAccountCard({
                     ? 'Wallet Number'
                     : 'Account Number'}
                 </span>
-                <span className="font-mono text-xs sm:text-sm font-semibold text-foreground truncate block">
+                <span className="font-mono text-xs sm:text-sm font-semibold text-foreground break-all block tabular-nums">
                   {account.accountNumber}
                 </span>
               </div>
@@ -140,7 +140,7 @@ export function PaymentAccountCard({
                 <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
                   IBAN Number
                 </span>
-                <span className="font-mono text-xs sm:text-sm font-semibold text-foreground truncate block uppercase tracking-wide">
+                <span className="font-mono text-xs sm:text-sm font-semibold text-foreground break-all block uppercase tracking-wide tabular-nums">
                   {formattedIban}
                 </span>
               </div>

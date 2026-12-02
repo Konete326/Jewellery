@@ -43,7 +43,7 @@ export function CheckoutOrderSummary({
                 />
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-serif text-xs font-semibold text-foreground line-clamp-1">
+                    <p className="font-serif text-xs font-semibold leading-snug text-foreground break-words">
                       {item.title}
                     </p>
                     {onRemove && (
@@ -90,7 +90,7 @@ export function CheckoutOrderSummary({
                         </button>
                       )}
                     </div>
-                    <span className="font-serif text-xs font-semibold text-foreground">
+                    <span className="font-serif text-xs font-semibold text-foreground whitespace-nowrap tabular-nums">
                       {formatPKR(itemTotal)}
                     </span>
                   </div>

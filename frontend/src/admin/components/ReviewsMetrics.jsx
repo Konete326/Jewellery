@@ -42,16 +42,16 @@ export function ReviewsMetrics({ reviews = [], loading = false }) {
           key={card.title}
           className="p-3.5 rounded-lg border border-border bg-card flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground truncate">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
               {card.title}
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground/70">{card.code}</span>
+            <span className="text-[10px] font-mono text-muted-foreground/70 shrink-0">{card.code}</span>
           </div>
           <span className="text-xl font-serif font-semibold tracking-tight text-foreground tabular-nums block">
             {card.value}
           </span>
-          <p className="text-[11px] text-muted-foreground truncate mt-0.5 tabular-nums">{card.subtext}</p>
+          <p className="text-[11px] text-muted-foreground mt-0.5 tabular-nums">{card.subtext}</p>
         </div>
       ))}
     </div>

@@ -15,13 +15,13 @@ export function TrackOrderSummaryCard({ order }) {
   const minAdvanceRequired = Number(rateLock.minAdvanceRequired) || 0;
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6 shadow-xs space-y-4">
-      <div className="flex items-center justify-between pb-3 border-b border-border/60">
+    <div className="rounded-xl border border-border bg-card p-5 sm:p-6 space-y-4">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-border/60">
         <h4 className="font-serif text-base font-medium text-foreground">
           Payment Summary
         </h4>
         <span
-          className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold border ${
+          className={`px-2 py-0.5 rounded-sm text-[10px] font-mono uppercase tracking-wider font-semibold border whitespace-nowrap ${
             paymentStatus === 'Paid'
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
               : paymentStatus === 'Partial'
@@ -34,34 +34,34 @@ export function TrackOrderSummaryCard({ order }) {
       </div>
 
       <div className="space-y-2 text-xs font-mono">
-        <div className="flex items-center justify-between text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 text-muted-foreground">
           <span>Total Amount:</span>
-          <span className="text-foreground font-medium">{formatPKR(total)}</span>
+          <span className="text-foreground font-medium whitespace-nowrap tabular-nums">{formatPKR(total)}</span>
         </div>
 
         {minAdvanceRequired > 0 && (
-          <div className="flex items-center justify-between text-muted-foreground">
+          <div className="flex items-center justify-between gap-2 text-muted-foreground">
             <span>90% Advance for Rate Lock:</span>
-            <span className="text-foreground">{formatPKR(minAdvanceRequired)}</span>
+            <span className="text-foreground whitespace-nowrap tabular-nums">{formatPKR(minAdvanceRequired)}</span>
           </div>
         )}
 
-        <div className="flex items-center justify-between text-muted-foreground">
+        <div className="flex items-center justify-between gap-2 text-muted-foreground">
           <span>Advance Paid:</span>
-          <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+          <span className="text-emerald-700 dark:text-emerald-400 font-medium whitespace-nowrap tabular-nums">
             {formatPKR(advance)}
           </span>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-border/60 text-sm">
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/60 text-sm">
           <span className="font-serif text-foreground font-medium">Balance Due at Pickup:</span>
-          <span className="font-mono font-bold text-foreground">
+          <span className="font-mono font-bold text-foreground whitespace-nowrap tabular-nums">
             {formatPKR(balance)}
           </span>
         </div>
       </div>
 
-      <div className="p-3 rounded-xl border border-border/70 bg-muted/15 flex items-center justify-between text-xs font-mono">
+      <div className="p-3 rounded-lg border border-border bg-muted/20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
         <div className="flex items-center gap-2">
           {isRateLocked ? (
             <Lock className="size-3.5 text-amber-600 shrink-0" />

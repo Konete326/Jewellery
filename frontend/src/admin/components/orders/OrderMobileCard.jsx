@@ -79,10 +79,10 @@ export function OrderMobileCard({
           <span className="text-[10px] uppercase font-mono tracking-wider text-muted-foreground block">
             Client
           </span>
-          <span className="font-medium text-foreground text-xs block truncate">
+          <span className="font-medium text-foreground text-xs block break-words">
             {order.customer?.name || 'Valued Patron'}
           </span>
-          <span className="text-[11px] text-muted-foreground font-mono block">
+          <span className="text-[11px] text-muted-foreground font-mono block tabular-nums">
             {order.customer?.phone || '—'}
           </span>
         </div>
@@ -102,29 +102,29 @@ export function OrderMobileCard({
       </div>
 
       <div className="bg-muted/30 rounded-lg p-2.5 border border-border/50 text-xs">
-        <div className="flex items-center justify-between text-[11px] mb-1">
-          <span className="font-mono text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-1">
+          <span className="font-mono text-muted-foreground tabular-nums">
             Pieces: <strong className="text-foreground">{totalPieces}</strong>
           </span>
-          <span className="font-mono font-semibold text-foreground">
+          <span className="font-mono font-semibold text-foreground whitespace-nowrap tabular-nums">
             {formatPKR(order.totalAmount)}
           </span>
         </div>
         {itemsSummary && (
-          <p className="text-[11px] text-muted-foreground line-clamp-1 truncate">
+          <p className="text-[11px] text-muted-foreground line-clamp-2 leading-snug">
             {itemsSummary}
           </p>
         )}
-        <div className="flex items-center justify-between text-[11px] border-t border-border/50 pt-1.5 mt-1.5">
-          <span className="text-muted-foreground font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] border-t border-border/50 pt-1.5 mt-1.5 tabular-nums">
+          <span className="text-muted-foreground font-mono whitespace-nowrap">
             Advance: {formatPKR(order.advancePaid || 0)}
           </span>
           {Number(order.balanceDue) > 0 ? (
-            <span className="font-mono font-semibold text-rose-600 dark:text-rose-400">
+            <span className="font-mono font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">
               Due: {formatPKR(order.balanceDue)}
             </span>
           ) : (
-            <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
               Settled
             </span>
           )}

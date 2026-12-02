@@ -49,18 +49,18 @@ export function CategoryAdminCard({
         </div>
 
         <div className="p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
             <span className={`text-[10px] uppercase font-mono tracking-widest font-semibold ${
               isActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-neutral-500'
             }`}>
               {isActive ? 'Active' : 'Hidden'}
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground shrink-0">
+            <span className="text-[10px] font-mono text-muted-foreground break-all">
               /{category.slug || category.name.toLowerCase().replace(/\s+/g, '-')}
             </span>
           </div>
 
-          <h3 className="font-serif text-lg font-semibold text-foreground tracking-tight line-clamp-1">
+          <h3 className="font-serif text-lg font-semibold text-foreground tracking-tight leading-snug line-clamp-2">
             {category.name}
           </h3>
 

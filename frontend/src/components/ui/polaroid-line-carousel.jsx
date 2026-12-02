@@ -152,9 +152,9 @@ const PL_CSS = `
 .pl-card[data-on='1'] .pl-print{border-color:rgba(212,175,55,0.7);box-shadow:0 4px 12px rgba(212,175,55,0.2),0 20px 32px -12px rgba(0,0,0,.35)}
 .pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#ebeeef;border-radius:8px}
 .pl-shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}
-.pl-note{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;text-align:center}
-.pl-note-title{font:500 13px/1.2 ui-serif,Georgia,serif;color:#2d3435;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pl-note-sub{font:400 10px/1.1 ui-sans-serif,system-ui,sans-serif;color:#757c7d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:2px}
+.pl-note{min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;text-align:center}
+.pl-note-title{font:500 13px/1.25 ui-serif,Georgia,serif;color:#2d3435;max-width:100%}
+.pl-note-sub{font:400 10px/1.2 ui-sans-serif,system-ui,sans-serif;color:#757c7d;max-width:100%;margin-top:2px}
 .pl-peg{position:absolute;left:50%;top:0;width:12px;height:28px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#9a772c,#d4af37 45%,#816321);box-shadow:0 2px 4px rgba(0,0,0,.3)}
 .pl-peg::after{content:'';position:absolute;left:4.5px;top:9px;width:3px;height:8px;background:rgba(60,40,15,.55);border-radius:1px}
 .pl-bar{position:absolute;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:14px;display:flex;align-items:center;gap:clamp(12px,2vw,24px);cursor:default}

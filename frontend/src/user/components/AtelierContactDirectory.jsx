@@ -73,7 +73,7 @@ export function AtelierContactDirectory({ onOpenAppointment }) {
           <MessageCircle className="size-4 text-amber-800 shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             <span className="text-[10px] uppercase font-mono tracking-wider text-amber-900 block">WhatsApp</span>
-            <span className="text-xs font-medium text-foreground block truncate">{STORE_INFO.phone.mobileFormatted}</span>
+            <span className="text-xs font-medium text-foreground block break-words">{STORE_INFO.phone.mobileFormatted}</span>
           </div>
         </a>
 
@@ -84,7 +84,7 @@ export function AtelierContactDirectory({ onOpenAppointment }) {
           <Phone className="size-4 text-neutral-600 shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             <span className="text-[10px] uppercase font-mono tracking-wider text-neutral-500 block">Landline</span>
-            <span className="text-xs font-medium text-foreground block truncate">{STORE_INFO.phone.landlineFormatted}</span>
+            <span className="text-xs font-medium text-foreground block break-words">{STORE_INFO.phone.landlineFormatted}</span>
           </div>
         </a>
 
@@ -95,7 +95,7 @@ export function AtelierContactDirectory({ onOpenAppointment }) {
           <Mail className="size-4 text-neutral-600 shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             <span className="text-[10px] uppercase font-mono tracking-wider text-neutral-500 block">Email</span>
-            <span className="text-xs font-medium text-foreground block truncate">{STORE_INFO.email}</span>
+            <span className="text-xs font-medium text-foreground block break-all">{STORE_INFO.email}</span>
           </div>
         </a>
 
@@ -108,7 +108,7 @@ export function AtelierContactDirectory({ onOpenAppointment }) {
           <MapPin className="size-4 text-neutral-600 shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             <span className="text-[10px] uppercase font-mono tracking-wider text-neutral-500 block">Showroom</span>
-            <span className="text-xs font-medium text-foreground block truncate">{STORE_INFO.address.short}</span>
+            <span className="text-xs font-medium text-foreground block break-words">{STORE_INFO.address.short}</span>
           </div>
         </a>
       </div>

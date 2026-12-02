@@ -101,14 +101,14 @@ export function Ecommerce5({
               </div>
             )}
 
-            <div className="mt-4 flex items-center gap-3">
-              <span className="text-3xl font-bold font-headline text-[#2d3435]">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <span className="text-3xl font-bold font-headline text-[#2d3435] whitespace-nowrap">
                 {currency}
                 {typeof price === "number" ? price.toLocaleString() : price}
               </span>
               {originalPrice && (
                 <>
-                  <span className="text-xl text-muted-foreground line-through">
+                  <span className="text-xl text-muted-foreground line-through whitespace-nowrap">
                     {currency}
                     {typeof originalPrice === "number" ? originalPrice.toLocaleString() : originalPrice}
                   </span>

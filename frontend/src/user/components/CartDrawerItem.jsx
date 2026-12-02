@@ -44,7 +44,7 @@ export function CartDrawerItem({
         <div>
           <div className="flex items-start justify-between gap-2">
             <h4
-              className="font-serif text-xs sm:text-sm font-medium text-foreground truncate"
+              className="font-serif text-xs sm:text-sm font-medium leading-snug text-foreground break-words"
               title={cleanTitle}
             >
               {cleanTitle}
@@ -117,12 +117,12 @@ export function CartDrawerItem({
             </button>
           </div>
 
-          <div className="text-right">
-            <span className="font-serif text-xs sm:text-sm font-semibold text-foreground">
+          <div className="text-right shrink-0">
+            <span className="font-serif text-xs sm:text-sm font-semibold text-foreground whitespace-nowrap tabular-nums">
               {formatPKR(lineTotal)}
             </span>
             {qty > 1 && (
-              <span className="block text-[9px] font-mono text-muted-foreground">
+              <span className="block text-[9px] font-mono text-muted-foreground whitespace-nowrap tabular-nums">
                 {formatPKR(unitPrice)} each
               </span>
             )}

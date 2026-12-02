@@ -143,7 +143,7 @@ export function BankSettlementModal({ isOpen, onClose }) {
                             ? 'Wallet Number'
                             : 'Account Number'}
                         </span>
-                        <span className="font-mono text-xs font-semibold text-foreground truncate block">
+                        <span className="font-mono text-xs font-semibold text-foreground break-all block">
                           {acc.accountNumber}
                         </span>
                       </div>
@@ -180,7 +180,7 @@ export function BankSettlementModal({ isOpen, onClose }) {
                         <span className="text-[9px] font-mono uppercase text-muted-foreground block">
                           IBAN Number
                         </span>
-                        <span className="font-mono text-xs font-semibold text-foreground truncate block uppercase">
+                        <span className="font-mono text-xs font-semibold text-foreground break-all block uppercase">
                           {acc.iban}
                         </span>
                       </div>

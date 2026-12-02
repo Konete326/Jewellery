@@ -65,7 +65,7 @@ export function RatesCardsGrid({ rates }) {
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono block">
                 1 Tola (11.66g)
               </span>
-              <div className="text-2xl font-serif font-light text-foreground tracking-tight mt-0.5">
+              <div className="text-xl sm:text-2xl font-serif font-light text-foreground tracking-tight mt-0.5 whitespace-nowrap tabular-nums">
                 {formatPkr(item.tola)}
               </div>
             </div>
@@ -76,7 +76,7 @@ export function RatesCardsGrid({ rates }) {
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono block">
                 10 Grams
               </span>
-              <span className="font-mono text-xs font-medium text-foreground">
+              <span className="font-mono text-xs font-medium text-foreground whitespace-nowrap tabular-nums">
                 {formatPkr(item.tenG)}
               </span>
             </div>
@@ -84,7 +84,7 @@ export function RatesCardsGrid({ rates }) {
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-mono block">
                 1 Gram
               </span>
-              <span className="font-mono text-xs font-medium text-foreground">
+              <span className="font-mono text-xs font-medium text-foreground whitespace-nowrap tabular-nums">
                 {formatPkr(item.oneG)}
               </span>
             </div>

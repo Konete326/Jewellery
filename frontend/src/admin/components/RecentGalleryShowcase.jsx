@@ -69,8 +69,8 @@ export function RecentGalleryShowcase({ galleryItems = [], loading = false }) {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-medium text-xs text-foreground truncate">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="font-medium text-xs text-foreground leading-snug break-words">
                       {item.title}
                     </span>
                     <span className="text-[10px] font-mono text-muted-foreground shrink-0">
@@ -78,7 +78,7 @@ export function RecentGalleryShowcase({ galleryItems = [], loading = false }) {
                     </span>
                   </div>
                   {item.description && (
-                    <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                    <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">
                       {item.description}
                     </p>
                   )}

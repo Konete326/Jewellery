@@ -81,8 +81,8 @@ export function ProductAdminMetrics({ products = [] }) {
             SARAFA
           </span>
         </div>
-        <div className="mt-2 truncate">
-          <span className="font-mono text-sm sm:text-base font-semibold text-foreground tabular-nums">
+        <div className="mt-2">
+          <span className="font-mono text-sm sm:text-base font-semibold text-foreground tabular-nums break-words">
             {formatPKR(totalValuation)}
           </span>
         </div>

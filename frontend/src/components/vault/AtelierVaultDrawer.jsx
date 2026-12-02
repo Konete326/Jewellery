@@ -173,7 +173,7 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
 
         {!user && (
           <div className="px-5 py-3 bg-neutral-100 dark:bg-neutral-800 border-b border-border/80 flex items-center justify-between gap-3 text-xs">
-            <span className="text-foreground truncate text-[11px] min-w-0">
+            <span className="text-foreground text-[11px] leading-snug min-w-0">
               Sign in to save and view your favorite items
             </span>
             <Button
@@ -192,7 +192,7 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
         {user && (
           <div className="px-5 py-2.5 bg-muted/40 border-b border-border/60 flex items-center gap-2 text-xs text-muted-foreground">
             <span className="size-1.5 rounded-full bg-emerald-600 shrink-0" />
-            <span className="truncate text-[11px]">
+            <span className="text-[11px] leading-snug break-words">
               Account: <strong>{user.name}</strong> ({user.email})
             </span>
           </div>
@@ -271,13 +271,13 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
                 </Link>
 
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-amber-700 dark:text-amber-400 block truncate">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-amber-700 dark:text-amber-400 block">
                     {piece.category || 'Bridal Sets'}
                   </span>
                   <Link
                     to={detailUrl}
                     onClick={onClose}
-                    className="font-serif text-sm font-semibold text-foreground hover:text-amber-600 transition-colors line-clamp-1"
+                    className="font-serif text-sm font-semibold leading-snug text-foreground hover:text-amber-600 transition-colors block"
                   >
                     {piece.title}
                   </Link>

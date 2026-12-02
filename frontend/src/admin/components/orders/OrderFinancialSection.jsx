@@ -95,7 +95,7 @@ export function OrderFinancialSection({ formData, onChange }) {
           <label className="text-[10px] font-mono uppercase text-muted-foreground block">
             Balance Due (PKR)
           </label>
-          <div className="w-full bg-muted/40 border border-input rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold text-foreground select-none truncate">
+          <div className="w-full bg-muted/40 border border-input rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold text-foreground select-none whitespace-nowrap tabular-nums">
             {formatPKR(formData.balanceDue)}
           </div>
         </div>

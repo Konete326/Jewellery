@@ -50,10 +50,10 @@ export function ProfileSecurityBentoCard({
                 {(user?.name || 'A').charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0">
-                <span className="text-xs font-medium text-foreground block truncate">
+                <span className="text-xs font-medium text-foreground block break-words">
                   {user?.name || 'Atelier Director'}
                 </span>
-                <span className="text-[10px] font-mono text-muted-foreground block truncate">
+                <span className="text-[10px] font-mono text-muted-foreground block break-all">
                   {user?.email || 'admin@gmail.com'}
                 </span>
               </div>

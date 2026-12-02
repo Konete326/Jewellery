@@ -181,7 +181,7 @@ export function MasterpieceDetailPage() {
                     <Link
                       key={item._id || item.id}
                       to={`/masterpieces/${item._id || item.id}`}
-                      className="group rounded-2xl border border-border/80 bg-card overflow-hidden hover:border-amber-500/50 transition-colors shadow-2xs"
+                      className="group rounded-xl border border-border bg-card overflow-hidden hover:border-amber-600/50 transition-colors"
                     >
                       <div className="aspect-square w-full overflow-hidden bg-muted/20">
                         <img
@@ -194,7 +194,7 @@ export function MasterpieceDetailPage() {
                         <span className="text-[9px] font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 block">
                           {item.purity || '22K'} Gold
                         </span>
-                        <p className="font-serif text-xs font-semibold text-foreground truncate group-hover:underline">
+                        <p className="font-serif text-xs font-semibold leading-snug text-foreground line-clamp-2 group-hover:underline">
                           {item.title}
                         </p>
                       </div>

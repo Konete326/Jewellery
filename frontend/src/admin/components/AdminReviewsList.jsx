@@ -80,11 +80,11 @@ export function AdminReviewsList() {
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-xs text-foreground truncate">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-xs text-foreground leading-snug break-words">
                         {rev.masterpieceTitle || 'Masterpiece'}
                       </span>
-                      <div className="flex items-center gap-0.5">
+                      <div className="flex items-center gap-0.5 shrink-0">
                         {[1, 2, 3, 4, 5].map((s) => (
                           <Star
                             key={s}

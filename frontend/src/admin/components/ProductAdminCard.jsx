@@ -117,63 +117,63 @@ export function ProductAdminCard({
         </div>
 
         <div className="p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] uppercase font-mono tracking-widest text-amber-800 dark:text-amber-400 font-semibold truncate">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <span className="text-[10px] uppercase font-mono tracking-widest text-amber-800 dark:text-amber-400 font-semibold">
               {product.category || 'Fine Jewellery'}
             </span>
-            <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground shrink-0">
+            <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground tabular-nums">
               <span className="font-semibold text-foreground">{netWeight}g Net</span>
               {grossWeight > 0 && <span>({grossWeight}g Gross)</span>}
             </div>
           </div>
 
           <div>
-            <h3 className="font-serif text-base sm:text-lg font-semibold text-foreground tracking-tight line-clamp-1">
+            <h3 className="font-serif text-base sm:text-lg font-semibold text-foreground tracking-tight leading-snug line-clamp-2">
               {product.title}
             </h3>
-            <div className="mt-1 flex items-baseline justify-between gap-2">
-              <span className="font-mono text-base font-bold text-foreground tabular-nums">
+            <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+              <span className="font-mono text-base font-bold text-foreground whitespace-nowrap tabular-nums">
                 {formatPKR(displayPrice)}
               </span>
-              <span className="text-[10px] font-mono text-muted-foreground">
+              <span className="text-[10px] font-mono text-muted-foreground whitespace-nowrap">
                 Live Gold Rate
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5 pt-1 text-[10px] font-mono text-muted-foreground">
-            <div className="p-1.5 rounded-lg border border-border/60 bg-muted/30">
+          <div className="grid grid-cols-3 gap-1.5 pt-1 text-[10px] font-mono text-muted-foreground tabular-nums">
+            <div className="p-1.5 rounded-md border border-border/60 bg-muted/30 min-w-0">
               <span className="block text-[8px] uppercase tracking-wider text-muted-foreground/80">Making</span>
-              <span className="font-semibold text-foreground">Rs. {makingCharges.toLocaleString()}</span>
+              <span className="font-semibold text-foreground break-words">Rs. {makingCharges.toLocaleString()}</span>
             </div>
-            <div className="p-1.5 rounded-lg border border-border/60 bg-muted/30">
+            <div className="p-1.5 rounded-md border border-border/60 bg-muted/30 min-w-0">
               <span className="block text-[8px] uppercase tracking-wider text-muted-foreground/80">Stones</span>
-              <span className="font-semibold text-foreground">Rs. {stoneCharges.toLocaleString()}</span>
+              <span className="font-semibold text-foreground break-words">Rs. {stoneCharges.toLocaleString()}</span>
             </div>
-            <div className="p-1.5 rounded-lg border border-border/60 bg-muted/30">
+            <div className="p-1.5 rounded-md border border-border/60 bg-muted/30 min-w-0">
               <span className="block text-[8px] uppercase tracking-wider text-muted-foreground/80">Wastage</span>
               <span className="font-semibold text-foreground">{wastagePercent}%</span>
             </div>
           </div>
 
           {minAdvanceToLock > 0 && (
-            <div className="p-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1 text-[10px] text-foreground">
-                <span className="font-semibold">90% Gold Lock Advance:</span>
-              </div>
-              <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+            <div className="p-2 rounded-md border border-emerald-500/20 bg-emerald-500/5 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+              <span className="text-[10px] font-semibold text-foreground">
+                90% Gold Lock Advance:
+              </span>
+              <span className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap tabular-nums">
                 {formatPKR(minAdvanceToLock)}
               </span>
             </div>
           )}
 
           {supplierName && (
-            <div className="p-2 rounded-lg border border-border/70 bg-muted/20 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
+            <div className="p-2 rounded-md border border-border/70 bg-muted/20 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-baseline gap-1.5 min-w-0">
                 <span className="text-[9px] uppercase tracking-wider font-mono text-muted-foreground font-semibold shrink-0">
                   Sourcing:
                 </span>
-                <span className="text-xs font-mono font-medium text-foreground truncate">
+                <span className="text-xs font-mono font-medium text-foreground break-words">
                   {supplierName}
                   {supplierCity ? ` (${supplierCity})` : ''}
                 </span>

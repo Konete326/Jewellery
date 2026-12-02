@@ -44,12 +44,7 @@ export function AnimatedGalleryCard({ alt, src, ratio, placeholder, item, onClic
 				</div>
 				<div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 				<div className="absolute inset-x-0 bottom-0 p-5 text-white opacity-0 transition-all duration-300 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100">
-					<div className="flex items-center justify-between mb-1.5">
-						<span className="text-[10px] uppercase tracking-widest text-neutral-300 font-mono font-medium">
-							Khalil & Sons
-						</span>
-					</div>
-					<h3 className="font-headline text-lg sm:text-xl text-white font-medium mb-1 line-clamp-1">
+					<h3 className="font-headline text-lg sm:text-xl text-white font-medium leading-snug mb-1">
 						{alt}
 					</h3>
 					{item?.description && (

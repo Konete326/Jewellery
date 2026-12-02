@@ -29,15 +29,15 @@ function PricingCard({
 				className
 			)}
 		>
-			<div className="flex items-center gap-3 p-4">
+			<div className="flex flex-wrap items-center gap-3 p-4">
 				<Badge variant="secondary">{titleBadge}</Badge>
 				<div className="ml-auto">
 					<Button variant="outline" size="sm">{cta}</Button>
 				</div>
 			</div>
 
-			<div className="flex items-end gap-2 px-4 py-2">
-				<span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tight">
+			<div className="flex flex-wrap items-end gap-2 px-4 py-2">
+				<span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tight whitespace-nowrap">
 					{priceLabel}
 				</span>
 				{priceLabel.toLowerCase() !== 'free' && (

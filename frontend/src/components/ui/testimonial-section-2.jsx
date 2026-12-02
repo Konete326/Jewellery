@@ -210,7 +210,7 @@ export function TestimonialSection2({
                         <span className="text-[10px] text-amber-400 font-mono uppercase tracking-widest block">
                           Masterpiece Reviewed
                         </span>
-                        <span className="text-xs font-medium text-neutral-200 truncate block">
+                        <span className="text-xs font-medium text-neutral-200 leading-snug block">
                           {selected.productTitle}
                         </span>
                       </div>
@@ -246,7 +246,7 @@ function Capsule({ testimonial, onClick }) {
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className="group flex items-center gap-3.5 p-2 pr-5 rounded-lg bg-background border border-border hover:border-amber-500/60 cursor-pointer transition-colors text-left max-w-[280px]"
+      className="group flex items-center gap-3.5 p-2 pr-5 rounded-lg bg-background border border-border hover:border-amber-500/60 cursor-pointer transition-colors text-left shrink-0"
     >
       <div className="relative size-10 rounded-md overflow-hidden border border-border group-hover:border-amber-500 transition-colors shrink-0">
         <img
@@ -256,15 +256,15 @@ function Capsule({ testimonial, onClick }) {
           loading="lazy"
         />
       </div>
-      <div className="flex flex-col items-start leading-tight min-w-0">
+      <div className="flex flex-col items-start leading-tight">
         <span
-          className="text-xs font-semibold text-foreground group-hover:text-amber-600 transition-colors truncate max-w-[140px] block"
+          className="text-xs font-semibold text-foreground group-hover:text-amber-600 transition-colors whitespace-nowrap block"
           title={testimonial.name}
         >
           {testimonial.name}
         </span>
         <span
-          className="text-[10px] text-muted-foreground font-mono truncate max-w-[140px] block"
+          className="text-[10px] text-muted-foreground font-mono whitespace-nowrap block mt-0.5"
           title={testimonial.productTitle || testimonial.role}
         >
           {testimonial.productTitle || testimonial.role}

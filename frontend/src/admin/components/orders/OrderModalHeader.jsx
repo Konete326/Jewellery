@@ -43,7 +43,7 @@ export function OrderModalHeader({ order, copied, onCopy, onClose, loading }) {
 
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-serif text-base sm:text-lg font-medium text-foreground truncate">
+            <h3 className="font-serif text-base sm:text-lg font-medium text-foreground break-all">
               Order #{order?.orderNumber}
             </h3>
             <button
@@ -73,7 +73,7 @@ export function OrderModalHeader({ order, copied, onCopy, onClose, loading }) {
               </span>
             )}
           </div>
-          <p className="text-[11px] text-muted-foreground font-mono truncate mt-0.5">
+          <p className="text-[11px] text-muted-foreground font-mono mt-0.5 tabular-nums">
             Placed on {formattedDate}
           </p>
         </div>

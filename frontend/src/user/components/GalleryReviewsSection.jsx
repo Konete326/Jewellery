@@ -278,10 +278,10 @@ export function GalleryReviewsSection({ piece, reviews = [], onOpenReviewModal }
                       />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[10px] uppercase font-mono tracking-wider text-amber-800 dark:text-amber-400 block truncate font-medium">
+                      <span className="text-[10px] uppercase font-mono tracking-wider text-amber-800 dark:text-amber-400 block font-medium">
                         {item.masterpieceCategory}
                       </span>
-                      <span className="text-xs font-semibold text-neutral-900 truncate block">
+                      <span className="text-xs font-semibold leading-snug text-neutral-900 block">
                         {item.masterpieceTitle}
                       </span>
                     </div>

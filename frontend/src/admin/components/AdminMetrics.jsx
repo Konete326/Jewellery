@@ -119,7 +119,7 @@ export function AdminMetrics({
             </div>
 
             <div className="mt-3">
-              <div className="text-2xl sm:text-3xl font-serif font-semibold tracking-tight text-foreground tabular-nums">
+              <div className="text-2xl sm:text-3xl font-serif font-semibold tracking-tight text-foreground tabular-nums break-words">
                 {card.value}
               </div>
               <div className="text-xs text-muted-foreground mt-0.5">
@@ -127,7 +127,7 @@ export function AdminMetrics({
               </div>
             </div>
 
-            <div className="mt-2.5 text-[11px] text-muted-foreground border-t border-border/60 pt-2 truncate tabular-nums">
+            <div className="mt-2.5 text-[11px] text-muted-foreground border-t border-border/60 pt-2 leading-snug tabular-nums">
               {card.breakdown}
             </div>
           </div>

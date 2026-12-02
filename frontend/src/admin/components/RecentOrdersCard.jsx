@@ -84,11 +84,11 @@ export function RecentOrdersCard({ orders = [], loading = false }) {
                 </span>
               </div>
 
-              <div className="mt-1 flex items-center justify-between gap-2 text-xs">
-                <span className="text-muted-foreground truncate">
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
+                <span className="text-muted-foreground break-words">
                   {order.customer?.name || 'Customer'}
                 </span>
-                <span className="font-mono font-semibold text-foreground shrink-0 tabular-nums">
+                <span className="font-mono font-semibold text-foreground shrink-0 whitespace-nowrap tabular-nums">
                   {formatPKR(order.totalAmount)}
                 </span>
               </div>

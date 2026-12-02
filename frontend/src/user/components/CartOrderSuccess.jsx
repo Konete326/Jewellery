@@ -211,8 +211,8 @@ export function CartOrderSuccess({
                 const itemSize = it.size || it.title?.match(/\[Size:\s*([^\]]+)\]/i)?.[1];
                 const cleanTitle = (it.title || 'Masterpiece').replace(/\s*\[Size:\s*[^\]]+\]/i, '').trim();
                 return (
-                  <div key={idx} className="flex items-center justify-between text-xs font-mono py-1 border-b border-border/30 last:border-0">
-                    <div className="truncate pr-2">
+                  <div key={idx} className="flex items-start justify-between gap-2 text-xs font-mono py-1.5 border-b border-border/30 last:border-0">
+                    <div className="leading-snug break-words">
                       <span className="text-foreground font-medium">{cleanTitle}</span>
                       {itemSize && (
                         <span className="ml-1 text-[10px] text-amber-700 dark:text-amber-400 font-sans">
@@ -220,7 +220,7 @@ export function CartOrderSuccess({
                         </span>
                       )}
                     </div>
-                    <span className="text-muted-foreground shrink-0">Qty: {it.quantity}</span>
+                    <span className="text-muted-foreground shrink-0 whitespace-nowrap">Qty: {it.quantity}</span>
                   </div>
                 );
               })}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, ArrowUpRight } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function ShopTileLabel({
@@ -18,71 +18,51 @@ export function ShopTileLabel({
         className
       )}
     >
-      <div className="relative overflow-hidden rounded-lg border border-border/80 bg-background/95 dark:bg-card/95 p-2 sm:p-2.5 shadow-sm pointer-events-auto">
-        <div className="flex items-start justify-between gap-1.5 mb-1.5">
+      <div className="relative overflow-hidden rounded-lg border border-border/80 bg-background/95 dark:bg-card/95 p-2.5 sm:p-3 shadow-sm pointer-events-auto space-y-2">
+        <div className="space-y-0.5">
+          {subtitle && (
+            <span className="block text-[9px] font-mono tracking-widest uppercase text-muted-foreground">
+              {subtitle}
+            </span>
+          )}
+
           {href ? (
             <Link
               to={href}
-              className="group/link min-w-0 flex-1 block pr-1 focus:outline-none"
+              className="group/link block focus:outline-none"
             >
-              <h3 className="font-serif text-[11px] sm:text-[13px] font-medium leading-tight text-foreground truncate group-hover/link:text-amber-600 transition-colors">
+              <h3 className="font-serif text-xs sm:text-sm font-medium leading-snug text-foreground line-clamp-2 group-hover/link:text-amber-700 transition-colors">
                 {title}
               </h3>
             </Link>
           ) : (
-            <div className="min-w-0 flex-1 block pr-1">
-              <h3 className="font-serif text-[11px] sm:text-[13px] font-medium leading-tight text-foreground truncate">
-                {title}
-              </h3>
-            </div>
-          )}
-
-          {subtitle && (
-            <span className="shrink-0 rounded px-1.5 py-0.5 text-[8px] sm:text-[9px] font-mono tracking-widest uppercase border border-border/70 bg-muted/60 text-muted-foreground">
-              {subtitle}
-            </span>
+            <h3 className="font-serif text-xs sm:text-sm font-medium leading-snug text-foreground line-clamp-2">
+              {title}
+            </h3>
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/40">
-          <div className="min-w-0 flex items-baseline gap-1">
-            <span className="font-mono text-xs sm:text-sm font-semibold tracking-tight text-foreground truncate">
-              {price || 'Price on Inquiry'}
-            </span>
-            <span className="hidden sm:inline text-[9px] font-mono text-muted-foreground uppercase tracking-wider">
-              · Live
-            </span>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/50">
+          <span className="font-mono text-xs sm:text-sm font-semibold tracking-tight text-foreground whitespace-nowrap tabular-nums">
+            {price || 'Price on Inquiry'}
+          </span>
 
-          <div className="flex items-center gap-1 shrink-0">
-            {href && (
-              <Link
-                to={href}
-                className="size-7 sm:size-7 rounded-lg border border-border/60 bg-muted/40 hover:bg-muted text-foreground flex items-center justify-center transition-all cursor-pointer focus:outline-none"
-                title="View Masterpiece Details"
-                aria-label={`View details of ${title}`}
-              >
-                <ArrowUpRight className="size-3.5" />
-              </Link>
-            )}
-
-            {onAddToCart && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onAddToCart();
-                }}
-                className="h-7 px-2 sm:px-2.5 rounded-lg bg-foreground text-background hover:bg-foreground/90 active:scale-95 transition-all flex items-center gap-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider cursor-pointer shadow-xs shrink-0 focus:outline-none"
-                title="Add to Atelier Bag"
-                aria-label={`Add ${title} to bag`}
-              >
-                <ShoppingBag className="size-3" />
-                <span className="hidden sm:inline">Add</span>
-              </button>
-            )}
-          </div>
+          {onAddToCart && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onAddToCart();
+              }}
+              className="min-h-[32px] px-2.5 sm:px-3 rounded-md bg-foreground text-background hover:bg-foreground/90 active:opacity-90 transition-colors flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider cursor-pointer shrink-0 focus:outline-none"
+              title="Add to Atelier Bag"
+              aria-label={`Add ${title} to bag`}
+            >
+              <ShoppingBag className="size-3" />
+              <span>Add</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

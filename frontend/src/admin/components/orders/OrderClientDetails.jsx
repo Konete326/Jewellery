@@ -15,13 +15,13 @@ export function OrderClientDetails({ order }) {
         </span>
         <div className="flex items-center gap-2 text-foreground font-medium text-sm">
           <User className="size-3.5 text-muted-foreground shrink-0" />
-          <span className="truncate">{customer.name || 'Valued Patron'}</span>
+          <span className="break-words">{customer.name || 'Valued Patron'}</span>
         </div>
         <div className="flex items-center gap-2 text-muted-foreground">
           <Mail className="size-3.5 text-muted-foreground shrink-0" />
           <a
             href={`mailto:${customer.email}`}
-            className="hover:underline hover:text-foreground transition-colors truncate"
+            className="hover:underline hover:text-foreground transition-none break-all"
           >
             {customer.email || 'N/A'}
           </a>

@@ -253,12 +253,12 @@ export function SearchModal({ isOpen, onClose }) {
                                   </span>
                                 )}
                               </div>
-                              <h4 className="text-sm font-medium text-foreground truncate group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors">
+                              <h4 className="text-sm font-medium leading-snug text-foreground line-clamp-2 group-hover:text-amber-800 dark:group-hover:text-amber-300">
                                 {piece.title}
                               </h4>
                               <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5 flex-wrap">
                                 {piece.isProduct && priceDisplay ? (
-                                  <span className="font-mono text-[11px] font-medium text-foreground">
+                                  <span className="font-mono text-[11px] font-medium text-foreground whitespace-nowrap tabular-nums">
                                     {priceDisplay}
                                   </span>
                                 ) : (

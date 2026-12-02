@@ -44,7 +44,7 @@ const MusicPlayerCard = () => {
           navigate('/gallery')
         }
       }}
-      className='bg-card relative overflow-hidden rounded-xl p-0 transition-colors group flex flex-col justify-between border border-border cursor-pointer hover:border-amber-500/40 h-[310px]'
+      className='bg-card relative overflow-hidden rounded-xl p-0 transition-colors group flex flex-col justify-between border border-border cursor-pointer hover:border-amber-500/40 min-h-[310px]'
     >
       <div className='relative w-full h-44 overflow-hidden bg-neutral-900'>
         <img
@@ -70,7 +70,7 @@ const MusicPlayerCard = () => {
 
       <div className='p-5 space-y-1.5 flex-1 flex flex-col justify-between'>
         <div>
-          <h4 className='font-headline text-lg text-foreground font-medium group-hover:text-amber-700 transition-colors line-clamp-1'>
+          <h4 className='font-headline text-lg text-foreground font-medium leading-snug group-hover:text-amber-700 transition-colors'>
             {title}
           </h4>
           <p className='text-xs text-muted-foreground font-light leading-relaxed line-clamp-2 mt-1'>

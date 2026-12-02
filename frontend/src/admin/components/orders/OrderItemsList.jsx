@@ -47,7 +47,7 @@ export function OrderItemsList({ items = [] }) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-serif font-medium text-foreground truncate text-sm">
+                    <h4 className="font-serif font-medium text-foreground text-sm leading-snug break-words">
                       {item.title}
                     </h4>
                     {itemSize && (

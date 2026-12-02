@@ -136,11 +136,11 @@ export function HistoricAtelier({ onBookClick }) {
                 <span className="text-[10px] uppercase font-mono tracking-widest text-amber-300 block">
                   Featured Design
                 </span>
-                <span className="text-sm font-serif font-light text-white truncate block">
+                <span className="text-sm font-serif font-light text-white leading-snug line-clamp-2 block">
                   {piece?.title || 'Browse Gallery'}
                 </span>
               </div>
-              <div className="size-8 rounded-lg bg-white/20 flex items-center justify-center text-white">
+              <div className="size-8 rounded-lg bg-white/20 flex items-center justify-center text-white shrink-0">
                 <ArrowRight className="size-4" />
               </div>
             </div>
@@ -156,7 +156,7 @@ export function HistoricAtelier({ onBookClick }) {
                     <Star key={i} className="size-3.5 fill-amber-500 text-amber-500" />
                   ))}
                 </div>
-                <span className="text-[10px] uppercase tracking-widest text-[#5a6061] mt-1 font-mono font-medium truncate block">
+                <span className="text-[10px] uppercase tracking-widest text-[#5a6061] mt-1 font-mono font-medium leading-snug line-clamp-2 block">
                   {piece?.title || 'Customer Reviews'}
                 </span>
               </div>

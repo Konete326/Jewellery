@@ -498,7 +498,7 @@ export function CalendlyCarousel({
                           )}
                           <h3
                             title={item.masterpieceTitle}
-                            className="text-base sm:text-lg font-serif font-medium tracking-tight text-foreground truncate"
+                            className="text-base sm:text-lg font-serif font-medium tracking-tight leading-snug text-foreground"
                           >
                             {item.masterpieceTitle || 'Appraisal'}
                           </h3>
@@ -516,10 +516,10 @@ export function CalendlyCarousel({
                           <div className="flex items-center gap-2.5 min-w-0">
                             <PatronMonogram name={item.userName} size="size-7" />
                             <div className="min-w-0">
-                              <span className="text-xs font-semibold text-foreground block truncate">
+                              <span className="text-xs font-semibold text-foreground block leading-snug">
                                 {item.userName}
                               </span>
-                              <span className="text-[10px] font-mono text-muted-foreground block truncate">
+                              <span className="text-[10px] font-mono text-muted-foreground block break-all">
                                 {item.userEmail || 'In-Store Patron'}
                               </span>
                             </div>

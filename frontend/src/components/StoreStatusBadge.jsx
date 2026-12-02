@@ -91,9 +91,9 @@ export function StoreStatusBadge({ variant = 'compact', className }) {
           <Clock className="size-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
           <span>{status.scheduleText}</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground/80 font-light mt-1">
-          <MapPin className="size-3 text-amber-700 dark:text-amber-400 shrink-0" />
-          <span className="truncate">{STORE_INFO.address.short}</span>
+        <div className="flex items-start gap-1.5 text-[11px] text-muted-foreground/80 font-light mt-1">
+          <MapPin className="size-3 mt-0.5 text-amber-700 dark:text-amber-400 shrink-0" />
+          <span className="leading-snug">{STORE_INFO.address.short}</span>
         </div>
       </div>
     )

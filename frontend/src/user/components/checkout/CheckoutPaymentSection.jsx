@@ -193,8 +193,8 @@ export function CheckoutPaymentSection({
                         className="size-8 rounded-lg shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-foreground truncate">{account.bankName}</p>
-                        <p className="text-[10px] font-mono text-muted-foreground truncate">{account.accountTitle}</p>
+                        <p className="text-xs font-semibold text-foreground leading-snug">{account.bankName}</p>
+                        <p className="text-[10px] font-mono text-muted-foreground leading-snug">{account.accountTitle}</p>
                       </div>
                     </div>
                   );
@@ -232,10 +232,10 @@ export function CheckoutPaymentSection({
                   )}
 
                   {selectedAccount.iban && (
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-wrap justify-between items-center gap-2">
                       <span>IBAN:</span>
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-semibold text-foreground truncate max-w-[200px]">{selectedAccount.iban}</span>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="font-semibold text-foreground break-all text-right">{selectedAccount.iban}</span>
                         <button
                           type="button"
                           onClick={() => handleCopy(selectedAccount.iban, 'IBAN')}

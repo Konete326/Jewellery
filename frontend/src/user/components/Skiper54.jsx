@@ -126,7 +126,7 @@ export function Skiper54({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 
                     <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 flex flex-col justify-end text-left pointer-events-auto">
-                      <h3 className="font-headline text-lg sm:text-xl text-white font-medium tracking-wide line-clamp-1 group-hover/card:text-neutral-200 transition-colors">
+                      <h3 className="font-headline text-lg sm:text-xl text-white font-medium tracking-wide leading-snug line-clamp-2 group-hover/card:text-neutral-200 transition-colors">
                         {title}
                       </h3>
 

@@ -48,7 +48,7 @@ export function TrackOrderItemsCard({ items = [] }) {
                 </div>
 
                 <div className="min-w-0 space-y-0.5">
-                  <h5 className="font-serif text-sm font-medium text-foreground truncate">
+                  <h5 className="font-serif text-sm font-medium leading-snug text-foreground break-words">
                     {cleanTitle}
                   </h5>
 
