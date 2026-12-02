@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Pencil, Trash2, Star, CheckCircle, XCircle, BookOpen } from 'lucide-react';
+import { Copy, Check, Pencil, Trash2, Star, CheckCircle, XCircle, BookOpen, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BankLogo } from '@/components/BankLogo';
 import { toast } from 'sonner';

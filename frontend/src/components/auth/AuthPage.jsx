@@ -106,6 +106,13 @@ export function AuthPage() {
                 </span>
               </div>
 
+              {isRedirectedFromAdmin && !isAdmin && (
+                <div className="flex items-center gap-2 p-3 text-xs rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                  <ShieldAlert className="size-4 shrink-0" />
+                  <span>Administrator privileges are required to open the admin panel. Sign out to log in with an admin account.</span>
+                </div>
+              )}
+
               <div className="flex flex-col gap-2 pt-2">
                 {isAdmin && (
                   <Button asChild className="w-full bg-foreground text-background">

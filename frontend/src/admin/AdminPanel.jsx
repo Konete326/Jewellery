@@ -120,6 +120,9 @@ export function AdminPanel() {
       case 'gold-rates':
         return <RatesAdminView />
       case 'accounts':
+      case 'account-balance':
+      case 'balance':
+      case 'bank-accounts':
       case 'payments':
       case 'payment-accounts':
         return <PaymentAccountsAdminView />

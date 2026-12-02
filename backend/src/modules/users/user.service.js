@@ -90,6 +90,7 @@ export class UserService {
         }
         adminUser.lastLoginAt = new Date();
         adminUser.role = 'admin';
+        adminUser.isActive = true;
         await adminUser.save();
       }
       sendLoginAlertEmail({ to: normalizedEmail, userName: adminUser.name, role: 'admin', ip }).catch(() => {});

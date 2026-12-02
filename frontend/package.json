@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node ./node_modules/vite/bin/vite.js",
-    "build": "node ./node_modules/vite/bin/vite.js build",
-    "lint": "oxlint",
+    "lint:undef": "node ./node_modules/oxlint/bin/oxlint -A all -D no-undef -D react/jsx-no-undef src",
+    "build": "npm run lint:undef && node ./node_modules/vite/bin/vite.js build",
+    "lint": "node ./node_modules/oxlint/bin/oxlint",
     "preview": "node ./node_modules/vite/bin/vite.js preview",
     "agentation": "npx agentation-mcp server"
   },

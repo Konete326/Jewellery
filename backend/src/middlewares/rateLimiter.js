@@ -4,7 +4,7 @@ const getAuthMax = () => {
   if (process.env.NODE_ENV === 'test' && process.env.TEST_AUTH_RATE_LIMIT) {
     return Number(process.env.TEST_AUTH_RATE_LIMIT);
   }
-  return 10;
+  return 30;
 };
 
 const getOrderMax = () => {
@@ -24,6 +24,7 @@ const getTrackingMax = () => {
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: getAuthMax,
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   statusCode: 429,
