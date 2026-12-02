@@ -28,8 +28,8 @@ class RouteErrorBoundaryInner extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-[70vh] flex items-center justify-center p-6 bg-background text-foreground">
-          <div className="max-w-md w-full text-center space-y-6 rounded-2xl border border-border/80 bg-card p-8 shadow-sm">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-800 dark:text-amber-300 font-mono text-xs uppercase tracking-widest">
+          <div className="max-w-md w-full text-center space-y-6 rounded-xl border border-border/80 bg-card p-8 shadow-sm">
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-amber-800 dark:text-amber-300">
               <span>AU · 916.6</span>
               <span className="text-muted-foreground/40">•</span>
               <span>ATELIER SYSTEM</span>

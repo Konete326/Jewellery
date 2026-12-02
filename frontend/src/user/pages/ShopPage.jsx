@@ -18,7 +18,6 @@ import { getLocalCart, saveLocalCart } from '@/utils/cartStorage';
 import { getEstimatedPiecePrice, formatPKR, sanitizeQuantity } from '@/utils/pricing';
 import { toast } from 'sonner';
 import { LumaSpin } from '@/components/ui/luma-spin';
-import { Gem } from 'lucide-react';
 import { getJewellerySizingType } from '@/utils/jewellerySizing';
 
 export function ShopPage() {
@@ -398,8 +397,10 @@ export function ShopPage() {
                 <LumaSpin variant="amber" size={28} />
               </div>
             ) : filteredItems.length === 0 ? (
-              <div className="rounded-2xl border border-border/80 bg-card p-12 text-center max-w-md mx-auto shadow-2xs">
-                <Gem className="size-8 text-muted-foreground mx-auto mb-3" />
+              <div className="rounded-xl border border-border bg-card p-12 text-center max-w-md mx-auto">
+                <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1 mb-3">
+                  AU · 916.6
+                </span>
                 <h3 className="font-serif text-xl text-foreground mb-1.5 font-light">
                   No Masterpieces Found
                 </h3>
@@ -409,7 +410,7 @@ export function ShopPage() {
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="px-4 py-2 rounded-xl bg-foreground text-background text-xs font-mono uppercase tracking-wider hover:bg-foreground/90 transition-colors cursor-pointer"
+                  className="min-h-[40px] px-5 py-2 rounded-lg bg-foreground text-background text-xs font-mono uppercase tracking-wider hover:bg-foreground/90 transition-colors cursor-pointer"
                 >
                   View All Masterpieces
                 </button>

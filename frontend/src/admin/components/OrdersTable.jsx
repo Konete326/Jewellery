@@ -17,7 +17,7 @@ function getOrderStatusBadge(status) {
     case 'Confirmed':
       return 'border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300';
     case 'Processing':
-      return 'border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300';
+      return 'border-stone-500/30 bg-stone-500/10 text-stone-700 dark:text-stone-300';
     case 'Ready':
       return 'border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300';
     case 'Delivered':
@@ -38,7 +38,7 @@ function getPaymentStatusBadge(status) {
     case 'Unpaid':
       return 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-400';
     case 'Refunded':
-      return 'border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300';
+      return 'border-neutral-500/30 bg-neutral-500/10 text-neutral-700 dark:text-neutral-300';
     default:
       return 'border-border/80 bg-muted/40 text-muted-foreground';
   }
@@ -80,10 +80,10 @@ export function OrdersTable({
         ))}
       </div>
 
-      <div className="hidden md:block rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs">
+      <div className="hidden md:block rounded-lg border border-border bg-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-border/80 bg-muted/40 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+            <thead className="border-b border-border bg-muted/40 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="py-3 px-4">Order Ref</th>
                 <th className="py-3 px-4">Client</th>
@@ -91,7 +91,7 @@ export function OrdersTable({
                 <th className="py-3 px-4">Pieces</th>
                 <th className="py-3 px-4">Total & Balance</th>
                 <th className="py-3 px-4">Order Status</th>
-                <th className="py-3 px-4">Payment Status</th>
+                <th className="py-3 px-4">Payment</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
@@ -106,7 +106,7 @@ export function OrdersTable({
                 return (
                   <tr
                     key={order._id || order.orderNumber}
-                    className="hover:bg-muted/15 transition-colors"
+                    className="hover:bg-muted/30 transition-none"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex flex-col">
@@ -166,7 +166,7 @@ export function OrdersTable({
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <div className="flex flex-col font-mono">
+                      <div className="flex flex-col font-mono tabular-nums">
                         <span className="font-semibold text-foreground text-xs sm:text-sm">
                           {formatPKR(order.totalAmount)}
                         </span>
@@ -184,7 +184,7 @@ export function OrdersTable({
 
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold border ${getOrderStatusBadge(
+                        className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider font-medium border ${getOrderStatusBadge(
                           order.orderStatus
                         )}`}
                       >
@@ -194,7 +194,7 @@ export function OrdersTable({
 
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold border ${getPaymentStatusBadge(
+                        className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider font-medium border ${getPaymentStatusBadge(
                           order.paymentStatus
                         )}`}
                       >

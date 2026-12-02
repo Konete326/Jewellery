@@ -47,7 +47,7 @@ export function RecentActivitiesList({
         id: `inquiry-${i._id}`,
         type: 'Inquiries',
         hallmark: 'BESPOKE',
-        hallmarkColor: 'border-purple-500/30 text-purple-700 dark:text-purple-400 bg-purple-500/10',
+        hallmarkColor: 'border-stone-500/30 text-stone-700 dark:text-stone-300 bg-stone-500/10',
         title: `Inquiry from ${i.customerName || 'Patron'}`,
         description: `${i.jewelryType || 'Fine Jewelry'} consultation — ${i.subject || 'Atelier request'}`,
         date: i.createdAt || new Date().toISOString(),
@@ -93,32 +93,26 @@ export function RecentActivitiesList({
   }, [activities, filter])
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-xs space-y-4">
+    <div className="rounded-lg border border-border bg-card p-5 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-border">
         <div>
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-800 dark:text-amber-400 font-semibold">
-              Live Feed
-            </span>
-            <span className="text-muted-foreground/40">•</span>
-            <span className="text-[10px] font-mono tracking-wider text-muted-foreground">
-              Atelier Operations
-            </span>
-          </div>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-0.5">
+            Operations Feed
+          </span>
           <h3 className="font-serif text-base font-semibold text-foreground">
             Recent Activities
           </h3>
         </div>
 
-        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-muted border border-border/80 self-start sm:self-auto overflow-x-auto max-w-full">
+        <div className="flex items-center gap-1 p-0.5 rounded-md bg-muted border border-border/80 self-start sm:self-auto overflow-x-auto max-w-full">
           {['All', 'Orders', 'Inquiries', 'Products'].map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+              className={`px-2.5 py-1 rounded text-xs font-medium transition-none cursor-pointer shrink-0 ${
                 filter === tab
-                  ? 'bg-background shadow-2xs text-foreground font-semibold'
+                  ? 'bg-background text-foreground font-semibold border border-border/60'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -133,11 +127,11 @@ export function RecentActivitiesList({
           <LumaSpin size={24} />
         </div>
       ) : filteredActivities.length === 0 ? (
-        <div className="py-10 text-center flex flex-col items-center justify-center px-4 border border-dashed border-border/80 rounded-xl">
-          <Activity className="size-6 text-muted-foreground/40 mb-2" />
-          <h4 className="text-xs font-semibold text-foreground">No recent activity detected</h4>
+        <div className="py-10 text-center flex flex-col items-center justify-center px-4 border border-dashed border-border/80 rounded-lg">
+          <Activity className="size-5 text-muted-foreground/40 mb-2" />
+          <h4 className="text-xs font-semibold text-foreground">No recent activity</h4>
           <p className="text-[11px] text-muted-foreground mt-0.5 max-w-xs">
-            Client inquiries, orders placed, and product updates will stream here automatically.
+            Orders, inquiries, and catalog updates will appear here.
           </p>
         </div>
       ) : (
@@ -145,7 +139,7 @@ export function RecentActivitiesList({
           {filteredActivities.slice(0, 8).map((act) => (
             <div
               key={act.id}
-              className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3 group"
+              className="py-2.5 px-2 -mx-2 rounded-md hover:bg-muted/30 transition-none flex items-center justify-between gap-3 group"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -162,16 +156,16 @@ export function RecentActivitiesList({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[10px] font-mono text-muted-foreground/80 flex items-center gap-1">
+                <span className="text-[10px] font-mono text-muted-foreground/80 flex items-center gap-1 tabular-nums">
                   <Clock className="size-3 text-muted-foreground/60" />
                   <span>{formatTimeAgo(act.date)}</span>
                 </span>
                 <Link
                   to={act.link}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium border border-border/80 bg-background hover:bg-muted text-foreground transition-colors cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium border border-border/80 bg-background hover:bg-muted text-foreground transition-none cursor-pointer"
                 >
                   <span className="hidden sm:inline">{act.actionText}</span>
-                  <ArrowRight className="size-3 text-muted-foreground group-hover:text-foreground transition-colors" />
+                  <ArrowRight className="size-3 text-muted-foreground group-hover:text-foreground" />
                 </Link>
               </div>
             </div>

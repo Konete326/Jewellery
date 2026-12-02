@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
-import { ArrowUp, Gem, Calendar, Phone, MapPin } from "lucide-react";
+import { ArrowUp, Calendar, Phone, MapPin } from "lucide-react";
 import { isAdmin } from "@/lib/auth";
 import { LuxuryButton } from "@/user/components/LuxuryButton";
 import { STORE_INFO } from "@/constants/storeInfo";
@@ -16,50 +16,13 @@ if (typeof window !== "undefined") {
 }
 
 const STYLES = `
-@keyframes footer-breathe {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.9; }
-}
-
 @keyframes footer-scroll-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-@keyframes footer-heartbeat {
-  0%, 100% { transform: scale(1); }
-  15%, 45% { transform: scale(1.2); }
-  30% { transform: scale(1); }
-}
-
-.animate-footer-breathe {
-  animation: footer-breathe 8s ease-in-out infinite alternate;
-}
-
 .animate-footer-scroll-marquee {
   animation: footer-scroll-marquee 35s linear infinite;
-}
-
-.animate-footer-heartbeat {
-  animation: footer-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-}
-
-.footer-bg-grid {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, color-mix(in oklch, var(--foreground) 3%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 3%, transparent) 1px, transparent 1px);
-  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
-}
-
-.footer-aurora {
-  background: radial-gradient(
-    circle at 50% 50%, 
-    rgba(212, 175, 55, 0.16) 0%, 
-    rgba(193, 161, 98, 0.08) 40%, 
-    transparent 70%
-  );
 }
 
 .footer-giant-bg-text {
@@ -73,14 +36,6 @@ const STYLES = `
   -webkit-background-clip: text;
   background-clip: text;
   white-space: nowrap;
-}
-
-.footer-text-glow {
-  background: linear-gradient(180deg, var(--foreground) 0%, color-mix(in oklch, var(--foreground) 40%, transparent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0px 0px 20px rgba(212, 175, 55, 0.22));
 }
 `;
 
@@ -242,10 +197,7 @@ export function CinematicFooter() {
         ref={wrapperRef}
         className="relative w-full overflow-x-hidden h-auto md:h-screen md:[clip-path:polygon(0%_0,100%_0%,100%_100%,0_100%)]"
       >
-        <footer className="relative md:fixed md:bottom-0 md:left-0 flex min-h-screen md:h-screen w-full flex-col justify-between overflow-visible md:overflow-hidden bg-background text-foreground pt-8 md:pt-0 pb-6 md:pb-0">
-          <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />
-          <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
-
+        <footer className="relative md:fixed md:bottom-0 md:left-0 flex min-h-screen md:h-screen w-full flex-col justify-between overflow-visible md:overflow-hidden bg-background text-foreground pt-8 md:pt-0 pb-6 md:pb-0 border-t border-border">
           <div
             ref={giantTextRef}
             className="footer-giant-bg-text absolute bottom-20 md:bottom-28 left-1/2 z-0 pointer-events-none select-none font-serif text-center w-full max-w-full px-4"
@@ -253,20 +205,20 @@ export function CinematicFooter() {
             KHALIL & SONS
           </div>
 
-          <div className="relative md:absolute top-0 md:top-12 left-0 w-full overflow-hidden border-y border-border/50 bg-background/60 backdrop-blur-md py-2.5 md:py-3.5 z-10 md:-rotate-1 md:scale-105 shadow-xl mb-6 md:mb-0">
-            <div className="flex w-max animate-footer-scroll-marquee text-xs md:text-sm font-semibold tracking-[0.25em] text-muted-foreground uppercase">
+          <div className="relative md:absolute top-0 md:top-10 left-0 w-full overflow-hidden border-y border-border/60 bg-background/80 py-2.5 md:py-3 z-10 mb-6 md:mb-0">
+            <div className="flex w-max animate-footer-scroll-marquee text-xs md:text-sm font-medium tracking-[0.25em] text-muted-foreground uppercase">
               <MarqueeItem />
               <MarqueeItem />
             </div>
           </div>
 
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 sm:px-6 md:mt-16 w-full max-w-5xl mx-auto text-center">
-            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.25em] sm:tracking-[0.3em] text-neutral-600 dark:text-neutral-400 mb-2 sm:mb-3 block font-medium">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.25em] sm:tracking-[0.3em] text-muted-foreground mb-2 sm:mb-3 block font-medium">
               Khalil & Sons • Handcrafted Fine Jewellery
             </span>
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-5xl md:text-7xl font-light font-headline footer-text-glow tracking-tight mb-3 md:mb-4"
+              className="text-3xl sm:text-5xl md:text-7xl font-light font-headline text-foreground tracking-tight mb-3 md:mb-4"
             >
               The Art of <span className="serif-italic">Handcrafted</span> Gold
             </h2>
@@ -281,7 +233,6 @@ export function CinematicFooter() {
                   to="/masterpieces"
                   variant="gold"
                 >
-                  <Gem size={14} className="text-amber-200 inline-block" />
                   Explore Masterpieces
                 </LuxuryButton>
                 
@@ -300,7 +251,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Home
                 </MagneticButton>
@@ -308,7 +259,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/shop"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Shop
                 </MagneticButton>
@@ -316,7 +267,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/masterpieces"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Masterpieces
                 </MagneticButton>
@@ -324,7 +275,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/about"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   About Us
                 </MagneticButton>
@@ -332,7 +283,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/rates"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Live Rates
                 </MagneticButton>
@@ -340,7 +291,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/reviews"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Customer Reviews
                 </MagneticButton>
@@ -348,7 +299,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/track-order"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Track Order
                 </MagneticButton>
@@ -356,7 +307,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/contact"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Contact
                 </MagneticButton>
@@ -364,7 +315,7 @@ export function CinematicFooter() {
                   as={Link}
                   to="/auth"
                   onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                  className="border border-border/80 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xs text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer shadow-2xs"
+                  className="border border-border/80 bg-background text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-medium cursor-pointer"
                 >
                   Sign In
                 </MagneticButton>
@@ -373,7 +324,7 @@ export function CinematicFooter() {
                     as={Link}
                     to="/admin"
                     onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
-                    className="border border-border/80 bg-neutral-100 dark:bg-neutral-800 text-foreground px-4 py-2 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-semibold cursor-pointer shadow-2xs"
+                    className="border border-border/80 bg-muted text-foreground px-4 py-2.5 text-xs tracking-widest uppercase hover:bg-foreground hover:text-background transition-colors font-semibold cursor-pointer"
                   >
                     Admin Suite →
                   </MagneticButton>
@@ -385,14 +336,14 @@ export function CinematicFooter() {
                   href={STORE_INFO.whatsapp.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-1.5 rounded-full border border-border/80 hover:border-foreground/30 bg-white/80 dark:bg-neutral-900/80 shadow-2xs"
+                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-2 rounded-md border border-border/80 hover:border-foreground/30 bg-background"
                 >
                   <WhatsAppIcon className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>{STORE_INFO.phone.mobile}</span>
                 </a>
                 <a
                   href={`tel:${STORE_INFO.phone.landline}`}
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-1.5 rounded-full border border-border/80 hover:border-foreground/30 bg-white/80 dark:bg-neutral-900/80 shadow-2xs"
+                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-2 rounded-md border border-border/80 hover:border-foreground/30 bg-background"
                 >
                   <Phone className="size-3.5 text-neutral-600 dark:text-neutral-300" />
                   <span>{STORE_INFO.phone.landlineFormatted}</span>
@@ -401,7 +352,7 @@ export function CinematicFooter() {
                   href={STORE_INFO.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-1.5 rounded-full border border-border/80 hover:border-foreground/30 bg-white/80 dark:bg-neutral-900/80 shadow-2xs"
+                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-2 rounded-md border border-border/80 hover:border-foreground/30 bg-background"
                 >
                   <InstagramIcon className="size-3.5 text-neutral-600 dark:text-neutral-300" />
                   <span>Instagram</span>
@@ -410,7 +361,7 @@ export function CinematicFooter() {
                   href={STORE_INFO.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-1.5 rounded-full border border-border/80 hover:border-foreground/30 bg-white/80 dark:bg-neutral-900/80 shadow-2xs"
+                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-2 rounded-md border border-border/80 hover:border-foreground/30 bg-background"
                 >
                   <FacebookIcon className="size-3.5 text-neutral-600 dark:text-neutral-300" />
                   <span>Facebook</span>
@@ -419,7 +370,7 @@ export function CinematicFooter() {
                   href={STORE_INFO.social.googleMapsDirections}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-1.5 rounded-full border border-border/80 hover:border-foreground/30 bg-white/80 dark:bg-neutral-900/80 shadow-2xs"
+                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted-foreground hover:text-foreground transition-colors px-3.5 py-2 rounded-md border border-border/80 hover:border-foreground/30 bg-background"
                 >
                   <MapPin className="size-3.5 text-neutral-600 dark:text-neutral-300" />
                   <span>Saddar, Karachi (5.0 ★)</span>
@@ -428,25 +379,23 @@ export function CinematicFooter() {
             </div>
           </div>
 
-          <div className="relative z-20 w-full mt-8 md:mt-0 py-6 px-4 sm:px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border/30 bg-background/30 backdrop-blur-xs">
+          <div className="relative z-20 w-full mt-8 md:mt-0 py-6 px-4 sm:px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border/40 bg-background">
             <div className="text-muted-foreground text-[10px] md:text-xs font-medium tracking-widest uppercase order-2 md:order-1 font-mono text-center md:text-left">
               © 2026 Khalil & Sons Jewellers • Saddar, Karachi. All rights reserved.
             </div>
 
-            <div className="border border-[#2d3435]/20 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xs px-4 py-2 flex items-center gap-2 order-1 md:order-2 cursor-default">
-              <span className="text-muted-foreground text-[10px] md:text-xs font-medium uppercase tracking-widest">Crafted with</span>
-              <span className="animate-footer-heartbeat text-sm text-rose-500">❤</span>
-              <span className="text-muted-foreground text-[10px] md:text-xs font-medium uppercase tracking-widest">by</span>
-              <span className="text-[#2d3435] dark:text-white font-semibold text-xs tracking-wider">elitedevagency</span>
+            <div className="border border-border bg-background px-4 py-2 flex items-center gap-2 order-1 md:order-2 cursor-default">
+              <span className="text-muted-foreground text-[10px] md:text-xs font-medium uppercase tracking-widest">Crafted by</span>
+              <span className="text-foreground font-semibold text-xs tracking-wider">elitedevagency</span>
             </div>
 
             <MagneticButton
               as="button"
               onClick={scrollToTop}
-              className="size-10 border border-[#2d3435]/25 bg-white/70 dark:bg-neutral-900/70 hover:bg-[#2d3435] hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-all text-[#2d3435] dark:text-neutral-200 group order-3 cursor-pointer shadow-xs"
+              className="size-10 border border-border bg-background hover:bg-foreground hover:text-background flex items-center justify-center transition-colors text-foreground group order-3 cursor-pointer"
               aria-label="Scroll to top"
             >
-              <ArrowUp className="size-4 transform group-hover:-translate-y-1 transition-transform duration-300" />
+              <ArrowUp className="size-4 transform group-hover:-translate-y-0.5 transition-transform duration-200" />
             </MagneticButton>
           </div>
         </footer>

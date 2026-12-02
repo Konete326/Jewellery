@@ -16,8 +16,8 @@ export function CategoryAdminCard({
   const isActive = Boolean(category.isActive);
 
   return (
-    <div className={`rounded-2xl border bg-card overflow-hidden shadow-xs transition-all flex flex-col justify-between hover:border-foreground/30 ${
-      isActive ? 'border-border/80' : 'border-border/50 opacity-75'
+    <div className={`rounded-lg border bg-card overflow-hidden flex flex-col justify-between hover:border-foreground/30 transition-none ${
+      isActive ? 'border-border' : 'border-border/60 opacity-75'
     }`}>
       <div>
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-900 border-b border-border/80">
@@ -26,11 +26,11 @@ export function CategoryAdminCard({
               src={category.imageUrl}
               alt={category.name}
               onError={() => setImgError(true)}
-              className="size-full object-cover transition-transform duration-500 hover:scale-105"
+              className="size-full object-cover"
             />
           ) : (
-            <div className="size-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-500/10 via-neutral-900 to-amber-500/5 p-4 text-center">
-              <span className="font-serif italic font-bold text-amber-400 text-lg tracking-wider">
+            <div className="size-full flex flex-col items-center justify-center bg-neutral-900 p-4 text-center">
+              <span className="font-serif italic font-semibold text-amber-400 text-lg tracking-wider">
                 {category.name}
               </span>
               <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 mt-1">

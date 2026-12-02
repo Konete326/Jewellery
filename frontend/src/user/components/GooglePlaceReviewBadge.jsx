@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, ExternalLink, ShieldCheck, HeartHandshake } from 'lucide-react';
+import { Star, ExternalLink, HeartHandshake } from 'lucide-react';
 import { STORE_INFO } from '@/constants/storeInfo';
 
 export function GooglePlaceReviewBadge({ variant = 'card', className = '' }) {
@@ -45,10 +45,9 @@ export function GooglePlaceReviewBadge({ variant = 'card', className = '' }) {
   }
 
   return (
-    <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-border/80 bg-white dark:bg-card backdrop-blur-xs ${className}`}>
-      <div className="flex items-center gap-3.5">
-        <div className="size-11 rounded-xl bg-neutral-100 dark:bg-stone-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shadow-xs shrink-0">
-          <svg className="size-5" viewBox="0 0 24 24">
+    <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-lg border border-border bg-white dark:bg-card ${className}`}>
+      <div className="flex items-center gap-3">
+        <svg className="size-5 shrink-0" viewBox="0 0 24 24">
             <path
               fill="#4285F4"
               d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -66,7 +65,6 @@ export function GooglePlaceReviewBadge({ variant = 'card', className = '' }) {
               d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
             />
           </svg>
-        </div>
 
         <div>
           <div className="flex items-center gap-2">

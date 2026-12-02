@@ -196,24 +196,22 @@ export function InquiriesAdminView() {
           </div>
         ) : filtered.length === 0 ? (
           <div className="py-16 flex flex-col items-center justify-center text-center px-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-700 dark:text-amber-400 font-mono text-[10px] uppercase tracking-widest mb-3">
-              <span>AU · 916.6</span>
-              <span className="text-muted-foreground/40">•</span>
-              <span>ATELIER REGISTRY</span>
-            </div>
-            <h4 className="text-sm font-medium text-foreground">No matching records found</h4>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+              AU · 916.6 · Atelier Registry
+            </span>
+            <h4 className="text-sm font-medium text-foreground">No matching records</h4>
             <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-              Showroom appointments and inquiries will populate here automatically.
+              Showroom appointments and inquiries will appear here.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-border/60">
             {filtered.map((item) => {
               const isApt = item.requestType === 'Appointment' || Boolean(item.appointmentDate);
               return (
                 <div
                   key={item._id}
-                  className="p-4 rounded-xl border border-border/70 bg-muted/20 hover:bg-muted/40 transition-colors flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+                  className="py-3.5 px-2 -mx-2 rounded-md hover:bg-muted/30 transition-none flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
                 >
                   <div className="space-y-2 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -234,7 +232,7 @@ export function InquiriesAdminView() {
                           )}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-muted/40 text-foreground border border-border/80 hover:bg-muted transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded bg-muted/40 text-foreground border border-border/80 hover:bg-muted transition-none"
                           title="Open direct WhatsApp conversation"
                         >
                           <Phone className="size-3 text-muted-foreground" />
@@ -242,12 +240,12 @@ export function InquiriesAdminView() {
                         </a>
                       )}
                       {isApt && (
-                        <span className="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300">
+                        <span className="text-[10px] uppercase font-mono tracking-wider px-1.5 py-0.5 rounded border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300">
                           Showroom Appointment
                         </span>
                       )}
                       <span
-                        className={`text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full border ${
+                        className={`text-[10px] uppercase font-mono tracking-wider px-1.5 py-0.5 rounded border ${
                           item.status === 'Confirmed'
                             ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25'
                             : item.status === 'Replied' || item.status === 'Completed'

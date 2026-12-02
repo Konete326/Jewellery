@@ -22,7 +22,7 @@ export function RatesAdminHeader({
           <h1 className="text-2xl font-serif font-light text-foreground tracking-tight">
             Gold Rates
           </h1>
-          <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full border border-border/80 bg-muted/40 text-foreground">
+          <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded border border-border bg-muted/40 text-foreground">
             {isOverride ? 'Manual Rate' : 'Market Live'}
           </span>
         </div>

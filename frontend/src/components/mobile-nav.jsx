@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Portal } from "@/components/portal";
 import { getAuthUser, logoutUser } from "@/lib/auth";
-import { XIcon, MenuIcon, ShieldCheck, LogOut, Download, MapPin, Truck } from "lucide-react";
+import { XIcon, MenuIcon, LayoutDashboard, LogOut, Download, MapPin, Truck } from "lucide-react";
 import { UserIcon, SearchIcon, HeartIcon } from "@/components/icons";
 
 export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
@@ -61,14 +61,16 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 				<Portal>
 					<div
 						className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity cursor-pointer animate-in fade-in duration-200"
-						onClick={() => setOpen(false)}
+						onPointerDown={(e) => {
+							if (e.target === e.currentTarget) setOpen(false);
+						}}
 					/>
 
 					<aside
 						id="mobile-menu"
 						role="dialog"
 						aria-modal="true"
-						className="fixed inset-y-0 right-0 z-50 w-full max-w-xs sm:max-w-sm bg-background border-l border-border shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200"
+						className="fixed inset-y-0 right-0 z-50 w-full max-w-xs sm:max-w-sm bg-background border-l border-border shadow-lg flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200"
 					>
 						<div>
 							<div className="flex items-center justify-between p-4 border-b border-border/70">
@@ -91,7 +93,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									type="button"
 									onClick={() => setOpen(false)}
 									aria-label="Close menu"
-									className="size-8 rounded-lg border border-border/70 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
+									className="size-9 rounded-md border border-border/70 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
 								>
 									<XIcon className="size-4" />
 								</button>
@@ -106,7 +108,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 											if (onOpenSearch) onOpenSearch();
 											else window.dispatchEvent(new CustomEvent("khalil_open_search"));
 										}}
-										className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-border/80 bg-muted/30 hover:bg-muted text-xs font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+										className="flex items-center justify-center gap-2 h-10 px-3 rounded-md border border-border/80 bg-muted/30 hover:bg-muted text-xs font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
 									>
 										<SearchIcon size={14} className="shrink-0" />
 										<span>Search</span>
@@ -118,12 +120,12 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 											if (onOpenVault) onOpenVault();
 											else window.dispatchEvent(new CustomEvent("khalil_open_vault"));
 										}}
-										className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-border/80 bg-muted/30 hover:bg-muted text-xs font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
+										className="flex items-center justify-center gap-2 h-10 px-3 rounded-md border border-border/80 bg-muted/30 hover:bg-muted text-xs font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
 									>
 										<HeartIcon size={14} className="shrink-0 text-rose-500" />
 										<span>Wishlist</span>
 										{vaultCount > 0 && (
-											<span className="bg-rose-600 text-white text-[9px] px-1.5 py-0.2 rounded-full font-mono">
+											<span className="bg-rose-600 text-white text-[9px] px-1.5 py-0.5 rounded-sm font-mono">
 												{vaultCount}
 											</span>
 										)}
@@ -134,7 +136,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Home</span>
 										<span className="text-muted-foreground text-xs font-mono">01</span>
@@ -142,7 +144,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/shop"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Shop All Jewellery</span>
 										<span className="text-muted-foreground text-xs font-mono">02</span>
@@ -150,7 +152,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/masterpieces"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Masterpieces &amp; Living Archive</span>
 										<span className="text-muted-foreground text-xs font-mono">03</span>
@@ -158,7 +160,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/rates"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Live Gold Rates</span>
 										<span className="text-muted-foreground text-xs font-mono">04</span>
@@ -166,7 +168,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/about"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>About Khalil &amp; Sons</span>
 										<span className="text-muted-foreground text-xs font-mono">05</span>
@@ -174,7 +176,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/reviews"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Client Reviews &amp; Appraisals</span>
 										<span className="text-muted-foreground text-xs font-mono">06</span>
@@ -182,7 +184,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/contact"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Showroom &amp; Consultation</span>
 										<span className="text-muted-foreground text-xs font-mono">07</span>
@@ -190,7 +192,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Link
 										to="/track-order"
 										onClick={() => setOpen(false)}
-										className="flex items-center justify-between p-2.5 rounded-lg text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
+										className="flex items-center justify-between px-3 py-3 rounded-md text-sm font-serif text-foreground hover:bg-muted/60 transition-colors"
 									>
 										<span>Track Atelier Order</span>
 										<span className="text-muted-foreground text-xs font-mono">08</span>
@@ -211,22 +213,22 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 											<span className="text-[10px] text-muted-foreground truncate font-mono">{user.email}</span>
 										</div>
 									</div>
-									<Button asChild variant="outline" className="w-full border-border text-foreground hover:bg-muted text-xs h-9 cursor-pointer" onClick={() => setOpen(false)}>
+									<Button asChild variant="outline" className="w-full border-border text-foreground hover:bg-muted text-xs h-10 cursor-pointer" onClick={() => setOpen(false)}>
 										<Link to="/track-order" className="flex items-center justify-center gap-1.5">
 											<Truck className="size-3.5 text-amber-600 dark:text-amber-400" />
 											<span>Track Active Order</span>
 										</Link>
 									</Button>
-									<Button asChild variant="outline" className="w-full border-border text-foreground hover:bg-muted text-xs h-9 cursor-pointer" onClick={() => setOpen(false)}>
+									<Button asChild variant="outline" className="w-full border-border text-foreground hover:bg-muted text-xs h-10 cursor-pointer" onClick={() => setOpen(false)}>
 										<Link to="/account" className="flex items-center justify-center gap-1.5">
 											<MapPin className="size-3.5 text-amber-600 dark:text-amber-400" />
 											<span>Saved Addresses</span>
 										</Link>
 									</Button>
 									{isAdmin && (
-										<Button asChild className="w-full bg-foreground text-background hover:bg-neutral-800 text-xs h-9 cursor-pointer" onClick={() => setOpen(false)}>
+										<Button asChild className="w-full bg-foreground text-background hover:bg-neutral-800 text-xs h-10 cursor-pointer" onClick={() => setOpen(false)}>
 											<Link to="/admin" className="flex items-center justify-center gap-1.5">
-												<ShieldCheck className="size-3.5" />
+												<LayoutDashboard className="size-3.5" />
 												<span>Admin Dashboard</span>
 											</Link>
 										</Button>
@@ -234,7 +236,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									<Button
 										type="button"
 										variant="outline"
-										className="w-full border-border text-muted-foreground hover:text-destructive hover:bg-destructive/10 text-xs h-9 cursor-pointer"
+										className="w-full border-border text-muted-foreground hover:text-destructive hover:bg-destructive/10 text-xs h-10 cursor-pointer"
 										onClick={handleLogout}
 									>
 										<LogOut className="size-3.5 mr-1.5" />
@@ -242,7 +244,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 									</Button>
 								</>
 							) : (
-								<Button asChild className="w-full bg-foreground text-background hover:bg-neutral-800 text-xs h-9 cursor-pointer" onClick={() => setOpen(false)}>
+								<Button asChild className="w-full bg-foreground text-background hover:bg-neutral-800 text-xs h-10 cursor-pointer" onClick={() => setOpen(false)}>
 									<Link to="/auth" className="flex items-center justify-center gap-1.5">
 										<UserIcon size={15} className="shrink-0" />
 										<span>Sign In</span>
@@ -254,7 +256,7 @@ export function MobileNav({ onOpenSearch, onOpenVault, vaultCount = 0 }) {
 								<Button
 									type="button"
 									variant="outline"
-									className="w-full border-border text-foreground hover:bg-muted text-xs h-9 cursor-pointer"
+									className="w-full border-border text-foreground hover:bg-muted text-xs h-10 cursor-pointer"
 									onClick={() => {
 										setOpen(false);
 										window.dispatchEvent(new CustomEvent("khalil_open_pwa_prompt"));

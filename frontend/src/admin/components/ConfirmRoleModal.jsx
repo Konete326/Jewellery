@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { X } from 'lucide-react';
 import { LumaSpin } from '@/components/ui/luma-spin';
 
 export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) {
@@ -14,10 +14,10 @@ export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) 
         type="button"
         aria-label="Close dialog overlay"
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-xs cursor-default w-full h-full border-0 p-0 focus-visible:outline-none"
+        className="absolute inset-0 bg-black/60 cursor-default w-full h-full border-0 p-0 focus-visible:outline-none"
         tabIndex={-1}
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
         <button
           type="button"
           aria-label="Close"
@@ -28,25 +28,19 @@ export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) 
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div className={`size-11 rounded-full flex items-center justify-center shrink-0 border ${
-            isCurrentAdmin
-              ? 'bg-neutral-100 text-neutral-800 border-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:border-neutral-700'
-              : 'bg-purple-500/10 text-purple-600 border-purple-500/20'
-          }`}>
-            {isCurrentAdmin ? <ShieldAlert className="size-5" /> : <ShieldCheck className="size-5" />}
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground">
-              {isCurrentAdmin ? 'Revoke Administrator Access' : 'Promote to Administrator'}
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Change privileges for {user.name}
-            </p>
-          </div>
+        <div className="pb-3 mb-4 border-b border-border">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+            Access Control
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground">
+            {isCurrentAdmin ? 'Revoke Administrator Access' : 'Promote to Administrator'}
+          </h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Update role for {user.name}
+          </p>
         </div>
 
-        <div className="p-3 rounded-xl bg-muted/30 border border-border/70 mb-4 flex items-center gap-3">
+        <div className="p-3 rounded-lg bg-muted/30 border border-border mb-4 flex items-center gap-3">
           {user.avatar ? (
             <img
               src={user.avatar}
@@ -55,7 +49,7 @@ export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) 
               className="size-9 rounded-full object-cover shrink-0 border border-border"
             />
           ) : (
-            <div className="size-9 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 font-semibold flex items-center justify-center text-xs shrink-0">
+            <div className="size-9 rounded-full bg-muted text-foreground border border-border font-semibold flex items-center justify-center text-xs shrink-0">
               {(user.name || user.email || 'U').charAt(0).toUpperCase()}
             </div>
           )}
@@ -63,7 +57,7 @@ export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) 
             <p className="text-xs font-semibold text-foreground truncate">{user.name}</p>
             <p className="text-[11px] text-muted-foreground truncate font-mono">{user.email}</p>
           </div>
-          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border border-border bg-background">
+          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded border border-border bg-background shrink-0">
             {user.role} → {targetRole}
           </span>
         </div>
@@ -71,21 +65,21 @@ export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) 
         <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
           {isCurrentAdmin ? (
             <>
-              Are you sure you want to demote <strong className="text-foreground">{user.name}</strong> to a regular customer? They will immediately lose access to the administrative dashboard, customer inquiries, and gallery management.
+              Demote <strong className="text-foreground">{user.name}</strong> to customer? They will immediately lose access to the admin panel.
             </>
           ) : (
             <>
-              Are you sure you want to promote <strong className="text-foreground">{user.name}</strong> to an Administrator? They will be granted full access to view inquiries, reply to clients, and manage catalog pieces.
+              Promote <strong className="text-foreground">{user.name}</strong> to administrator? They will gain full access to orders, inquiries, and catalog management.
             </>
           )}
         </p>
 
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="px-4 py-2 text-xs font-medium rounded-lg border border-border bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-medium rounded-md border border-border bg-background hover:bg-muted text-foreground transition-none cursor-pointer"
           >
             Cancel
           </button>
@@ -93,10 +87,10 @@ export function ConfirmRoleModal({ isOpen, onClose, onConfirm, user, loading }) 
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`px-4 py-2 text-xs font-medium rounded-lg text-white transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-50 ${
+            className={`px-4 py-2 text-xs font-medium rounded-md transition-none cursor-pointer flex items-center gap-2 disabled:opacity-50 ${
               isCurrentAdmin
-                ? 'bg-amber-600 hover:bg-amber-700'
-                : 'bg-purple-600 hover:bg-purple-700'
+                ? 'bg-amber-600 hover:bg-amber-700 text-white'
+                : 'bg-foreground hover:bg-foreground/90 text-background'
             }`}
           >
             {loading && <LumaSpin variant="white" size={14} />}

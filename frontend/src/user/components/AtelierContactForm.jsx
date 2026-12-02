@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Send, Loader2, ShieldCheck, Lock, CheckCircle2, Copy, Check, MessageSquare, Plus } from 'lucide-react';
+import { Send, Loader2, Lock, CheckCircle2, Copy, Check, MessageSquare, Plus } from 'lucide-react';
 import { submitInquiry } from '@/api/inquiryApi';
 import { normalizePhoneToE164, createWhatsAppInquiryUrl } from '@/utils/phone';
 import { LuxuryButton } from './LuxuryButton';
@@ -134,10 +134,10 @@ export function AtelierContactForm({ onSuccess }) {
     );
 
     return (
-      <div className="rounded-2xl border border-border/80 bg-white p-6 sm:p-8 shadow-xs flex flex-col justify-between h-full gap-5 animate-in fade-in duration-200">
+      <div className="rounded-xl border border-border bg-white p-6 sm:p-8 flex flex-col justify-between h-full gap-5 animate-in fade-in duration-200">
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-border/70">
-            <span className="font-mono text-[9px] uppercase tracking-widest text-amber-900/90 dark:text-amber-200 border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 rounded-full font-medium">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-900 dark:text-amber-300 font-medium">
               AU · INQUIRY RECEIVED
             </span>
             <span className="text-xs text-muted-foreground font-mono">
@@ -213,41 +213,36 @@ export function AtelierContactForm({ onSuccess }) {
   }
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-white p-5 sm:p-7 shadow-xs flex flex-col justify-between h-full gap-4">
+    <div className="rounded-xl border border-border bg-white p-5 sm:p-7 flex flex-col justify-between h-full gap-4">
       <div>
         <h3 className="text-xl sm:text-2xl font-serif font-light text-foreground tracking-tight">
           Send Us a Message
         </h3>
         <p className="text-xs text-muted-foreground font-light leading-relaxed mt-0.5">
-          For any questions, general inquiries, custom orders, or customer support, write to us below.
+          For questions, custom orders, or showroom inquiries, write to us below.
         </p>
       </div>
 
       {!user ? (
-        <div className="p-3.5 rounded-xl border border-amber-500/25 bg-amber-500/5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="size-8 rounded-full bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-900 font-serif font-semibold text-xs shrink-0">
-              KS
-            </div>
-            <div className="min-w-0">
-              <span className="text-xs font-medium text-foreground block truncate">
-                Sign In Required
-              </span>
-              <span className="text-[11px] text-muted-foreground block truncate">
-                Sign in to receive instant email confirmations and inquiry updates.
-              </span>
-            </div>
+        <div className="p-3.5 rounded-lg border border-border bg-muted/30 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="text-xs font-medium text-foreground block truncate">
+              Sign In Required
+            </span>
+            <span className="text-[11px] text-muted-foreground block truncate">
+              Sign in to receive email confirmations and inquiry updates.
+            </span>
           </div>
           <Button
             type="button"
             onClick={() => navigate('/auth', { state: { from: location } })}
-            className="h-8 px-3 text-xs bg-foreground text-background hover:bg-neutral-800 shrink-0 cursor-pointer shadow-xs"
+            className="min-h-[38px] px-4 text-xs bg-foreground text-background hover:bg-neutral-800 shrink-0 cursor-pointer"
           >
             Sign In
           </Button>
         </div>
       ) : (
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-muted/40 border border-border/80 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted/40 border border-border text-xs text-muted-foreground">
           <CheckCircle2 className="size-3.5 text-amber-700 shrink-0" />
           <span className="truncate">
             Submitting as <strong className="text-foreground font-medium">{user.name}</strong> ({user.email})
@@ -345,9 +340,8 @@ export function AtelierContactForm({ onSuccess }) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-border/80">
-          <span className="flex items-center gap-1.5 text-xs text-muted-foreground font-light">
-            <ShieldCheck className="size-3.5 text-amber-700" />
-            <span>Official confirmation will be delivered to your email</span>
+          <span className="text-xs text-muted-foreground font-light">
+            Confirmation is sent to your email upon submission.
           </span>
 
           <LuxuryButton

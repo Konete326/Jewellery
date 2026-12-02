@@ -263,14 +263,14 @@ export function GalleryReviewsSection({ piece, reviews = [], onOpenReviewModal }
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {carouselItems.map((item) => (
-            <div
+              <div
               key={item.id}
-              className="p-4 sm:p-5 rounded-2xl border border-neutral-200/80 bg-white shadow-xs flex flex-col justify-between space-y-4 hover:border-neutral-400/60 transition-colors"
+              className="p-4 sm:p-5 rounded-xl border border-neutral-200 bg-white flex flex-col justify-between space-y-4 hover:border-neutral-400/60 transition-colors"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="size-11 rounded-xl overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200">
+                    <div className="size-11 rounded-lg overflow-hidden bg-neutral-100 shrink-0 border border-neutral-200">
                       <img
                         src={item.masterpieceImage}
                         alt={item.masterpieceTitle}

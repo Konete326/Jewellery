@@ -42,7 +42,7 @@ export function OrderClientDetails({ order }) {
           Fulfillment Policy
         </span>
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-amber-600/30 bg-amber-500/5 text-amber-700 dark:text-amber-400 font-medium">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono border border-amber-600/30 bg-amber-500/5 text-amber-700 dark:text-amber-400 font-medium">
             <Store className="size-3" />
             <span>Showroom Collection Policy</span>
           </span>

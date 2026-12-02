@@ -38,7 +38,7 @@ export function ProfileContactBentoCard({
           </div>
 
           <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
-            <Radio className="size-2 animate-pulse" />
+            <Radio className="size-2.5" />
             <span>Live Sync</span>
           </span>
         </div>

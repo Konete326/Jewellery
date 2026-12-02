@@ -95,13 +95,13 @@ export function Skiper54({
                   animate={{
                     clipPath:
                       current !== index
-                        ? "inset(10% 0 10% 0 round 1.5rem)"
-                        : "inset(0 0 0 0 round 1.5rem)",
+                        ? "inset(10% 0 10% 0 round 0.75rem)"
+                        : "inset(0 0 0 0 round 0.75rem)",
                     scale: current === index ? 1.03 : 0.94,
                     opacity: current === index ? 1 : 0.72
                   }}
                   transition={{ duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
-                  className="h-full w-full overflow-hidden rounded-3xl shadow-xl cursor-pointer"
+                  className="h-full w-full overflow-hidden rounded-xl shadow-sm cursor-pointer"
                   onClick={() => {
                     if (current === index) {
                       navigate(`/masterpieces/${targetId}`);
@@ -111,8 +111,8 @@ export function Skiper54({
                   }}
                 >
                   <div className={cn(
-                    "relative h-full w-full bg-neutral-900 border overflow-hidden rounded-3xl group/card transition-all duration-500",
-                    current === index ? "border-white/40 shadow-xl" : "border-neutral-800"
+                    "relative h-full w-full bg-neutral-900 border overflow-hidden rounded-xl group/card transition-all duration-500",
+                    current === index ? "border-white/40" : "border-neutral-800"
                   )}>
                     <img
                       src={src}

@@ -1,5 +1,4 @@
 import React from 'react';
-import { PackageCheck, Clock, Hammer, CheckCircle2, AlertCircle } from 'lucide-react';
 import { formatPKR } from '@/utils/pricing';
 
 export function OrdersMetrics({ orders = [] }) {
@@ -22,73 +21,53 @@ export function OrdersMetrics({ orders = [] }) {
       label: 'Total Orders',
       value: total,
       sub: `${formatPKR(totalValue)} volume`,
-      icon: PackageCheck,
-      badgeText: 'ALL TIME',
-      badgeClass: 'border-border/80 bg-muted/30 text-foreground'
+      code: 'ALL'
     },
     {
       label: 'Pending Verification',
       value: pendingCount,
-      sub: 'Awaiting atelier review',
-      icon: Clock,
-      badgeText: 'STEP 1-3',
-      badgeClass: 'border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+      sub: 'Awaiting review',
+      code: 'REVIEW'
     },
     {
-      label: 'In Atelier Workshop',
+      label: 'In Workshop',
       value: inWorkshopCount,
-      sub: 'Confirmed & processing',
-      icon: Hammer,
-      badgeText: 'ACTIVE CRAFT',
-      badgeClass: 'border-neutral-400/30 bg-muted/60 text-foreground'
+      sub: 'Confirmed & crafting',
+      code: 'CRAFT'
     },
     {
       label: 'Ready & Collected',
       value: readyOrDelivered,
-      sub: 'Showroom pickup fulfillment',
-      icon: CheckCircle2,
-      badgeText: 'PICKUP READY',
-      badgeClass: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+      sub: 'Showroom pickup',
+      code: 'PICKUP'
     },
     {
       label: 'Payment Pending',
       value: unpaidOrPartial,
-      sub: 'Unpaid or partial advance',
-      icon: AlertCircle,
-      badgeText: 'SETTLEMENT',
-      badgeClass: 'border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-400'
+      sub: 'Unpaid or partial',
+      code: 'DUE'
     }
   ];
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-      {cards.map((c, i) => {
-        const IconComponent = c.icon;
-        return (
-          <div
-            key={i}
-            className="p-4 rounded-xl border border-border/80 bg-card/60 backdrop-blur-xs flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-muted-foreground">{c.label}</span>
-              <span
-                className={`text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border font-medium ${c.badgeClass}`}
-              >
-                {c.badgeText}
-              </span>
-            </div>
-            <div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
-                  {c.value}
-                </span>
-                <IconComponent className="size-3.5 text-muted-foreground/60 inline-block" />
-              </div>
-              <p className="text-[11px] text-muted-foreground mt-0.5 font-light">{c.sub}</p>
-            </div>
+      {cards.map((c) => (
+        <div
+          key={c.label}
+          className="p-4 rounded-lg border border-border bg-card flex flex-col justify-between"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">{c.label}</span>
+            <span className="text-[10px] font-mono text-muted-foreground/70">{c.code}</span>
           </div>
-        );
-      })}
+          <div>
+            <span className="font-serif text-2xl font-semibold tracking-tight text-foreground tabular-nums block">
+              {c.value}
+            </span>
+            <p className="text-[11px] text-muted-foreground mt-0.5 tabular-nums">{c.sub}</p>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

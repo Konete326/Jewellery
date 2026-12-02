@@ -18,9 +18,9 @@ export function DesktopNav() {
 						key={link.id}
 						to={link.path}
 						className={cn(
-							"inline-flex h-9 items-center justify-center rounded-md px-3 text-xs tracking-widest uppercase transition-colors font-medium select-none",
+							"inline-flex h-10 items-center justify-center rounded-md px-3.5 text-xs tracking-widest uppercase transition-colors font-medium select-none",
 							isActive
-								? "text-foreground bg-accent/60 shadow-2xs font-semibold"
+								? "text-foreground bg-accent/60 font-semibold"
 								: "text-muted-foreground hover:text-foreground hover:bg-accent/40"
 						)}
 					>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Gem, Loader2, Save } from 'lucide-react';
+import { X, Loader2, Save } from 'lucide-react';
 import { JEWELLERY_CATEGORIES } from '@/constants/categories';
 import { fetchCategories } from '@/api/categoryApi';
 
@@ -74,18 +74,16 @@ export function EditGalleryModal({ isOpen, onClose, onSave, item, loading }) {
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-2 mb-2">
-          <div className="size-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
-            <Gem className="size-4" />
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground">
-              Edit Gallery Masterpiece
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Modify title and description for live display.
-            </p>
-          </div>
+        <div className="pb-3 mb-2 border-b border-border">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+            Gallery Entry
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground">
+            Edit Gallery Piece
+          </h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Update title, category, and description.
+          </p>
         </div>
 
         {errorMsg && (

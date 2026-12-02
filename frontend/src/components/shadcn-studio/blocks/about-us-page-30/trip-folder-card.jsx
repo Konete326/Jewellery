@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -41,17 +40,17 @@ const TripFolderCard = () => {
   return (
     <Card
       onClick={handleCardClick}
-      className='ring-foreground/10 bg-card cursor-pointer justify-between overflow-visible rounded-3xl p-5 shadow-xs ring-1 transition-all hover:ring-amber-500/40 border-border flex flex-col gap-4 h-[310px]'
+      className='bg-card cursor-pointer justify-between overflow-visible rounded-xl p-5 transition-colors hover:border-amber-500/40 border border-border flex flex-col gap-4 h-[310px]'
     >
       <div className='group/folder relative flex h-48 items-end justify-center pt-4 overflow-visible'>
-        <div className='border-foreground/15 bg-muted/70 absolute bottom-0 left-1/2 z-0 h-36 w-52 sm:h-40 sm:w-64 -translate-x-1/2 rounded-2xl border shadow-inner' />
+        <div className='border-border bg-muted/70 absolute bottom-0 left-1/2 z-0 h-36 w-52 sm:h-40 sm:w-64 -translate-x-1/2 rounded-xl border' />
 
         {JEWELRY_PHOTOS.map((photo, i) => (
           <div
             key={photo.src}
             style={{ zIndex: i + 1 }}
             className={cn(
-              'absolute aspect-4/3 w-36 sm:w-44 rounded-xl overflow-hidden shadow-lg transition-all duration-500 border border-border/80 bg-neutral-900',
+              'absolute aspect-4/3 w-36 sm:w-44 rounded-lg overflow-hidden shadow-md transition-all duration-500 border border-border/80 bg-neutral-900',
               expanded ? photo.expanded : cn(photo.collapsed, photo.hover)
             )}
           >
@@ -72,11 +71,11 @@ const TripFolderCard = () => {
             expanded && 'transform-[perspective(4000px)_rotateX(-45deg)]'
           )}
         >
-          <div className='w-48 sm:w-56 h-14 sm:h-16 bg-amber-500/20 border border-amber-500/40 rounded-2xl backdrop-blur-md flex flex-col items-center justify-center shadow-md px-4'>
-            <span className='text-xs uppercase font-mono tracking-widest text-amber-900 font-bold'>
+          <div className='w-48 sm:w-56 h-14 sm:h-16 bg-background/95 border border-border rounded-lg flex flex-col items-center justify-center shadow-sm px-4'>
+            <span className='text-xs uppercase font-mono tracking-widest text-foreground font-semibold'>
               Jewellery Vault
             </span>
-            <span className='text-[10px] text-amber-800/80 font-mono tracking-wider'>
+            <span className='text-[10px] text-muted-foreground font-mono tracking-wider'>
               Selected Pieces
             </span>
           </div>
@@ -88,12 +87,9 @@ const TripFolderCard = () => {
           <p className='text-foreground text-base sm:text-lg font-medium font-serif'>
             Jewellery Collection
           </p>
-          <Badge
-            variant='secondary'
-            className='text-foreground h-6 rounded-md bg-muted font-light text-[11px] px-2'
-          >
-            Featured
-          </Badge>
+          <span className='text-[10px] font-mono uppercase tracking-widest text-muted-foreground'>
+            AU · 916
+          </span>
         </div>
         <button
           type='button'

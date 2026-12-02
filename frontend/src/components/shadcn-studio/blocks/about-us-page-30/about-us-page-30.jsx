@@ -43,7 +43,7 @@ const AboutUsPage = () => {
 
             <TripFolderCard />
 
-            <Card className='ring-foreground/10 bg-muted/40 border border-border/80 overflow-visible rounded-3xl shadow-xs ring-1 sm:col-span-2 h-[260px] p-0 flex flex-col justify-between'>
+            <Card className='bg-muted/40 border border-border/80 overflow-visible rounded-xl sm:col-span-2 h-[260px] p-0 flex flex-col justify-between'>
               <CardContent className='h-full p-6'>
                 <SurpriseNote />
               </CardContent>

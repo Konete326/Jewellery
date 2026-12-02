@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Mail, Send, Users, CheckCircle2, Clock, ExternalLink } from 'lucide-react';
+import { X, Send, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { ratesApi } from '@/api/ratesApi';
 import { toast } from 'sonner';
 
@@ -80,18 +79,16 @@ export function RatesBroadcastModal({ isOpen, onClose, rates, onBroadcastSuccess
           <X className="size-4" />
         </button>
 
-        <div className="flex items-start gap-3">
-          <div className="size-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/20">
-            <Mail className="size-5" />
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-light text-foreground tracking-tight">
-              Broadcast Bullion Rates via Email
-            </h3>
-            <p className="text-xs text-muted-foreground font-light mt-0.5">
-              Notify registered atelier collectors with today's certified valuations
-            </p>
-          </div>
+        <div className="pb-3 border-b border-border">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+            Client Notification
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground tracking-tight">
+            Broadcast Bullion Rates
+          </h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Email today's certified gold rates to registered clients.
+          </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">

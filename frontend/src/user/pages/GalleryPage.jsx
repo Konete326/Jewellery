@@ -12,7 +12,6 @@ import { galleryApi } from '@/api/galleryApi';
 import { updatePageSEO } from '@/utils/seo';
 import { broadcastCartUpdate, subscribeToTabSync, getCartStorageKey } from '@/utils/tabSync';
 import { getLocalCart, saveLocalCart } from '@/utils/cartStorage';
-import { Gem } from 'lucide-react';
 
 const PAGE_SIZE = 9;
 
@@ -197,8 +196,10 @@ export function GalleryPage() {
                 ))}
               </div>
             ) : galleryItems.length === 0 ? (
-              <div className="rounded-2xl border border-neutral-300/80 bg-white p-12 text-center max-w-md mx-auto shadow-sm">
-                <Gem className="size-8 text-neutral-600 mx-auto mb-4" />
+              <div className="rounded-xl border border-neutral-300/80 bg-white p-12 text-center max-w-md mx-auto">
+                <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1 mb-4">
+                  AU · 916.6
+                </span>
                 <h3 className="font-headline text-2xl text-[#2d3435] mb-2 font-normal">
                   Gallery Updating
                 </h3>

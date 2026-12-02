@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Gem, ShieldCheck, ChevronLeft, ChevronRight, BookOpen } from 'lucide-react'
+import { ChevronLeft, ChevronRight, BookOpen } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const NOTES = [
@@ -59,10 +59,10 @@ const SurpriseNote = () => {
               type='button'
               onClick={() => setStep(idx)}
               className={cn(
-                'px-2.5 py-1 rounded-full text-[11px] font-mono tracking-wider transition-all duration-150 cursor-pointer shrink-0',
+                'px-2.5 py-1.5 rounded-md text-[11px] font-mono tracking-wider transition-colors duration-150 cursor-pointer shrink-0 border',
                 idx === step
-                  ? 'bg-gradient-to-r from-amber-800 via-amber-700 to-amber-800 text-amber-100 font-medium shadow-xs border border-amber-500/40'
-                  : 'bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground'
+                  ? 'bg-foreground text-background font-medium border-foreground'
+                  : 'bg-background text-muted-foreground border-border/70 hover:bg-muted hover:text-foreground'
               )}
             >
               {item.category}
@@ -75,7 +75,7 @@ const SurpriseNote = () => {
             type='button'
             onClick={prevStep}
             aria-label='Previous note'
-            className='size-7 rounded-md border border-border/80 bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer'
+            className='size-8 rounded-md border border-border/80 bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer'
           >
             <ChevronLeft className='size-3.5' />
           </button>
@@ -86,7 +86,7 @@ const SurpriseNote = () => {
             type='button'
             onClick={nextStep}
             aria-label='Next note'
-            className='size-7 rounded-md border border-border/80 bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer'
+            className='size-8 rounded-md border border-border/80 bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer'
           >
             <ChevronRight className='size-3.5' />
           </button>
@@ -98,13 +98,11 @@ const SurpriseNote = () => {
         className='my-auto py-2 cursor-pointer transition-opacity duration-150'
       >
         <div className='flex items-center justify-between mb-2'>
-          <span className='inline-flex items-center gap-1.5 text-[10px] uppercase font-mono tracking-widest text-amber-700 dark:text-amber-400 font-semibold'>
-            <Gem className='size-3.5 text-amber-600 dark:text-amber-400' />
-            <span>{note.title}</span>
+          <span className='text-[10px] uppercase font-mono tracking-widest text-amber-700 dark:text-amber-400 font-semibold'>
+            {note.title}
           </span>
-          <span className='inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-mono font-medium'>
-            <ShieldCheck className='size-3.5' />
-            <span>Verified</span>
+          <span className='text-[10px] uppercase tracking-widest text-muted-foreground font-mono font-medium'>
+            AU · 916.6 · Verified
           </span>
         </div>
 

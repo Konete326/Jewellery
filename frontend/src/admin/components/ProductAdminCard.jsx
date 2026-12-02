@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pencil, Trash2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Pencil, Trash2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const PURITY_HALLMARKS = {
@@ -60,8 +60,8 @@ export function ProductAdminCard({
   };
 
   return (
-    <div className={`rounded-2xl border bg-card overflow-hidden shadow-xs transition-all flex flex-col justify-between hover:border-foreground/30 ${
-      isPublished ? 'border-border/80' : 'border-border/50 opacity-75'
+    <div className={`rounded-lg border bg-card overflow-hidden flex flex-col justify-between hover:border-foreground/30 transition-none ${
+      isPublished ? 'border-border' : 'border-border/60 opacity-75'
     }`}>
       <div>
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900 border-b border-border/80">
@@ -70,11 +70,11 @@ export function ProductAdminCard({
               src={primaryImage}
               alt={product.title}
               onError={() => setImgError(true)}
-              className="size-full object-cover transition-transform duration-500 hover:scale-105"
+              className="size-full object-cover"
             />
           ) : (
-            <div className="size-full flex flex-col items-center justify-center bg-gradient-to-br from-amber-500/10 via-neutral-900 to-amber-500/5 p-4 text-center">
-              <span className="font-serif italic font-bold text-amber-400 text-lg tracking-wider">
+            <div className="size-full flex flex-col items-center justify-center bg-neutral-900 p-4 text-center">
+              <span className="font-serif italic font-semibold text-amber-400 text-lg tracking-wider">
                 {hallmark}
               </span>
               <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 mt-1">
@@ -132,12 +132,11 @@ export function ProductAdminCard({
               {product.title}
             </h3>
             <div className="mt-1 flex items-baseline justify-between gap-2">
-              <span className="font-mono text-base font-bold text-foreground">
+              <span className="font-mono text-base font-bold text-foreground tabular-nums">
                 {formatPKR(displayPrice)}
               </span>
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-medium border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300">
-                <span className="size-1 rounded-full bg-emerald-500 animate-pulse" />
-                Dynamic Live Gold Price
+              <span className="text-[10px] font-mono text-muted-foreground">
+                Live Gold Rate
               </span>
             </div>
           </div>

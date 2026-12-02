@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, AlertCircle, CheckCircle } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function ConfirmAccountStatusModal({
@@ -19,10 +19,10 @@ export function ConfirmAccountStatusModal({
         type="button"
         aria-label="Close backdrop"
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-xs cursor-default w-full h-full border-0 p-0 focus-visible:outline-none"
+        className="absolute inset-0 bg-black/60 cursor-default w-full h-full border-0 p-0 focus-visible:outline-none"
         tabIndex={-1}
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xl">
         <button
           type="button"
           aria-label="Close"
@@ -33,34 +33,23 @@ export function ConfirmAccountStatusModal({
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div
-            className={`size-10 rounded-full flex items-center justify-center shrink-0 border ${
-              isDeactivating
-                ? 'bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400'
-                : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-            }`}
-          >
-            {isDeactivating ? <AlertCircle className="size-5" /> : <CheckCircle className="size-5" />}
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground tracking-tight">
-              {isDeactivating ? 'Deactivate Account' : 'Activate Account'}
-            </h3>
-            <p className="text-xs text-muted-foreground font-mono">
-              {account.bankName} · {account.accountType || 'Bank Account'}
-            </p>
-          </div>
+        <div className="pb-3 mb-4 border-b border-border">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+            {account.bankName} · {account.accountType || 'Bank Account'}
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground tracking-tight">
+            {isDeactivating ? 'Deactivate Account' : 'Activate Account'}
+          </h3>
         </div>
 
         <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
           {isDeactivating ? (
             <>
-              Are you sure you want to deactivate <strong className="text-foreground font-medium">{account.bankName} ({account.accountNumber || account.iban})</strong>? Clients will no longer see this receiving account on the website or bank settlement modals until reactivated.
+              Deactivate <strong className="text-foreground font-medium">{account.bankName} ({account.accountNumber || account.iban})</strong>? Clients will not see this account at checkout until reactivated.
             </>
           ) : (
             <>
-              Are you sure you want to activate <strong className="text-foreground font-medium">{account.bankName} ({account.accountNumber || account.iban})</strong>? Clients will immediately see this receiving account for order payments.
+              Activate <strong className="text-foreground font-medium">{account.bankName} ({account.accountNumber || account.iban})</strong>? Clients will see this receiving account for order payments.
             </>
           )}
         </p>
@@ -79,11 +68,7 @@ export function ConfirmAccountStatusModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`h-9 px-5 text-xs font-mono cursor-pointer shadow-xs ${
-              isDeactivating
-                ? 'bg-foreground text-background hover:bg-neutral-800'
-                : 'bg-foreground text-background hover:bg-neutral-800'
-            }`}
+            className="h-9 px-5 text-xs font-mono cursor-pointer bg-foreground text-background hover:bg-foreground/90"
           >
             {loading ? 'Updating...' : isDeactivating ? 'Deactivate Account' : 'Activate Account'}
           </Button>

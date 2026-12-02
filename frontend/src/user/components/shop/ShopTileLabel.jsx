@@ -18,7 +18,7 @@ export function ShopTileLabel({
         className
       )}
     >
-      <div className="relative overflow-hidden rounded-xl border border-white/40 dark:border-white/10 bg-background/90 dark:bg-card/90 p-2 sm:p-2.5 backdrop-blur-xl shadow-lg transition-all duration-300 pointer-events-auto">
+      <div className="relative overflow-hidden rounded-lg border border-border/80 bg-background/95 dark:bg-card/95 p-2 sm:p-2.5 shadow-sm pointer-events-auto">
         <div className="flex items-start justify-between gap-1.5 mb-1.5">
           {href ? (
             <Link

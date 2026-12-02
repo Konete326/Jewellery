@@ -30,10 +30,10 @@ export function PaymentAccountCard({
 
   return (
     <div
-      className={`rounded-2xl border p-5 transition-all flex flex-col justify-between ${
+      className={`rounded-lg border p-5 flex flex-col justify-between ${
         account.isDefault
-          ? 'border-foreground/30 bg-muted/20 shadow-xs'
-          : 'border-border/70 bg-card hover:border-border shadow-xs'
+          ? 'border-foreground/30 bg-muted/15'
+          : 'border-border bg-card hover:border-foreground/20'
       } ${!account.isActive ? 'opacity-65' : ''}`}
     >
       <div>
@@ -43,7 +43,7 @@ export function PaymentAccountCard({
               name={account.bankName}
               type={account.accountType}
               logoUrl={account.logoUrl}
-              className="size-9 rounded-xl shadow-xs shrink-0"
+              className="size-9 rounded-md shrink-0"
             />
             <div className="min-w-0">
               <h4 className="font-serif text-base font-semibold text-foreground tracking-tight truncate">
@@ -57,19 +57,19 @@ export function PaymentAccountCard({
 
           <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
             {account.isDefault && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-foreground bg-muted border border-border px-2 py-0.5 rounded-full font-medium">
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-foreground bg-muted border border-border px-2 py-0.5 rounded font-medium">
                 <Star className="size-2.5 fill-foreground text-foreground" />
                 Primary
               </span>
             )}
             {account.isInstantSettlement && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground border border-border px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground border border-border px-2 py-0.5 rounded">
                 <Zap className="size-2.5" />
                 Instant
               </span>
             )}
             <span
-              className={`inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+              className={`inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border ${
                 account.isActive
                   ? 'text-foreground bg-muted/60 border-border/80'
                   : 'text-muted-foreground bg-muted/20 border-border/60'
@@ -77,7 +77,7 @@ export function PaymentAccountCard({
             >
               <span
                 className={`size-1.5 rounded-full ${
-                  account.isActive ? 'bg-foreground' : 'bg-muted-foreground/60'
+                  account.isActive ? 'bg-emerald-600' : 'bg-muted-foreground/60'
                 }`}
               />
               {account.isActive ? 'Active' : 'Inactive'}

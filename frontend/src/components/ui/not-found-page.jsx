@@ -24,21 +24,9 @@ export function NotFoundPage({
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5 }}
       className={cn("flex min-h-[60svh] flex-col items-center justify-center space-y-6 text-center px-4", className)}
     >
-      <motion.div
-        animate={shouldReduceMotion ? { rotate: 0 } : { rotate: [0, 5, -5, 0] }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                duration: 2,
-                ease: "easeInOut",
-                repeat: Number.POSITIVE_INFINITY,
-              }
-        }
-        className="inline-block"
-      >
-        {icon ?? <Frown className="mx-auto h-24 w-24 text-muted-foreground" />}
-      </motion.div>
+      <div className="inline-block">
+        {icon ?? <Frown className="mx-auto h-20 w-20 text-muted-foreground" />}
+      </div>
       <h1 className="font-bold text-4xl sm:text-5xl text-foreground font-serif tracking-tight">{title}</h1>
       <p className="text-muted-foreground text-lg sm:text-xl font-light">{description}</p>
       <p className="mx-auto max-w-md text-muted-foreground text-xs sm:text-sm font-light leading-relaxed">{helperText}</p>

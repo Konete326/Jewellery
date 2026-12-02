@@ -100,7 +100,7 @@ export function GalleryMasterpieceHero({
     <section className="w-full py-4 md:py-8">
       <div className="grid gap-10 lg:gap-14 lg:grid-cols-12 items-start">
         <div className="lg:col-span-6 xl:col-span-7">
-          <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-muted/20 shadow-xs group">
+          <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/20 group">
             <div
               className={cn(
                 "absolute inset-0 z-10 flex flex-col items-center justify-center bg-gradient-to-r from-muted/50 via-muted/80 to-muted/50 animate-pulse transition-opacity duration-500 pointer-events-none",
@@ -231,7 +231,6 @@ export function GalleryMasterpieceHero({
                   onClick={onOpenReview}
                   className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
-                  <span className="text-amber-500 font-mono">✦</span>
                   <span className="underline underline-offset-4">No reviews yet • Write a review</span>
                 </button>
               )}
@@ -239,10 +238,10 @@ export function GalleryMasterpieceHero({
           )}
 
           {isProduct ? (
-            <div className="mt-5 p-4 rounded-xl border border-border/80 bg-card/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="mt-5 p-4 rounded-xl border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block">
-                  Direct Atelier Live Price
+                  Live Gold Rate Valuation
                 </span>
                 <span className="font-serif text-2xl sm:text-3xl font-light text-foreground">
                   {priceDisplay}
@@ -253,23 +252,17 @@ export function GalleryMasterpieceHero({
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 shrink-0">
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Live Gold Rate
-                </span>
-                <span className={cn(
-                  "text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md border shrink-0",
-                  isOutOfStock
-                    ? "border-destructive/40 bg-destructive/10 text-destructive"
-                    : "border-border/60 bg-muted/40 text-muted-foreground"
-                )}>
-                  {availabilityLabel}
-                </span>
-              </div>
+              <span className={cn(
+                "text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-sm border shrink-0 self-start sm:self-center",
+                isOutOfStock
+                  ? "border-destructive/40 bg-destructive/10 text-destructive"
+                  : "border-border bg-muted/40 text-muted-foreground"
+              )}>
+                {availabilityLabel}
+              </span>
             </div>
           ) : (
-            <div className="mt-5 p-4 rounded-xl border border-border/80 bg-card/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="mt-5 p-4 rounded-xl border border-border bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block">
                   Pricing
@@ -281,15 +274,9 @@ export function GalleryMasterpieceHero({
                   Showcase & Bespoke Inquiry
                 </span>
               </div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 shrink-0">
-                  <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Live Gold Rate Price
-                </span>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground px-2.5 py-1 rounded-md border border-border/60 bg-muted/40 shrink-0">
-                  Showcase Piece
-                </span>
-              </div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground px-2.5 py-1 rounded-sm border border-border bg-muted/40 shrink-0 self-start sm:self-center">
+                Showcase Piece
+              </span>
             </div>
           )}
 

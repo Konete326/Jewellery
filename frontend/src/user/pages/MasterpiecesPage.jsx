@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, X, ChevronDown, SlidersHorizontal, Gem } from 'lucide-react';
+import { Search, X, ChevronDown } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { SearchModal } from '../components/SearchModal';
@@ -162,18 +162,16 @@ export function MasterpiecesPage() {
 
       <main className="flex-1 w-full max-w-[1880px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-12">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-800 dark:text-amber-300 font-mono text-xs uppercase tracking-widest">
-            <span>AU · 916.6 &amp; AU · 999.0</span>
-            <span className="text-muted-foreground/40">•</span>
-            <span>LIVING ARCHIVE</span>
-          </div>
+          <span className="block text-amber-800 dark:text-amber-300 font-mono text-xs uppercase tracking-[0.22em]">
+            AU · 916.6 &amp; AU · 999.0 · Living Archive
+          </span>
 
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground tracking-tight">
             The Masterpiece Archive
           </h1>
 
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-sans">
-            A curated showcase of bespoke bridal jewellery, royal necklace sets, and heritage heirlooms created at our Saddar, Karachi atelier. Each design is custom crafted to patron specifications.
+            A curated showcase of bespoke bridal jewellery, royal necklace sets, and heritage heirlooms created at our Saddar, Karachi showroom.
           </p>
         </div>
 
@@ -229,8 +227,10 @@ export function MasterpiecesPage() {
             </div>
 
             {filteredItems.length === 0 ? (
-              <div className="py-20 text-center max-w-md mx-auto space-y-4 rounded-2xl border border-border/80 bg-card p-8">
-                <Gem className="size-8 text-muted-foreground mx-auto mb-2 opacity-60" />
+              <div className="py-20 text-center max-w-md mx-auto space-y-4 rounded-xl border border-border bg-card p-8">
+                <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1">
+                  AU · 916.6
+                </span>
                 <p className="font-serif text-lg font-semibold text-foreground">No Pieces Found</p>
                 <p className="text-xs text-muted-foreground">
                   No masterpiece jewellery matched your current search or category filter. Try clearing keywords or viewing all pieces.

@@ -1,6 +1,4 @@
 import React from 'react';
-import { Users, Shield, Key } from 'lucide-react';
-import { GoogleIcon } from '@/components/google-icon';
 
 export function UsersMetrics({ users = [] }) {
   const total = users.length;
@@ -11,60 +9,49 @@ export function UsersMetrics({ users = [] }) {
   const cards = [
     {
       label: 'Total Registered',
+      code: 'ALL',
       value: total,
-      sub: 'All registered clientele',
-      icon: Users,
-      color: 'text-neutral-800 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700'
+      sub: 'Registered clientele'
     },
     {
       label: 'Google Sign-In',
+      code: 'OAUTH',
       value: googleCount,
-      sub: `${total > 0 ? Math.round((googleCount / total) * 100) : 0}% of all users`,
-      customIcon: <GoogleIcon className="size-5 shrink-0" />,
-      color: 'bg-background border-border/80 shadow-2xs'
+      sub: `${total > 0 ? Math.round((googleCount / total) * 100) : 0}% of accounts`
     },
     {
       label: 'Email & Password',
+      code: 'LOCAL',
       value: localCount,
-      sub: `${total > 0 ? Math.round((localCount / total) * 100) : 0}% traditional accounts`,
-      icon: Key,
-      color: 'text-amber-800 dark:text-amber-300 bg-amber-500/10 border-amber-500/20'
+      sub: `${total > 0 ? Math.round((localCount / total) * 100) : 0}% of accounts`
     },
     {
-      label: 'Atelier Admins',
+      label: 'Administrators',
+      code: 'ADMIN',
       value: adminCount,
-      sub: 'Elevated management rights',
-      icon: Shield,
-      color: 'text-purple-600 bg-purple-500/10 border-purple-500/20'
+      sub: 'Management access'
     }
   ];
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {cards.map((c, i) => {
-        const IconComponent = c.icon;
-        return (
-          <div
-            key={i}
-            className="p-4 rounded-xl border border-border/80 bg-card/60 backdrop-blur-xs flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-muted-foreground">{c.label}</span>
-              <div
-                className={`size-8 rounded-lg border flex items-center justify-center ${c.color}`}
-              >
-                {c.customIcon ? c.customIcon : <IconComponent className="size-4" />}
-              </div>
-            </div>
-            <div>
-              <p className="font-serif text-2xl font-bold tracking-tight text-foreground">
-                {c.value}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">{c.sub}</p>
-            </div>
+      {cards.map((c) => (
+        <div
+          key={c.label}
+          className="p-4 rounded-lg border border-border bg-card flex flex-col justify-between"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">{c.label}</span>
+            <span className="text-[10px] font-mono text-muted-foreground/70">{c.code}</span>
           </div>
-        );
-      })}
+          <div>
+            <p className="font-serif text-2xl font-semibold tracking-tight text-foreground tabular-nums">
+              {c.value}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5 tabular-nums">{c.sub}</p>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

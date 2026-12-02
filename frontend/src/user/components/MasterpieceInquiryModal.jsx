@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Send, Loader2, ShieldCheck } from 'lucide-react';
+import { X, Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GoogleIcon } from '@/components/google-icon';
 import { submitInquiry } from '@/api/inquiryApi';
@@ -87,12 +87,13 @@ export function MasterpieceInquiryModal({ isOpen, onClose, piece, activeImageUrl
 
   return (
     <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200"
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl flex flex-col gap-4"
+        className="relative w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-lg flex flex-col gap-4"
       >
         <div className="flex items-start justify-between border-b border-border pb-3">
           <div className="flex items-center gap-3">
@@ -219,8 +220,7 @@ export function MasterpieceInquiryModal({ isOpen, onClose, piece, activeImageUrl
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t border-border">
-            <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-              <ShieldCheck className="size-3.5 text-amber-700" />
+            <span className="text-[11px] text-muted-foreground">
               Direct Showroom Response
             </span>
             <div className="flex items-center gap-2">

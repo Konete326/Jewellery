@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, ArrowRight, Gem, Compass, Star, Tag } from 'lucide-react';
+import { Search, X, ArrowRight, Compass, Star, Tag } from 'lucide-react';
 import { galleryApi } from '@/api/galleryApi';
 import { fetchProducts } from '@/api/productApi';
 import { formatPKR } from '@/utils/pricing';
@@ -145,10 +145,14 @@ export function SearchModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-start justify-center p-4 sm:p-6 md:p-10 overflow-y-auto animate-in fade-in duration-200">
+    <div
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 bg-black/65 flex items-start justify-center p-4 sm:p-6 md:p-10 overflow-y-auto animate-in fade-in duration-200"
+    >
       <div
-        className="relative w-full max-w-3xl rounded-3xl border border-border/80 bg-background text-foreground shadow-2xl overflow-hidden mt-6 md:mt-12 transition-all"
-        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-3xl rounded-xl border border-border bg-background text-foreground shadow-lg overflow-hidden mt-6 md:mt-12"
       >
         <div className="flex items-center gap-3 px-6 py-4 border-b border-border/80 bg-muted/20">
           <Search className="size-5 text-muted-foreground shrink-0" />
@@ -174,7 +178,7 @@ export function SearchModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+            className="size-8 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
             aria-label="Close search"
           >
             <X className="size-4" />
@@ -194,7 +198,7 @@ export function SearchModal({ isOpen, onClose }) {
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-md text-[11px] whitespace-nowrap transition-none cursor-pointer ${
                 selectedCategory === cat.id
                   ? 'bg-foreground text-background font-semibold'
                   : 'bg-background border border-border/80 text-muted-foreground hover:text-foreground'
@@ -284,25 +288,23 @@ export function SearchModal({ isOpen, onClose }) {
                 {matchingPages.length > 0 && (
                   <div className="space-y-3 pt-2">
                     <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-muted-foreground block">
-                      Pages & Services ({matchingPages.length})
+                      Pages &amp; Services ({matchingPages.length})
                     </span>
-                    <div className="divide-y divide-border/60 rounded-2xl border border-border/80 bg-card overflow-hidden">
+                    <div className="divide-y divide-border/60 rounded-lg border border-border bg-card overflow-hidden">
                       {matchingPages.map((page) => (
                         <div
                           key={page.id}
                           onClick={() => handleSelectPage(page.path)}
-                          className="group flex items-center justify-between p-3.5 hover:bg-muted/40 transition-colors cursor-pointer gap-4"
+                          className="group flex items-center justify-between p-3.5 hover:bg-muted/40 transition-none cursor-pointer gap-4"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="size-9 rounded-xl bg-amber-500/10 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">
-                              <Compass className="size-4" />
-                            </div>
+                            <Compass className="size-4 text-amber-800 dark:text-amber-300 shrink-0" />
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
                                 <h4 className="text-sm font-medium text-foreground group-hover:underline">
                                   {page.title}
                                 </h4>
-                                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
+                                <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-muted text-muted-foreground">
                                   {page.category}
                                 </span>
                               </div>
@@ -311,7 +313,7 @@ export function SearchModal({ isOpen, onClose }) {
                               </p>
                             </div>
                           </div>
-                          <ArrowRight className="size-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all shrink-0" />
+                          <ArrowRight className="size-4 text-muted-foreground group-hover:text-foreground shrink-0" />
                         </div>
                       ))}
                     </div>
@@ -320,7 +322,9 @@ export function SearchModal({ isOpen, onClose }) {
               </>
             ) : (
               <div className="text-center py-12 space-y-3">
-                <Gem className="size-10 text-muted-foreground/40 mx-auto" />
+                <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1">
+                  AU · 916.6
+                </span>
                 <h3 className="font-serif text-lg font-light text-foreground">
                   No items or pages matching &ldquo;{searchTerm}&rdquo;
                 </h3>

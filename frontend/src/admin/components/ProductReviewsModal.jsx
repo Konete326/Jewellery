@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Star, Trash2, RefreshCw, MessageSquare, Gem, CheckCircle2 } from 'lucide-react';
+import { X, Star, Trash2, RefreshCw, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { galleryApi } from '@/api/galleryApi';
 import { LumaSpin } from '@/components/ui/luma-spin';
 import { Button } from '@/components/ui/button';
@@ -97,11 +97,11 @@ export function ProductReviewsModal({ isOpen, onClose, item, onReviewUpdated }) 
               <img
                 src={item.imageUrl}
                 alt={item.title}
-                className="size-12 rounded-xl object-cover border border-border/80 shrink-0"
+                className="size-11 rounded-md object-cover border border-border shrink-0"
               />
             ) : (
-              <div className="size-12 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-border/80 flex items-center justify-center text-foreground shrink-0">
-                <Gem className="size-5" />
+              <div className="size-11 rounded-md bg-muted border border-border flex items-center justify-center font-mono text-[10px] text-muted-foreground shrink-0">
+                AU
               </div>
             )}
             <div className="min-w-0">

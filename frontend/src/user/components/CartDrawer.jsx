@@ -168,12 +168,12 @@ export function CartDrawer({
       />
 
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-background border-l border-border/80 shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+        <div className="w-screen max-w-md bg-background border-l border-border shadow-lg flex flex-col animate-in slide-in-from-right duration-300">
           <div className="p-4 sm:p-5 border-b border-border/80 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="font-serif text-lg font-semibold text-foreground tracking-tight">Atelier Bag</span>
-              <span className="text-xs font-mono px-2 py-0.5 rounded-full border border-border bg-muted/60 text-muted-foreground">
-                {itemCount} {itemCount === 1 ? 'item' : 'items'}
+              <span className="text-xs font-mono text-muted-foreground">
+                · {itemCount} {itemCount === 1 ? 'item' : 'items'}
               </span>
             </div>
             <button

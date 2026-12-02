@@ -42,15 +42,16 @@ export function JewelleryMeasurementGuideModal({
   return (
     <Portal>
       <div
-        className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
-        onClick={onClose}
+        className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+        onPointerDown={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
       >
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="sizing-guide-title"
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] bg-card border border-border shadow-2xl rounded-2xl sm:rounded-3xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+          className="relative w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] bg-card border border-border shadow-lg rounded-xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
         >
           <div className="p-4 sm:p-6 border-b border-border/80 flex items-center justify-between shrink-0 bg-background/50">
             <div className="flex items-center gap-2.5">

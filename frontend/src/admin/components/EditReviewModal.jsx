@@ -49,16 +49,14 @@ export function EditReviewModal({ isOpen, onClose, onSave, review, loading = fal
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-5">
-          <div className="size-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 flex items-center justify-center shrink-0">
-            <Star className="size-5" />
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground">Edit Patron Appraisal</h3>
-            <p className="text-xs text-muted-foreground">
-              Piece: <span className="font-medium text-foreground">{review.masterpieceTitle || 'Masterpiece'}</span>
-            </p>
-          </div>
+        <div className="pb-3 mb-5 border-b border-border">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+            Client Appraisal
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground">Edit Patron Appraisal</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Piece: <span className="font-medium text-foreground">{review.masterpieceTitle || 'Masterpiece'}</span>
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

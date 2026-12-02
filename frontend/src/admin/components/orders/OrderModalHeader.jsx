@@ -22,7 +22,7 @@ export function OrderModalHeader({ order, copied, onCopy, onClose, loading }) {
       case 'Confirmed':
         return 'border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300';
       case 'Processing':
-        return 'border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300';
+        return 'border-stone-500/30 bg-stone-500/10 text-stone-700 dark:text-stone-300';
       case 'Ready':
         return 'border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300';
       case 'Delivered':
@@ -55,19 +55,19 @@ export function OrderModalHeader({ order, copied, onCopy, onClose, loading }) {
               {copied ? <Check className="size-3.5 text-amber-600" /> : <Copy className="size-3.5" />}
             </button>
             <span
-              className={`px-2 py-0.5 rounded-full font-mono text-[10px] uppercase font-semibold border ${getStatusBadge(
+              className={`px-2 py-0.5 rounded font-mono text-[10px] uppercase font-semibold border ${getStatusBadge(
                 status
               )}`}
             >
               {status === 'Ready' ? 'Ready for Pickup' : status === 'Delivered' ? 'Collected' : status}
             </span>
             {isRateLocked ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] border border-amber-600/30 bg-amber-500/10 text-amber-700 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] border border-amber-600/30 bg-amber-500/10 text-amber-700 dark:text-amber-400">
                 <Lock className="size-2.5" />
                 <span>Rate Locked</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[10px] border border-border bg-muted/30 text-muted-foreground">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] border border-border bg-muted/30 text-muted-foreground">
                 <Unlock className="size-2.5" />
                 <span>Floating Rate</span>
               </span>

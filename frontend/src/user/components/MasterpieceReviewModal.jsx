@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Star, Loader2, ShieldCheck, LogIn } from 'lucide-react';
+import { X, Star, Loader2, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GoogleIcon } from '@/components/google-icon';
 import { galleryApi } from '@/api/galleryApi';
@@ -96,12 +96,13 @@ export function MasterpieceReviewModal({ isOpen, onClose, piece, onReviewSubmitt
 
   return (
     <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200"
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl flex flex-col gap-5"
+        className="relative w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-lg flex flex-col gap-5"
       >
         <div className="flex items-start justify-between border-b border-border pb-3.5">
           <div>
@@ -116,6 +117,7 @@ export function MasterpieceReviewModal({ isOpen, onClose, piece, onReviewSubmitt
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
           >
@@ -124,10 +126,8 @@ export function MasterpieceReviewModal({ isOpen, onClose, piece, onReviewSubmitt
         </div>
 
         {!user ? (
-          <div className="p-5 rounded-xl bg-muted/40 border border-border/80 flex flex-col items-center text-center gap-3">
-            <div className="size-10 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-              <LogIn className="size-5" />
-            </div>
+          <div className="p-5 rounded-lg bg-muted/40 border border-border flex flex-col items-center text-center gap-3">
+            <LogIn className="size-5 text-amber-800 dark:text-amber-400" />
             <div>
               <h4 className="text-sm font-medium text-foreground">Sign In to Rate</h4>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -205,10 +205,7 @@ export function MasterpieceReviewModal({ isOpen, onClose, piece, onReviewSubmitt
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-muted-foreground font-light pt-1">
-              <span className="flex items-center gap-1">
-                <ShieldCheck className="size-3.5 text-amber-700" />
-                Verified Buyer
-              </span>
+              <span>Verified Buyer</span>
               <span>Logged in as {user.name || user.email}</span>
             </div>
 

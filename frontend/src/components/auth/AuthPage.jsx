@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { AuthDivider } from "@/components/auth-divider";
 import { AuthGalleryShowcase } from "./AuthGalleryShowcase";
 import { AuthForm } from "./AuthForm";
-import { ChevronLeftIcon, ShieldAlert, Loader2, ShieldCheck, LogOut, ArrowRight } from "lucide-react";
+import { ChevronLeftIcon, ShieldAlert, Loader2, LayoutDashboard, LogOut, ArrowRight } from "lucide-react";
 import { loginWithGoogle, getAuthUser, logoutUser } from "@/lib/auth";
 import { updatePageSEO } from "@/utils/seo";
 import { toast } from "sonner";
@@ -68,7 +68,7 @@ export function AuthPage() {
       <AuthGalleryShowcase />
 
       <div className="relative flex min-h-screen flex-col justify-center px-6 sm:px-12 py-10">
-        <Button asChild className="absolute top-7 left-5 text-xs tracking-wider" variant="ghost">
+        <Button asChild className="absolute top-6 left-5 h-10 px-3 text-xs tracking-wider" variant="ghost">
           <Link to="/">
             <ChevronLeftIcon className="size-4" />
             Home
@@ -88,9 +88,9 @@ export function AuthPage() {
           </Link>
 
           {user ? (
-            <div className="space-y-5 rounded-2xl border border-border/80 bg-card p-6 shadow-xs">
+            <div className="space-y-5 rounded-xl border border-border/80 bg-card p-6">
               <div className="flex items-center gap-3">
-                <div className="size-12 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 font-serif font-semibold text-lg flex items-center justify-center border border-amber-500/30">
+                <div className="size-11 rounded-full bg-muted text-foreground font-serif font-semibold text-base flex items-center justify-center border border-border">
                   {(user.name || user.email || "U").charAt(0).toUpperCase()}
                 </div>
                 <div className="flex flex-col min-w-0">
@@ -99,7 +99,7 @@ export function AuthPage() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-muted/60 text-xs flex items-center justify-between">
+              <div className="py-2.5 px-3 rounded-lg bg-muted/50 border border-border/60 text-xs flex items-center justify-between">
                 <span className="text-muted-foreground">Account Status</span>
                 <span className="font-medium text-foreground capitalize">
                   {isAdmin ? "Administrator" : "Customer Account"}
@@ -115,15 +115,15 @@ export function AuthPage() {
 
               <div className="flex flex-col gap-2 pt-2">
                 {isAdmin && (
-                  <Button asChild className="w-full bg-foreground text-background">
+                  <Button asChild className="w-full h-10 bg-foreground text-background">
                     <Link to="/admin" className="flex items-center justify-center gap-2">
-                      <ShieldCheck className="size-4 text-amber-500" />
+                      <LayoutDashboard className="size-4 text-amber-500" />
                       <span>Open Admin Portal</span>
                       <ArrowRight className="size-3.5" />
                     </Link>
                   </Button>
                 )}
-                <Button asChild variant="outline" className="w-full">
+                <Button asChild variant="outline" className="w-full h-10">
                   <Link to="/" className="flex items-center justify-center gap-2">
                     <span>Return to Store</span>
                   </Link>
@@ -132,7 +132,7 @@ export function AuthPage() {
                   type="button"
                   variant="ghost"
                   onClick={handleSignOut}
-                  className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive flex items-center justify-center gap-2 mt-1"
+                  className="w-full h-10 text-destructive hover:bg-destructive/10 hover:text-destructive flex items-center justify-center gap-2 mt-1"
                 >
                   <LogOut className="size-4" />
                   <span>Sign Out</span>
@@ -162,7 +162,7 @@ export function AuthPage() {
                 variant="outline"
                 disabled={googleLoading}
                 onClick={handleGoogleSignIn}
-                className="w-full h-11 px-4 flex items-center justify-center gap-3 cursor-pointer border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all font-medium text-xs shadow-xs"
+                className="w-full h-11 px-4 flex items-center justify-center gap-3 cursor-pointer border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors font-medium text-xs"
               >
                 {googleLoading ? (
                   <Loader2 className="size-4 animate-spin text-amber-600" />
@@ -175,10 +175,6 @@ export function AuthPage() {
               <AuthDivider>OR WITH EMAIL</AuthDivider>
 
               <AuthForm />
-
-              <p className="text-center text-[11px] text-muted-foreground pt-4">
-                Khalil & Sons • Safe & Secure Sign In
-              </p>
             </>
           )}
         </div>

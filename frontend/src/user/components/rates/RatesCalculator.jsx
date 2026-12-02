@@ -44,7 +44,7 @@ export function RatesCalculator({ rates }) {
   };
 
   return (
-    <div className="w-full rounded-3xl border border-border/80 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md p-6 sm:p-10 shadow-xs mb-12">
+    <div className="w-full rounded-xl border border-border bg-white dark:bg-neutral-900 p-6 sm:p-10 mb-12">
       <div className="flex items-center gap-2 mb-2">
         <Calculator className="size-3.5 text-amber-700 dark:text-amber-400" />
         <span className="text-xs uppercase tracking-[0.25em] text-amber-800 dark:text-amber-400 font-mono font-medium">
@@ -187,28 +187,19 @@ export function RatesCalculator({ rates }) {
         <div className="lg:col-span-5">
           <motion.div
             key={`${metal}-${karat}`}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
-            className={`rounded-2xl border p-6 sm:p-8 flex flex-col justify-between transition-colors shadow-xs ${
-              metal === 'silver'
-                ? 'border-slate-400/40 bg-gradient-to-br from-slate-500/10 via-card to-background'
-                : 'border-amber-500/30 bg-gradient-to-br from-amber-500/5 via-card to-background'
-            }`}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="rounded-lg border border-border bg-muted/30 p-6 sm:p-8 flex flex-col justify-between"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span className={`text-xs font-mono uppercase tracking-widest block ${
                 metal === 'silver' ? 'text-slate-700 dark:text-slate-300' : 'text-amber-800 dark:text-amber-300'
               }`}>
-                Estimated Raw Bullion Value
+                Estimated Bullion Value
               </span>
-              <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium border ${
-                metal === 'silver'
-                  ? 'bg-slate-500/15 text-slate-800 dark:text-slate-200 border-slate-500/30'
-                  : 'bg-amber-500/15 text-amber-900 dark:text-amber-200 border-amber-500/30'
-              }`}>
-                <span className={`size-1.5 rounded-full shrink-0 ${metal === 'silver' ? 'bg-slate-500' : 'bg-amber-600'}`} />
-                {metal === 'silver' ? `Silver (${karat}) Calculated` : `Gold (${karat}) Calculated`}
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                {metal === 'silver' ? `Silver · ${karat}` : `Gold · ${karat}`}
               </span>
             </div>
 

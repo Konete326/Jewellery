@@ -196,7 +196,7 @@ export function BespokeAppointmentModal({ isOpen, onClose, piece = null }) {
         className="absolute inset-0 bg-black/70 backdrop-blur-xs cursor-default w-full h-full border-0 p-0 focus-visible:outline-none"
         tabIndex={-1}
       />
-      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-lg animate-in fade-in zoom-in-95 duration-150">
         <button
           type="button"
           aria-label="Close"
@@ -209,7 +209,7 @@ export function BespokeAppointmentModal({ isOpen, onClose, piece = null }) {
         {bookingConfirmation ? (
           <div className="space-y-4 pt-2">
             <div className="flex items-center justify-between pb-3 border-b border-border/70">
-              <span className="font-mono text-[9px] uppercase tracking-widest text-amber-900/90 dark:text-amber-200 border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 rounded-full font-medium">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-900 dark:text-amber-300 font-medium">
                 AU · 916.6 · SADDAR SHOWROOM
               </span>
               <span className="text-xs text-muted-foreground font-mono">

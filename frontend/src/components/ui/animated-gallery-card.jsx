@@ -23,7 +23,7 @@ export function AnimatedGalleryCard({ alt, src, ratio, placeholder, item, onClic
 		<div
 			onClick={onClick}
 			className={cn(
-				"group relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-neutral-900 shadow-xs transition-all duration-500 hover:shadow-2xl hover:border-neutral-400 dark:hover:border-neutral-600",
+				"group relative overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-900 shadow-xs transition-all duration-500 hover:shadow-lg hover:border-neutral-400 dark:hover:border-neutral-600",
 				onClick && "cursor-pointer"
 			)}
 		>

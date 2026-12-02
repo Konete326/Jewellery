@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, MessageCircle, ArrowRight, Building2, Store, Truck, Clock, ShieldCheck, Copy, Check } from 'lucide-react';
+import { CheckCircle2, MessageCircle, ArrowRight, Building2, Store, Truck, Clock, Copy, Check } from 'lucide-react';
 import { formatPKR } from '@/utils/pricing';
 import { openWhatsAppChat } from '@/utils/whatsapp';
 import { getVerifiedStoreProfile } from '@/utils/storeConfig';
@@ -95,14 +95,11 @@ export function CartOrderSuccess({
 
   return (
     <div className="py-6 px-1 sm:px-2 flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-200">
-      <div className="size-14 rounded-full border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-3">
-        <CheckCircle2 className="size-7" />
-      </div>
-
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-[10px] font-mono tracking-widest uppercase text-amber-700 dark:text-amber-300 mb-2">
-        <span>AU · 916.6</span>
-        <span>•</span>
-        <span>{isDelivery ? 'Delivery Order' : 'Showroom Pickup Order'}</span>
+      <div className="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-400 mb-2">
+        <CheckCircle2 className="size-5" />
+        <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-amber-800 dark:text-amber-300">
+          AU · 916.6 · {isDelivery ? 'Delivery Order' : 'Showroom Pickup'}
+        </span>
       </div>
 
       <h3 className="font-serif text-xl sm:text-2xl font-light text-foreground mb-1">
@@ -110,26 +107,26 @@ export function CartOrderSuccess({
       </h3>
       <p className="text-xs text-muted-foreground font-light max-w-sm mb-4 leading-relaxed">
         {isDelivery
-          ? 'Your order has been recorded for delivery. Our concierge will contact you to verify delivery details.'
-          : 'Collect your jewellery from our Saddar Karachi showroom once our master goldsmiths complete verification and assay hallmarking.'}
+          ? 'Your order has been recorded for delivery. Our team will contact you to verify delivery details.'
+          : 'Collect your jewellery from our Saddar Karachi showroom once our goldsmiths complete verification and hallmarking.'}
       </p>
 
-      <div className="w-full rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-left space-y-2.5 mb-4">
-        <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
+      <div className="w-full rounded-lg border border-border bg-muted/25 p-4 text-left space-y-2.5 mb-4">
+        <div className="flex items-center justify-between pb-2 border-b border-border/60">
           <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold flex items-center gap-1.5">
             {isDelivery ? (
               <>
-                <Truck className="size-3.5 text-amber-600" />
+                <Truck className="size-3.5 text-amber-700" />
                 <span>Delivery Details</span>
               </>
             ) : (
               <>
-                <Store className="size-3.5 text-amber-600" />
+                <Store className="size-3.5 text-amber-700" />
                 <span>Showroom Pickup Details</span>
               </>
             )}
           </span>
-          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 font-semibold">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-medium">
             {isDelivery ? (order.customer?.city || 'Karachi') : (storeProfile.hub || 'Saddar Karachi')}
           </span>
         </div>

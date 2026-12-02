@@ -6,7 +6,7 @@ import { AtelierVaultDrawer } from '@/components/vault/AtelierVaultDrawer';
 import { CartDrawer } from '@/user/components/CartDrawer';
 import { getAuthUser, logoutUser } from '@/lib/auth';
 import { SavedAddressesSection } from '@/user/components/addresses/SavedAddressesSection';
-import { MapPin, LogOut, ChevronRight, ShieldCheck, Heart, Building2 } from 'lucide-react';
+import { MapPin, LogOut, ChevronRight, Heart, Building2 } from 'lucide-react';
 
 export function AccountPage() {
   const [user] = useState(getAuthUser());
@@ -35,7 +35,7 @@ export function AccountPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-4">
-            <div className="p-5 sm:p-6 rounded-2xl border border-border/80 bg-card shadow-xs space-y-4">
+            <div className="p-5 sm:p-6 rounded-xl border border-border bg-card space-y-4">
               <div className="flex items-center gap-3.5">
                 <div className="size-14 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-serif font-semibold text-xl flex items-center justify-center shrink-0">
                   {user?.avatar ? (
@@ -56,11 +56,9 @@ export function AccountPage() {
                   <p className="text-xs text-muted-foreground font-mono truncate">
                     {user?.email}
                   </p>
-                  <div className="mt-1.5 flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20 font-semibold">
-                      AU · 916.6 CUSTOMER
-                    </span>
-                  </div>
+                  <span className="block mt-1 text-[10px] font-mono uppercase tracking-[0.18em] text-amber-800 dark:text-amber-300 font-medium">
+                    AU · 916.6 · Patron
+                  </span>
                 </div>
               </div>
 
@@ -68,9 +66,9 @@ export function AccountPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('addresses')}
-                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between p-2.5 rounded-lg text-xs font-medium transition-none cursor-pointer ${
                     activeTab === 'addresses'
-                      ? 'bg-foreground text-background font-semibold shadow-2xs'
+                      ? 'bg-foreground text-background font-semibold'
                       : 'hover:bg-muted text-foreground'
                   }`}
                 >
@@ -83,10 +81,10 @@ export function AccountPage() {
 
                 <Link
                   to="/track-order"
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-medium hover:bg-muted text-foreground transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-2.5 rounded-lg text-xs font-medium hover:bg-muted text-foreground transition-none cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Building2 className="size-4 text-amber-600 dark:text-amber-400" />
+                    <Building2 className="size-4 text-amber-700 dark:text-amber-400" />
                     <span>Track Order</span>
                   </div>
                   <ChevronRight className="size-3.5 opacity-60" />
@@ -95,10 +93,10 @@ export function AccountPage() {
                 <button
                   type="button"
                   onClick={() => setIsVaultOpen(true)}
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-medium hover:bg-muted text-foreground transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-2.5 rounded-lg text-xs font-medium hover:bg-muted text-foreground transition-none cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Heart className="size-4 text-rose-500" />
+                    <Heart className="size-4 text-rose-600" />
                     <span>Saved Items (Wishlist)</span>
                   </div>
                   <ChevronRight className="size-3.5 opacity-60" />
@@ -107,7 +105,7 @@ export function AccountPage() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-2.5 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 transition-none cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <LogOut className="size-4" />
@@ -117,19 +115,18 @@ export function AccountPage() {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl border border-border/80 bg-muted/20 text-xs text-muted-foreground font-sans space-y-2">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-foreground font-medium">
-                <ShieldCheck className="size-4 text-amber-600 dark:text-amber-400" />
-                <span>Account Privacy Guarantee</span>
-              </div>
+            <div className="p-4 rounded-xl border border-border bg-muted/20 text-xs text-muted-foreground font-sans space-y-1.5">
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-foreground font-medium">
+                Account Privacy
+              </span>
               <p className="text-[11px] font-light leading-relaxed">
-                All saved profile and address details are securely stored for account management and showroom consultations.
+                Saved profile and address details are used strictly for order management and showroom consultations.
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-8">
-            <div className="p-5 sm:p-7 rounded-2xl border border-border/80 bg-card shadow-xs">
+            <div className="p-5 sm:p-7 rounded-xl border border-border bg-card">
               <SavedAddressesSection />
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Star, Plus, Loader2, Gem } from 'lucide-react';
+import { X, Star, Plus, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { fetchProducts } from '@/api/productApi';
 
@@ -72,14 +72,12 @@ export function AddReviewModal({ isOpen, onClose, onSave, loading = false }) {
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-5">
-          <div className="size-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
-            <Gem className="size-5" />
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground">Record Patron Appraisal</h3>
-            <p className="text-xs text-muted-foreground">Add verified customer evaluation for an atelier piece</p>
-          </div>
+        <div className="pb-3 mb-5 border-b border-border">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+            Client Appraisal
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground">Record Patron Appraisal</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">Add verified customer review for a product</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

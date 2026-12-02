@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Navigation, ExternalLink, Clock, Star, Gem, Copy, Check } from 'lucide-react';
+import { MapPin, Navigation, ExternalLink, Clock, Star, Copy, Check } from 'lucide-react';
 import { GooglePlaceReviewBadge } from '@/user/components/GooglePlaceReviewBadge';
 import { STORE_INFO } from '@/constants/storeInfo';
 import { toast } from 'sonner';
@@ -20,13 +20,12 @@ export function AtelierInteractiveMap({ onOpenAppointment }) {
 
   return (
     <section className="w-full mt-10">
-      <div className="rounded-3xl border border-border/80 bg-card p-5 sm:p-8 shadow-xs space-y-6">
+      <div className="rounded-xl border border-border bg-card p-5 sm:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 text-xs font-mono uppercase tracking-wider mb-2">
-              <Gem className="size-3.5 text-neutral-700 dark:text-neutral-300" />
-              <span>Historic Jewellery Quarter</span>
-            </div>
+            <span className="block text-[11px] font-mono uppercase tracking-[0.2em] text-amber-800 dark:text-amber-400 mb-1.5">
+              Historic Jewellery Quarter · Saddar
+            </span>
             <h3 className="text-2xl sm:text-3xl font-serif font-light text-foreground tracking-tight">
               Visit Our Saddar Showroom
             </h3>
@@ -42,7 +41,7 @@ export function AtelierInteractiveMap({ onOpenAppointment }) {
               href={STORE_INFO.social.googleMapsDirections}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-foreground text-background hover:bg-neutral-800 text-xs uppercase tracking-wider font-medium transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-lg bg-foreground text-background hover:bg-neutral-800 text-xs uppercase tracking-wider font-medium transition-colors cursor-pointer"
             >
               <Navigation className="size-3.5 text-amber-400" />
               <span>Get Directions</span>
@@ -53,7 +52,7 @@ export function AtelierInteractiveMap({ onOpenAppointment }) {
 
         <GooglePlaceReviewBadge variant="card" />
 
-        <div className="relative w-full h-[400px] sm:h-[480px] rounded-2xl overflow-hidden border border-border shadow-xs bg-muted/40">
+        <div className="relative w-full h-[400px] sm:h-[480px] rounded-lg overflow-hidden border border-border bg-muted/40">
           <iframe
             src={STORE_INFO.social.googleMapsEmbed}
             width="100%"
@@ -66,19 +65,17 @@ export function AtelierInteractiveMap({ onOpenAppointment }) {
             className="w-full h-full"
           />
 
-          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-10 p-4 rounded-2xl bg-background/95 backdrop-blur-md border border-border shadow-xl space-y-3">
+          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-10 p-4 rounded-lg bg-background/95 border border-border shadow-sm space-y-3">
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="size-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-800 dark:text-neutral-200 shrink-0">
-                  <MapPin className="size-5" />
-                </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="size-4 text-amber-800 shrink-0 mt-0.5" />
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-serif text-sm font-semibold text-foreground">
                       Khalil & Sons Jewellers
                     </h4>
-                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-foreground text-[10px] font-mono font-medium">
-                      <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-mono font-medium text-foreground">
+                      <Star className="size-2.5 fill-amber-500 text-amber-500" />
                       5.0
                     </span>
                   </div>

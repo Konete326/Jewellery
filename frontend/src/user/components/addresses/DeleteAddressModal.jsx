@@ -15,7 +15,7 @@ export function DeleteAddressModal({ isOpen, onClose, onConfirm, address, isDele
         tabIndex={-1}
       />
 
-      <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150 space-y-4">
+      <div className="relative w-full max-w-md rounded-xl border border-border bg-card p-5 sm:p-6 shadow-lg animate-in fade-in zoom-in-95 duration-150 space-y-4">
         <button
           type="button"
           aria-label="Close"
@@ -26,10 +26,8 @@ export function DeleteAddressModal({ isOpen, onClose, onConfirm, address, isDele
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="size-10 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
-            <Trash2 className="size-4" />
-          </div>
+        <div className="flex items-start gap-3">
+          <Trash2 className="size-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground font-medium block">
               Confirm Removal

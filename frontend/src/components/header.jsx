@@ -175,7 +175,7 @@ export function Header({ onOpenSearch, onOpenCart, cartCount }) {
 								variant="ghost"
 								size="icon"
 								onClick={onOpenSearch}
-								className="size-8 sm:size-9 text-muted-foreground hover:text-foreground cursor-pointer"
+								className="size-9 text-muted-foreground hover:text-foreground cursor-pointer"
 								aria-label="Search jewellery"
 								title="Search jewellery"
 							>
@@ -187,7 +187,7 @@ export function Header({ onOpenSearch, onOpenCart, cartCount }) {
 							variant="ghost"
 							size="icon"
 							onClick={() => setVaultOpen(true)}
-							className="relative size-8 sm:size-9 text-muted-foreground hover:text-foreground cursor-pointer"
+							className="relative size-9 text-muted-foreground hover:text-foreground cursor-pointer"
 							aria-label="Saved jewellery"
 							title="Saved Jewellery (Wishlist)"
 						>
@@ -204,7 +204,7 @@ export function Header({ onOpenSearch, onOpenCart, cartCount }) {
 								variant="ghost"
 								size="icon"
 								onClick={onOpenCart}
-								className="relative size-8 sm:size-9 text-muted-foreground hover:text-foreground cursor-pointer"
+								className="relative size-9 text-muted-foreground hover:text-foreground cursor-pointer"
 								aria-label="Shopping bag"
 								title="Shopping bag"
 							>

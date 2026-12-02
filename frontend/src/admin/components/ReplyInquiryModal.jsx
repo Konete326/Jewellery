@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Mail, Send, Loader2, AlertCircle, CheckCircle2, History, Phone, MessageSquare, FileText } from 'lucide-react';
+import { X, Send, Loader2, AlertCircle, CheckCircle2, History, Phone, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { replyToInquiry, updateInquiryStatus } from '@/api/inquiryApi';
 import { createWhatsAppInquiryUrl, formatPhoneDisplay } from '@/utils/phone';
@@ -92,22 +92,20 @@ export function ReplyInquiryModal({ isOpen, onClose, inquiry, onReplied = () => 
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-xl rounded-2xl border border-border bg-card p-6 shadow-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
         <div className="flex items-start justify-between border-b border-border pb-4">
-          <div className="flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-800 dark:text-neutral-200 shrink-0">
-              <Mail className="size-5" />
-            </div>
-            <div>
-              <h3 className="font-serif text-lg font-semibold text-foreground">
-                Dispatch Client Response
-              </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Recipient: <span className="text-foreground font-medium">{inquiry.customerName}</span> ({inquiry.email})
-              </p>
-            </div>
+          <div>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block mb-1">
+              Client Response
+            </span>
+            <h3 className="font-serif text-lg font-semibold text-foreground">
+              Send Email Reply
+            </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              To: <span className="text-foreground font-medium">{inquiry.customerName}</span> ({inquiry.email})
+            </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-none cursor-pointer"
           >
             <X className="size-5" />
           </button>

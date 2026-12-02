@@ -64,10 +64,10 @@ export function SuppliersTable({
   } = pagination;
 
   return (
-    <div className="rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs">
+    <div className="rounded-lg border border-border bg-card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-border/80 bg-muted/40 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+          <thead className="border-b border-border bg-muted/40 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
             <tr>
               <th className="py-3 px-4">Supplier / Firm</th>
               <th className="py-3 px-4">Contact Person</th>
@@ -84,7 +84,7 @@ export function SuppliersTable({
               return (
                 <tr
                   key={supplier._id}
-                  className="hover:bg-muted/30 transition-colors group"
+                  className="hover:bg-muted/30 transition-none group"
                 >
                   <td className="py-3.5 px-4">
                     <div className="font-serif font-semibold text-foreground text-sm">
@@ -146,7 +146,7 @@ export function SuppliersTable({
 
                   <td className="py-3.5 px-4">
                     <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border ${
+                      className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider border ${
                         isActive
                           ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                           : 'border-border/80 bg-muted/40 text-muted-foreground'

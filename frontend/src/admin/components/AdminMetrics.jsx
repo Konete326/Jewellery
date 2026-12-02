@@ -47,17 +47,15 @@ export function AdminMetrics({
     {
       title: 'Jewellery Products',
       hallmark: 'AU · 916.6',
-      hallmarkColor: 'border-amber-500/30 text-amber-700 dark:text-amber-400 bg-amber-500/10',
       value: loading ? '—' : `${totalProducts}`,
       primaryLabel: 'Catalog Items',
-      breakdown: loading ? 'Loading...' : `${publishedProducts} Published • ${unpublishedProducts} Hidden`,
+      breakdown: loading ? 'Loading...' : `${publishedProducts} Published · ${unpublishedProducts} Hidden`,
       shortcutText: 'Manage Products',
       link: '/admin/products'
     },
     {
       title: 'Atelier Categories',
       hallmark: 'COLLECTIONS',
-      hallmarkColor: 'border-neutral-500/20 text-neutral-700 dark:text-neutral-300 bg-neutral-500/10',
       value: loading ? '—' : `${totalCategories}`,
       primaryLabel: 'Active Collections',
       breakdown: loading ? 'Loading...' : `${activeCategories} Live on Storefront`,
@@ -66,42 +64,38 @@ export function AdminMetrics({
     },
     {
       title: 'Current Gold Rates',
-      hallmark: 'AU · 999.0 LIVE',
-      hallmarkColor: 'border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10',
+      hallmark: 'AU · 999.0',
       value: loading ? '—' : `Rs. ${formatPKR(gold24kTola)}`,
       primaryLabel: '24K Sarafa Tola',
-      breakdown: loading ? 'Loading...' : `22K: Rs. ${formatPKR(gold22kGram)}/g • ${marketStatus}`,
+      breakdown: loading ? 'Loading...' : `22K: Rs. ${formatPKR(gold22kGram)}/g · ${marketStatus}`,
       shortcutText: 'Sarafa Bullion Board',
       link: '/admin/rates'
     },
     {
       title: 'Pending Inquiries',
       hallmark: 'BESPOKE',
-      hallmarkColor: 'border-purple-500/30 text-purple-700 dark:text-purple-400 bg-purple-500/10',
       value: loading ? '—' : `${pendingInquiries}`,
       primaryLabel: 'Awaiting Response',
-      breakdown: loading ? 'Loading...' : `${totalInquiries} Total client consultations`,
+      breakdown: loading ? 'Loading...' : `${totalInquiries} Total consultations`,
       shortcutText: 'Respond Inquiries',
       link: '/admin/inquiries'
     },
     {
       title: 'Pending Orders',
       hallmark: 'ORDERS',
-      hallmarkColor: 'border-blue-500/30 text-blue-700 dark:text-blue-400 bg-blue-500/10',
       value: loading ? '—' : `${pendingOrders}`,
       primaryLabel: 'In Handcraft / Review',
-      breakdown: loading ? 'Loading...' : `${totalOrders} Total orders registered`,
+      breakdown: loading ? 'Loading...' : `${totalOrders} Total registered`,
       shortcutText: 'Process Orders',
       link: '/admin/orders'
     },
     {
       title: 'Registered Clientele',
       hallmark: 'CLIENTELE',
-      hallmarkColor: 'border-stone-500/30 text-stone-700 dark:text-stone-300 bg-stone-500/10',
       value: loading ? '—' : `${totalCustomers}`,
       primaryLabel: 'Patrons & Collectors',
-      breakdown: loading ? 'Loading...' : `${patronUsersCount} Patrons • ${adminUsersCount} Administrators`,
-      shortcutText: 'View Clientele Directory',
+      breakdown: loading ? 'Loading...' : `${patronUsersCount} Patrons · ${adminUsersCount} Admins`,
+      shortcutText: 'Clientele Directory',
       link: '/admin/customers'
     }
   ]
@@ -112,35 +106,35 @@ export function AdminMetrics({
         <Link
           key={card.title}
           to={card.link}
-          className="group rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs hover:border-foreground/40 hover:shadow-sm transition-all duration-200 flex flex-col justify-between cursor-pointer"
+          className="group rounded-lg border border-border bg-card p-4 sm:p-5 hover:border-foreground/30 transition-none flex flex-col justify-between cursor-pointer"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground font-medium">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-medium">
                 {card.title}
               </span>
-              <span className={`text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded border ${card.hallmarkColor}`}>
+              <span className="text-[10px] font-mono tracking-wider text-muted-foreground">
                 {card.hallmark}
               </span>
             </div>
 
             <div className="mt-3">
-              <div className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">
+              <div className="text-2xl sm:text-3xl font-serif font-semibold tracking-tight text-foreground tabular-nums">
                 {card.value}
               </div>
-              <div className="text-xs text-muted-foreground font-medium mt-0.5">
+              <div className="text-xs text-muted-foreground mt-0.5">
                 {card.primaryLabel}
               </div>
             </div>
 
-            <div className="mt-2 text-[11px] text-muted-foreground/85 border-t border-border/50 pt-2 truncate">
+            <div className="mt-2.5 text-[11px] text-muted-foreground border-t border-border/60 pt-2 truncate tabular-nums">
               {card.breakdown}
             </div>
           </div>
 
-          <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-xs font-medium text-foreground/80 group-hover:text-foreground transition-colors">
+          <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-xs font-medium text-muted-foreground group-hover:text-foreground">
             <span className="text-[11px] tracking-tight">{card.shortcutText}</span>
-            <ArrowUpRight className="size-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            <ArrowUpRight className="size-3.5" />
           </div>
         </Link>
       ))}

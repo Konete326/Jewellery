@@ -29,7 +29,7 @@ export function OrderMobileCard({
   }).join(', ');
 
   return (
-    <div className="rounded-xl border border-border/80 bg-card p-4 shadow-xs space-y-3 hover:border-foreground/20 transition-colors">
+    <div className="rounded-lg border border-border bg-card p-4 space-y-3 hover:border-foreground/20 transition-none">
       <div className="flex items-start justify-between gap-2 border-b border-border/60 pb-3">
         <div>
           <div className="flex items-center gap-2">
@@ -37,13 +37,13 @@ export function OrderMobileCard({
               {order.orderNumber}
             </span>
             {isLocked && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm border border-amber-600/30 bg-amber-500/10 text-[9px] font-mono text-amber-700 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-amber-600/30 bg-amber-500/10 text-[9px] font-mono text-amber-700 dark:text-amber-400">
                 <Lock className="size-2.5" />
                 <span>Rate Locked</span>
               </span>
             )}
           </div>
-          <span className="text-[10px] text-muted-foreground font-mono">
+          <span className="text-[10px] text-muted-foreground font-mono tabular-nums">
             {new Date(order.createdAt).toLocaleDateString('en-US', {
               month: 'short',
               day: 'numeric',
@@ -54,7 +54,7 @@ export function OrderMobileCard({
 
         <div className="flex flex-col items-end gap-1">
           <span
-            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-wider font-semibold border ${getOrderStatusBadge(
+            className={`inline-flex items-center px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider font-semibold border ${getOrderStatusBadge(
               order.orderStatus
             )}`}
           >
@@ -65,7 +65,7 @@ export function OrderMobileCard({
               : order.orderStatus || 'Pending'}
           </span>
           <span
-            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-wider font-semibold border ${getPaymentStatusBadge(
+            className={`inline-flex items-center px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider font-semibold border ${getPaymentStatusBadge(
               order.paymentStatus
             )}`}
           >

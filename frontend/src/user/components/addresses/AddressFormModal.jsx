@@ -101,7 +101,7 @@ export function AddressFormModal({
         tabIndex={-1}
       />
 
-      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150 space-y-5">
+      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl border border-border bg-card p-5 sm:p-6 shadow-lg animate-in fade-in zoom-in-95 duration-150 space-y-5">
         <button
           type="button"
           aria-label="Close"
@@ -112,10 +112,8 @@ export function AddressFormModal({
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 pb-3 border-b border-border/80">
-          <div className="size-10 rounded-full border border-border bg-muted/40 text-foreground flex items-center justify-center shrink-0">
-            <MapPin className="size-5" />
-          </div>
+        <div className="flex items-start gap-2.5 pb-3 border-b border-border/80">
+          <MapPin className="size-5 text-amber-800 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground font-medium block">
               Atelier Delivery Registry

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ShieldCheck, Award, Gem, MapPin, Phone, MessageCircle, Calendar, Navigation, Clock } from 'lucide-react'
+import { Phone, MessageCircle, Calendar, Navigation, Clock } from 'lucide-react'
 import { STORE_INFO } from '@/constants/storeInfo'
 import { getPersonalizedWhatsAppInquiry } from '@/utils/whatsapp'
 import { getStoreStatus } from '@/utils/storeStatus'
@@ -19,44 +19,44 @@ const ERAS = [
     title: 'The Handcrafted Workshop',
     location: 'Murshid Bazaar, Saddar',
     description: 'Founded by master craftsman Mr. Khalil Ahmed. Built on traditional filigree wirework, hand-forged gold bangles (kadas), and bridal sets for Karachi families.',
-    highlight: 'Master Goldsmith Foundations'
+    highlight: 'Foundations'
   },
   {
     year: '2010',
     title: 'Sarafa Hallmarks & Purity Standards',
     location: 'Murshid Sunaar Tower',
-    description: 'Pioneered verified purity testing in Saddar Sarafa. Guaranteeing certified 22K (.916), 21K (.875) and 18K (.750) fine gold with complete honesty and lifetime trust.',
-    highlight: 'Certified Hallmark Standard'
+    description: 'Established verified purity testing in Saddar Sarafa, guaranteeing certified 22K (.916), 21K (.875), and 18K (.750) fine gold with transparent buy-back terms.',
+    highlight: 'Hallmark Standard'
   },
   {
-    year: 'Modern Era',
-    title: 'Modern Custom Design',
+    year: 'Present',
+    title: 'Custom Design & Heritage Craft',
     location: 'Flagship Showroom #2',
-    description: 'The next generation joined the team, introducing 3D digital design alongside traditional hand-carving. Customers can preview 3D models before gold casting.',
-    highlight: 'Heritage Meets Innovation'
+    description: 'The next generation brought 3D CAD previewing alongside hand-carving, allowing families to review proportions before gold casting.',
+    highlight: 'Bespoke Craft'
   }
 ]
 
 const PILLARS = [
   {
-    icon: <ShieldCheck className="size-5 text-amber-700 dark:text-amber-400" />,
+    stamp: 'AU · 916.6',
     title: 'Lifetime Hallmark Guarantee',
-    description: 'Every piece is crafted in certified 22K (.916) or 21K (.875) gold with verified assay hallmarks and authentic buy-back transparency.'
+    description: 'Every piece is crafted in certified 22K (.916) or 21K (.875) gold with verified assay hallmarks and transparent buy-back terms.'
   },
   {
-    icon: <Gem className="size-5 text-amber-700 dark:text-amber-400" />,
+    stamp: 'EST · 1992',
     title: 'Mughal Filigree & Hand-Forged Kadas',
-    description: 'Handcrafted wire by wire using antique soldering techniques that preserve centuries of traditional South Asian jewelry heritage.'
+    description: 'Handcrafted wire by wire using traditional soldering techniques that preserve South Asian goldsmithing heritage.'
   },
   {
-    icon: <Award className="size-5 text-amber-700 dark:text-amber-400" />,
-    title: 'Ethical Diamonds & Heritage Polki',
-    description: 'Only 100% natural, conflict-free diamonds and jadau uncut polki stones set securely by specialized master artisans.'
+    stamp: 'NAT · POLKI',
+    title: 'Natural Diamonds & Uncut Polki',
+    description: 'Only natural, conflict-free diamonds and jadau uncut polki stones set securely by our in-house master karigars.'
   },
   {
-    icon: <MapPin className="size-5 text-amber-700 dark:text-amber-400" />,
+    stamp: 'SHOP · #02',
     title: 'Single Authentic Outlet',
-    description: 'We operate exclusively from Shop #2, Murshid Sunaar Tower, Dr. Daud Pota Road, Saddar, Karachi. No duplicate branches.'
+    description: 'We operate exclusively from Shop #2, Murshid Sunaar Tower, Dr. Daud Pota Road, Saddar, Karachi. No other branches.'
   }
 ]
 
@@ -76,7 +76,7 @@ export function BrandChronicle({ onOpenAppointment }) {
           The Journey of Khalil & Sons
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground font-light leading-relaxed">
-          From a humble workshop in Murshid Bazaar to one of Karachi’s most respected family-owned jewellery showrooms. Discover the milestones that shaped our story.
+          From a family workshop in Murshid Bazaar to a trusted showroom in Murshid Sunaar Tower, Saddar.
         </p>
       </div>
 
@@ -84,14 +84,14 @@ export function BrandChronicle({ onOpenAppointment }) {
         {ERAS.map((era) => (
           <div
             key={era.year}
-            className="group relative rounded-3xl border border-border/80 bg-card p-6 sm:p-8 flex flex-col justify-between hover:border-amber-500/40 hover:shadow-lg transition-all duration-300"
+            className="relative rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col justify-between hover:border-amber-600/40 transition-colors"
           >
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-3">
                 <span className="text-2xl sm:text-3xl font-serif font-light text-amber-800 dark:text-amber-400">
                   {era.year}
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
+                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
                   {era.highlight}
                 </span>
               </div>
@@ -105,14 +105,9 @@ export function BrandChronicle({ onOpenAppointment }) {
                 {era.description}
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-border/50 flex items-center gap-2 text-[11px] text-amber-800 dark:text-amber-400 font-mono">
-              <span className="size-1.5 rounded-full bg-amber-500" />
-              <span>Authentic Karigar Lineage</span>
-            </div>
           </div>
         ))}
       </div>
-
 
       <div className="mb-16 md:mb-24">
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
@@ -124,15 +119,15 @@ export function BrandChronicle({ onOpenAppointment }) {
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-border rounded-xl overflow-hidden bg-card">
           {PILLARS.map((pillar) => (
             <div
               key={pillar.title}
-              className="p-6 rounded-2xl border border-border/70 bg-card/60 backdrop-blur-xs hover:border-amber-500/30 transition-all space-y-3"
+              className="p-6 sm:p-7 border-r border-b border-border space-y-3"
             >
-              <div className="size-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-                {pillar.icon}
-              </div>
+              <span className="inline-block text-[10px] font-mono uppercase tracking-[0.2em] text-amber-800 dark:text-amber-400 border-b border-amber-600/40 pb-1">
+                {pillar.stamp}
+              </span>
               <h4 className="text-sm font-medium text-foreground tracking-tight">
                 {pillar.title}
               </h4>
@@ -144,26 +139,26 @@ export function BrandChronicle({ onOpenAppointment }) {
         </div>
       </div>
 
-      <div id="visiting-hours" className="scroll-mt-28 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-background to-card p-6 sm:p-10 md:p-12 shadow-sm space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-border/60 pb-8">
+      <div id="visiting-hours" className="scroll-mt-28 rounded-xl border border-border bg-card p-6 sm:p-10 md:p-12 space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-border pb-8">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className={cn(
-                "size-2.5 rounded-full shrink-0",
-                storeStatus.isOpen ? "bg-emerald-500 animate-pulse" : "bg-amber-600"
+                "size-2 rounded-full shrink-0",
+                storeStatus.isOpen ? "bg-emerald-600" : "bg-amber-700"
               )} />
-              <span className="text-xs font-mono font-bold tracking-widest uppercase text-foreground">
-                {storeStatus.isOpen ? "Atelier Open Now" : "Atelier Currently Closed"}
+              <span className="text-xs font-mono font-semibold tracking-widest uppercase text-foreground">
+                {storeStatus.isOpen ? "Showroom Open Now" : "Showroom Currently Closed"}
               </span>
               <span className="text-[11px] font-mono text-muted-foreground">
                 • {storeStatus.scheduleText}
               </span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-serif font-light text-foreground">
-              Outlet Visiting Hours & Atelier Schedule
+              Showroom Visiting Hours
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground font-light max-w-xl leading-relaxed">
-              Located at {STORE_INFO.address.full}. We welcome walk-in visitors and private bespoke bridal consultations during our outlet hours.
+              Located at {STORE_INFO.address.full}. Walk-in visitors and private bridal consultations are welcome during outlet hours.
             </p>
           </div>
 
@@ -189,17 +184,17 @@ export function BrandChronicle({ onOpenAppointment }) {
               className="w-full sm:w-auto"
             >
               <LuxuryButton
-                variant="gold"
+                variant="charcoal"
                 className="w-full sm:w-auto"
                 icon={<MessageCircle className="size-4 text-amber-200" />}
               >
-                WhatsApp Atelier
+                WhatsApp Showroom
               </LuxuryButton>
             </a>
             {onOpenAppointment && (
               <LuxuryButton
                 onClick={onOpenAppointment}
-                variant="gold"
+                variant="charcoal"
                 className="w-full sm:w-auto"
                 icon={<Calendar className="size-4 text-amber-200" />}
               >
@@ -216,21 +211,21 @@ export function BrandChronicle({ onOpenAppointment }) {
               <div
                 key={item.days}
                 className={cn(
-                  "p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3",
+                  "p-4 rounded-lg border flex flex-col justify-between gap-3",
                   isClosed
-                    ? "border-neutral-200/60 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900/50 opacity-80"
-                    : "border-amber-500/25 bg-card/80 shadow-2xs hover:border-amber-500/40"
+                    ? "border-border/70 bg-muted/40 opacity-80"
+                    : "border-border bg-background"
                 )}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium text-foreground font-mono">
                     {item.days}
                   </span>
                   <span className={cn(
-                    "text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold",
+                    "text-[10px] font-mono uppercase tracking-wider font-semibold",
                     isClosed
-                      ? "bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
-                      : "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20"
+                      ? "text-muted-foreground"
+                      : "text-emerald-700 dark:text-emerald-400"
                   )}>
                     {item.status}
                   </span>
@@ -248,23 +243,23 @@ export function BrandChronicle({ onOpenAppointment }) {
           })}
         </div>
 
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground border-t border-border/40">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground border-t border-border/60">
           <div className="flex flex-wrap items-center gap-4 font-mono">
             <span className="flex items-center gap-1.5">
               <Phone className="size-3.5 text-amber-700" />
               <span>{STORE_INFO.phone.landlineFormatted}</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <MessageCircle className="size-3.5 text-emerald-600" />
+              <MessageCircle className="size-3.5 text-emerald-700" />
               <span>{STORE_INFO.phone.mobile}</span>
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="size-3.5 text-amber-700" />
-              <span>Timezone: Asia/Karachi (PKT, UTC+5)</span>
+              <span>Asia/Karachi (PKT, UTC+5)</span>
             </span>
           </div>
-          <span className="text-[11px] font-light text-muted-foreground/80">
-            Direct Assistance for Bridal & Jewellery Inquiries
+          <span className="text-[11px] font-light text-muted-foreground">
+            Direct assistance for bridal and custom orders
           </span>
         </div>
       </div>

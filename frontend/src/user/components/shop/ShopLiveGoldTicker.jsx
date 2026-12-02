@@ -30,28 +30,25 @@ export function ShopLiveGoldTicker({ className }) {
   return (
     <div
       className={cn(
-        'w-full overflow-hidden rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-amber-500/10 p-2 sm:px-4 sm:py-2.5 backdrop-blur-md shadow-2xs',
+        'w-full overflow-hidden rounded-lg border border-border bg-card px-3 py-2 sm:px-4 sm:py-2.5',
         className
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-xs font-mono">
         <div className="flex items-center gap-2">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-          </span>
+          <span className="size-1.5 rounded-full bg-emerald-600 shrink-0" />
           <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-amber-900 dark:text-amber-300">
             Sarafa Live Rates
           </span>
           <span className="text-[10px] font-sans text-muted-foreground hidden md:inline">
-            • Saddar Karachi Market Benchmark
+            • Saddar Karachi Benchmark
           </span>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4 flex-wrap text-[11px]">
           {rate24kTola > 0 && (
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-amber-500/20 bg-background/80">
-              <span className="text-muted-foreground uppercase text-[10px]">24K Pure:</span>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-border bg-background">
+              <span className="text-muted-foreground uppercase text-[10px]">24K:</span>
               <strong className="text-foreground font-semibold">
                 {formatPKR(rate24kTola)}
               </strong>
@@ -60,8 +57,8 @@ export function ShopLiveGoldTicker({ className }) {
           )}
 
           {rate22kTola > 0 && (
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-amber-500/20 bg-background/80">
-              <span className="text-muted-foreground uppercase text-[10px]">22K Jewellery:</span>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-border bg-background">
+              <span className="text-muted-foreground uppercase text-[10px]">22K:</span>
               <strong className="text-foreground font-semibold">
                 {formatPKR(rate22kTola)}
               </strong>
@@ -70,18 +67,14 @@ export function ShopLiveGoldTicker({ className }) {
           )}
 
           {rate21kTola > 0 && (
-            <div className="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-amber-500/20 bg-background/80">
-              <span className="text-muted-foreground uppercase text-[10px]">21K Bridal:</span>
+            <div className="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-border bg-background">
+              <span className="text-muted-foreground uppercase text-[10px]">21K:</span>
               <strong className="text-foreground font-semibold">
                 {formatPKR(rate21kTola)}
               </strong>
               <span className="text-[9px] text-muted-foreground font-sans">/tola</span>
             </div>
           )}
-
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-wider bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30">
-            Verified Live
-          </span>
         </div>
       </div>
     </div>

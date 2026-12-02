@@ -74,7 +74,7 @@ export function OrderWorkflowSection({
               size="sm"
               disabled={loading}
               onClick={() => onQuickStatusChange('Processing')}
-              className="h-8 px-3 text-xs gap-1.5 text-purple-700 dark:text-purple-400 border-purple-500/30 hover:bg-purple-500/10 cursor-pointer"
+              className="h-8 px-3 text-xs gap-1.5 text-amber-800 dark:text-amber-300 border-amber-500/30 hover:bg-amber-500/10 cursor-pointer"
             >
               <Store className="size-3" />
               <span>Start Workshop Crafting</span>

@@ -22,22 +22,22 @@ export function AddressCard({
   };
 
   return (
-    <div className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 bg-background flex flex-col justify-between shadow-2xs ${
+    <div className={`p-4 sm:p-5 rounded-xl border transition-colors bg-background flex flex-col justify-between ${
       address.isDefault
-        ? 'border-amber-500/50 dark:border-amber-500/40 ring-1 ring-amber-500/20'
-        : 'border-border/80 hover:border-foreground/30'
+        ? 'border-amber-600/50 dark:border-amber-500/40'
+        : 'border-border hover:border-foreground/30'
     }`}>
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border/80 bg-muted/40 text-[10px] font-mono uppercase tracking-wider text-foreground font-medium">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm border border-border bg-muted/40 text-[10px] font-mono uppercase tracking-wider text-foreground font-medium">
               {getIcon()}
               <span>{address.label || 'Home'}</span>
             </span>
             {address.isDefault && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[10px] font-mono uppercase tracking-wider font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-[10px] font-mono uppercase tracking-wider font-semibold">
                 <Star className="size-2.5 fill-amber-500 text-amber-500" />
-                <span>Default Address</span>
+                <span>Default</span>
               </span>
             )}
           </div>

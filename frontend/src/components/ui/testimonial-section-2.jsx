@@ -115,8 +115,6 @@ export function TestimonialSection2({
       </div>
 
       <div className="relative w-full">
-        <div className="absolute inset-0 z-0 opacity-5 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] pointer-events-none" />
-
         <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-r from-card to-transparent z-20 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-l from-card to-transparent z-20 pointer-events-none" />
 
@@ -153,7 +151,9 @@ export function TestimonialSection2({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setSelected(null)}
+              onPointerDown={(e) => {
+                if (e.target === e.currentTarget) setSelected(null);
+              }}
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             />
 
@@ -162,7 +162,7 @@ export function TestimonialSection2({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 8, transition: { duration: 0.15 } }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative w-full max-w-lg bg-neutral-950 text-white p-6 sm:p-10 rounded-3xl border border-amber-500/30 shadow-2xl z-50"
+              className="relative w-full max-w-lg bg-neutral-950 text-white p-6 sm:p-10 rounded-xl border border-amber-500/30 shadow-lg z-50"
             >
               <button
                 type="button"
@@ -243,12 +243,12 @@ function Capsule({ testimonial, onClick }) {
   return (
     <motion.button
       type="button"
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.97 }}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className="group flex items-center gap-3.5 p-1.5 pr-6 rounded-full bg-background border border-border hover:border-amber-500/60 cursor-pointer transition-[border-color,box-shadow] shadow-xs hover:shadow-md text-left max-w-[280px]"
+      className="group flex items-center gap-3.5 p-2 pr-5 rounded-lg bg-background border border-border hover:border-amber-500/60 cursor-pointer transition-colors text-left max-w-[280px]"
     >
-      <div className="relative size-11 rounded-full overflow-hidden border border-border group-hover:border-amber-500 transition-colors shrink-0">
+      <div className="relative size-10 rounded-md overflow-hidden border border-border group-hover:border-amber-500 transition-colors shrink-0">
         <img
           src={testimonial.image}
           alt={testimonial.name}

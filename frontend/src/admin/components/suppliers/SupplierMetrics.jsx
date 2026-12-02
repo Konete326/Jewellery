@@ -1,5 +1,4 @@
 import React from 'react';
-import { Building2, CheckCircle2, Archive, Gem } from 'lucide-react';
 
 export function SupplierMetrics({ suppliers = [], pagination = {} }) {
   const total = pagination.total ?? suppliers.length;
@@ -17,63 +16,63 @@ export function SupplierMetrics({ suppliers = [], pagination = {} }) {
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-amber-500/30">
+      <div className="rounded-lg border border-border bg-card p-4">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-            Total Sourcing Partners
+            Total Partners
           </span>
-          <Building2 className="size-4 text-amber-600 dark:text-amber-400" />
+          <span className="text-[10px] font-mono text-muted-foreground/70">ALL</span>
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
+          <span className="font-serif text-2xl font-semibold tracking-tight text-foreground tabular-nums">
             {total}
           </span>
           <span className="text-[10px] font-mono text-muted-foreground">Registered</span>
         </div>
       </div>
 
-      <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-emerald-500/30">
+      <div className="rounded-lg border border-border bg-card p-4">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
             Active Accounts
           </span>
-          <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+          <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">LIVE</span>
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-serif text-2xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+          <span className="font-serif text-2xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-400 tabular-nums">
             {activeCount}
           </span>
-          <span className="text-[10px] font-mono text-muted-foreground">Live Supply</span>
+          <span className="text-[10px] font-mono text-muted-foreground">Active Supply</span>
         </div>
       </div>
 
-      <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-border">
+      <div className="rounded-lg border border-border bg-card p-4">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
             Archived Ledger
           </span>
-          <Archive className="size-4 text-muted-foreground" />
+          <span className="text-[10px] font-mono text-muted-foreground/70">ARCH</span>
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
+          <span className="font-serif text-2xl font-semibold tracking-tight text-foreground tabular-nums">
             {archivedCount}
           </span>
           <span className="text-[10px] font-mono text-muted-foreground">Preserved</span>
         </div>
       </div>
 
-      <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-amber-500/30">
+      <div className="rounded-lg border border-border bg-card p-4">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
             Primary Material
           </span>
-          <Gem className="size-4 text-amber-600 dark:text-amber-400" />
+          <span className="text-[10px] font-mono text-amber-700 dark:text-amber-400">TOP</span>
         </div>
         <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-serif text-xl font-bold tracking-tight text-foreground">
+          <span className="font-serif text-xl font-semibold tracking-tight text-foreground">
             {topCategory}
           </span>
-          <span className="text-[10px] font-mono text-amber-700 dark:text-amber-300">Hub</span>
+          <span className="text-[10px] font-mono text-muted-foreground">Category</span>
         </div>
       </div>
     </div>

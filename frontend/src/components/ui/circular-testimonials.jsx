@@ -163,7 +163,7 @@ export const CircularTestimonials = ({
               key={`${testimonial.src}-${index}`}
               src={testimonial.src}
               alt={testimonial.name}
-              className="absolute w-full h-full max-w-[340px] max-h-[380px] object-cover rounded-3xl shadow-2xl border border-amber-500/20"
+              className="absolute w-full h-full max-w-[340px] max-h-[380px] object-cover rounded-xl shadow-lg border border-border/80"
               style={getImageStyle(index)}
               loading="lazy"
             />

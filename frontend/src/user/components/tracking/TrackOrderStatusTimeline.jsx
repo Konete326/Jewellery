@@ -36,18 +36,18 @@ export function TrackOrderStatusTimeline({ order }) {
       case 'Delivered':
         return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
       case 'Processing':
-        return 'border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300';
+        return 'border-amber-600/30 bg-amber-600/10 text-amber-900 dark:text-amber-300';
       case 'Confirmed':
-        return 'border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300';
+        return 'border-stone-500/30 bg-stone-500/10 text-stone-800 dark:text-stone-300';
       case 'Cancelled':
         return 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300';
       default:
-        return 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300';
+        return 'border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300';
     }
   };
 
   return (
-    <div className="w-full rounded-2xl border border-border/80 bg-card p-5 sm:p-6 shadow-xs space-y-6">
+    <div className="w-full rounded-xl border border-border bg-card p-5 sm:p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/60">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -55,7 +55,7 @@ export function TrackOrderStatusTimeline({ order }) {
               Order #{order.orderNumber}
             </h3>
             <span
-              className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase font-semibold border ${getStatusBadge()}`}
+              className={`px-2 py-0.5 rounded-sm font-mono text-[10px] uppercase font-semibold border ${getStatusBadge()}`}
             >
               {currentStatus === 'Ready' ? 'Ready for Pickup' : currentStatus === 'Delivered' ? 'Picked Up' : currentStatus}
             </span>

@@ -514,25 +514,12 @@ const FormDots = React.forwardRef(
         decorative={decorative}
         orientation={orientation}
         className={cn(
-          "shrink-0 flex items-center justify-center overflow-hidden",
-          isHorizontal ? "w-full" : "h-full",
+          "shrink-0 bg-border",
+          isHorizontal ? "h-px w-full" : "h-full w-px",
           className
         )}
         {...props}
-      >
-        <div className={cn("relative", isHorizontal ? "w-full h-4" : "h-full w-4")}>
-          <div
-            className={cn("absolute inset-0 bg-repeat", "text-amber-500/40 dark:text-amber-400/30")}
-            style={{
-              backgroundImage: "radial-gradient(circle, currentColor 0.9px, transparent 0.9px)",
-              backgroundSize: isHorizontal ? "6px 100%" : "100% 6px",
-              maskImage: isHorizontal
-                ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-                : "linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)"
-            }}
-          />
-        </div>
-      </SeparatorPrimitive.Root>
+      />
     );
   }
 );
@@ -643,17 +630,15 @@ export default function ContactWithGlobe({
     <section className={cn("relative w-full bg-[#f9f9f9] dark:bg-[#121212] overflow-hidden py-16 sm:py-20 lg:py-24", className)}>
       <div className="relative mx-auto w-full max-w-[1880px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col items-center text-center gap-3.5 mb-12 sm:mb-16">
-          <motion.div
+          <motion.span
             initial={{ opacity: 0, y: -12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: smoothEase }}
-            className="inline-flex items-center px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25"
+            className="text-xs uppercase tracking-[0.25em] text-amber-700 dark:text-amber-400 font-medium font-mono"
           >
-            <span className="text-xs uppercase tracking-[0.25em] text-amber-700 dark:text-amber-400 font-medium font-mono">
-              {subtitle}
-            </span>
-          </motion.div>
+            {subtitle}
+          </motion.span>
 
           <motion.h2
             initial={{ opacity: 0, y: 14 }}
@@ -696,7 +681,7 @@ export default function ContactWithGlobe({
               </p>
             </div>
 
-            <div className="flex flex-col gap-3.5">
+            <div className="flex flex-col divide-y divide-border/70 border-y border-border/70">
               {CONTACT_LINKS.map(({ icon: Icon, label, href, subtext }, i) => (
                 <motion.a
                   key={label}
@@ -711,11 +696,9 @@ export default function ContactWithGlobe({
                     delay: 0.2 + i * 0.08,
                     ease: smoothEase
                   }}
-                  className="group flex items-center gap-3.5 p-3 rounded-2xl border border-border/70 bg-card hover:border-amber-500/40 hover:bg-amber-500/5 transition-all duration-300 shadow-xs"
+                  className="group flex items-start gap-3.5 py-3.5 transition-colors hover:text-amber-700"
                 >
-                  <div className="size-10 rounded-xl bg-amber-500/10 border border-amber-500/25 group-hover:border-amber-500/50 group-hover:bg-amber-500/20 flex items-center justify-center shrink-0 transition-colors duration-200">
-                    <Icon className="size-4 text-amber-700 dark:text-amber-400" />
-                  </div>
+                  <Icon className="size-4 mt-1 text-amber-700 dark:text-amber-400 shrink-0" />
                   <div className="flex flex-col">
                     <span className="text-sm font-medium text-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                       {label}
@@ -728,9 +711,9 @@ export default function ContactWithGlobe({
               ))}
             </div>
 
-            <div className="relative overflow-hidden h-56 rounded-2xl border border-border/80 bg-card/60 p-2 shadow-xs">
+            <div className="relative overflow-hidden h-56 rounded-xl border border-border/80 bg-card/60 p-2">
               <div className="absolute top-3 left-3 z-10">
-                <span className="text-[10px] uppercase font-mono tracking-widest px-2 py-0.5 rounded-full bg-background/80 border border-border text-muted-foreground backdrop-blur-xs">
+                <span className="text-[10px] uppercase font-mono tracking-widest px-2 py-0.5 rounded-sm bg-background/90 border border-border text-muted-foreground">
                   Global Atelier Network
                 </span>
               </div>
@@ -753,37 +736,35 @@ export default function ContactWithGlobe({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
-            className="lg:col-span-7 rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-xs flex flex-col gap-6"
+            className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-10 flex flex-col gap-6"
           >
             <div>
               <span className="text-[10px] uppercase tracking-widest font-mono text-amber-700 dark:text-amber-400 font-medium block mb-1">
-                Direct Transmission
+                Direct Inquiry
               </span>
               <h3 className="text-xl sm:text-2xl font-serif font-medium text-foreground">
-                Relay Your Request
+                Send a Message
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground font-light mt-0.5">
-                Complete the fields below to initiate your consultation with our concierge team.
+                Complete the fields below to schedule a consultation with our showroom team.
               </p>
             </div>
 
             <FormDots />
 
             {submitted ? (
-              <div className="py-12 flex flex-col items-center justify-center text-center gap-3 bg-amber-500/5 rounded-2xl border border-amber-500/20 p-6">
-                <div className="size-12 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
-                  <CheckCircle2 className="size-6" />
-                </div>
+              <div className="py-12 flex flex-col items-center justify-center text-center gap-3 bg-muted/30 rounded-xl border border-border p-6">
+                <CheckCircle2 className="size-7 text-emerald-600" />
                 <h4 className="font-serif text-xl font-medium text-foreground">
-                  Inquiry Received With Honor
+                  Inquiry Received
                 </h4>
                 <p className="text-xs sm:text-sm text-muted-foreground font-light max-w-md">
-                  Thank you. Your consultation dispatch has reached our Karachi desk. A dedicated concierge will respond via email within 24 hours.
+                  Thank you. Your message has been received by our Karachi showroom desk. We will respond via email within 24 hours.
                 </p>
                 <Button
                   onClick={() => setSubmitted(false)}
                   variant="outline"
-                  className="mt-3 text-xs"
+                  className="mt-3 text-xs h-10"
                 >
                   Send Another Message
                 </Button>
@@ -951,21 +932,16 @@ export default function ContactWithGlobe({
                   )}
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
-                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground font-light">
-                    <span className="inline-block size-1.5 rounded-full bg-emerald-500" />
-                    <span>Protected under Atelier Privacy Protocols. No spam.</span>
-                  </div>
-
+                <div className="flex justify-end pt-2">
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="h-11 px-7 rounded-xl font-medium text-xs uppercase tracking-widest bg-foreground text-background hover:bg-foreground/90 transition-all duration-200 cursor-pointer shadow-sm group inline-flex items-center justify-center gap-2"
+                    className="h-11 px-7 rounded-xl font-medium text-xs uppercase tracking-widest bg-foreground text-background hover:bg-foreground/90 transition-colors duration-200 cursor-pointer group inline-flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
                         <Loader2 className="size-4 animate-spin text-amber-500" />
-                        <span>Transmitting...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
                       <>

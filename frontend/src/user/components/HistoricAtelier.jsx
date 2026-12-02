@@ -103,7 +103,7 @@ export function HistoricAtelier({ onBookClick }) {
               href={STORE_INFO.social.googleMapsDirections}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3.5 rounded-full border border-neutral-300 hover:border-amber-600 bg-white/90 hover:bg-white text-xs font-mono uppercase tracking-wider text-[#2d3435] transition-all cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-lg border border-neutral-300 hover:border-amber-700 bg-white text-xs font-mono uppercase tracking-wider text-[#2d3435] transition-colors cursor-pointer"
             >
               <Navigation className="size-3.5 text-amber-700" />
               <span>Get Directions</span>
@@ -119,7 +119,7 @@ export function HistoricAtelier({ onBookClick }) {
                 navigate('/masterpieces')
               }
             }}
-            className="group cursor-pointer bg-[#ebeeef] overflow-hidden shadow-2xl rounded-2xl relative aspect-[4/5] sm:aspect-square border border-neutral-300/70"
+            className="group cursor-pointer bg-[#ebeeef] overflow-hidden rounded-xl relative aspect-[4/5] sm:aspect-square border border-neutral-300/80"
           >
             <img
               alt={piece?.title || 'Khalil & Sons Showroom'}
@@ -140,12 +140,12 @@ export function HistoricAtelier({ onBookClick }) {
                   {piece?.title || 'Browse Gallery'}
                 </span>
               </div>
-              <div className="size-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center text-white">
+              <div className="size-8 rounded-lg bg-white/20 flex items-center justify-center text-white">
                 <ArrowRight className="size-4" />
               </div>
             </div>
           </div>
-          <div className="absolute -top-8 -left-6 md:-top-10 md:-left-10 p-5 sm:p-6 bg-white/95 backdrop-blur-md border border-neutral-200/80 shadow-xl rounded-xl max-w-[240px]">
+          <div className="absolute -top-6 -left-4 md:-top-8 md:-left-8 p-5 bg-white border border-neutral-200 shadow-sm rounded-lg max-w-[230px]">
             {hasRating ? (
               <div className="flex flex-col gap-1">
                 <span className="font-headline text-3xl sm:text-4xl text-[#2d3435] font-light">

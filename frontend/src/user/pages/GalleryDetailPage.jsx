@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Gem } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { SearchModal } from '../components/SearchModal';
@@ -376,7 +376,9 @@ export function GalleryDetailPage() {
           cartCount={0}
         />
         <div className="max-w-md mx-auto text-center px-6 py-24">
-          <Gem className="size-10 text-neutral-600 dark:text-neutral-400 mx-auto mb-4" />
+          <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1 mb-4">
+            AU · 916.6
+          </span>
           <h2 className="font-headline text-3xl font-light mb-3">Unable to Load Item</h2>
           <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
             Could not connect to our jewellery catalog. Please check your connection and try again.
@@ -404,7 +406,9 @@ export function GalleryDetailPage() {
           cartCount={0}
         />
         <div className="max-w-md mx-auto text-center px-6 py-24">
-          <Gem className="size-10 text-neutral-600 dark:text-neutral-400 mx-auto mb-4" />
+          <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1 mb-4">
+            AU · 916.6
+          </span>
           <h2 className="font-headline text-3xl font-light mb-3">Item Not Found</h2>
           <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-light">
             This jewellery item is currently unavailable or has been removed from our catalog.
@@ -492,7 +496,7 @@ export function GalleryDetailPage() {
                 </span>
               </div>
 
-              <div className="w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-border/70 bg-card/40 shadow-xs">
+              <div className="w-full overflow-hidden rounded-xl border border-border bg-card/40">
                 <PolaroidLineCarousel
                   slides={similarSlides}
                   height="440px"

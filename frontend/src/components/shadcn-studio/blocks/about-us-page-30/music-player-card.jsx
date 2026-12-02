@@ -44,7 +44,7 @@ const MusicPlayerCard = () => {
           navigate('/gallery')
         }
       }}
-      className='ring-foreground/10 bg-card relative overflow-hidden rounded-3xl p-0 shadow-xs ring-1 transition-all group flex flex-col justify-between border-border cursor-pointer hover:ring-amber-500/40 h-[310px]'
+      className='bg-card relative overflow-hidden rounded-xl p-0 transition-colors group flex flex-col justify-between border border-border cursor-pointer hover:border-amber-500/40 h-[310px]'
     >
       <div className='relative w-full h-44 overflow-hidden bg-neutral-900'>
         <img

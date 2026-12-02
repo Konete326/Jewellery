@@ -84,7 +84,7 @@ export function MobileFilterDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Filter and Sort Masterpieces"
-        className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] rounded-t-3xl bg-background border-t border-border shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-200"
+        className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] rounded-t-xl bg-background border-t border-border shadow-lg flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-200"
       >
         <div className="p-4 border-b border-border/80 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -92,8 +92,8 @@ export function MobileFilterDrawer({
             <h3 className="font-serif text-base font-medium text-foreground">
               Filter & Sort
             </h3>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border/60">
-              {totalCount} Pieces
+            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+              · {totalCount} Pieces
             </span>
           </div>
           <button

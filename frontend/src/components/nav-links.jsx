@@ -1,18 +1,18 @@
 import React from "react";
-import { Crown, Gem, BookOpen, ShieldCheck, Landmark, Search, Calendar, Star, Compass, Phone } from "lucide-react";
+import { BookOpen, Landmark, Search, Calendar, Star, Compass, Phone } from "lucide-react";
 
 export const collectionLinks = [
   {
     label: "Bridal Sets",
     href: "/collections/Bridal-Sets",
     description: "Complete 22K gold wedding and bridal sets",
-    icon: <Crown className="size-4 text-amber-700 dark:text-amber-400" />
+    icon: <span className="font-mono text-[9px] font-semibold text-amber-700 dark:text-amber-400">22K</span>
   },
   {
     label: "Gold Rings",
     href: "/collections/Rings",
     description: "Solitaires, engagement rings and gold bands",
-    icon: <Gem className="size-4 text-amber-700 dark:text-amber-400" />
+    icon: <span className="font-mono text-[9px] font-semibold text-amber-700 dark:text-amber-400">916</span>
   },
   {
     label: "Gold Bangles & Kadas",
@@ -39,7 +39,7 @@ export const maisonLinks = [
     label: "Gold Purity & Hallmarks",
     href: "/about",
     description: "Certified 24K and 22K pure gold guarantee",
-    icon: <ShieldCheck className="size-4 text-amber-700 dark:text-amber-400" />
+    icon: <span className="font-mono text-[9px] font-semibold text-amber-700 dark:text-amber-400">999</span>
   },
   {
     label: "Customer Reviews",

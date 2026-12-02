@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { GalleryProductCard } from './GalleryProductCard';
-import { Badge } from '@/components/ui/badge';
-import { Image as ImageIcon, Search, LayoutGrid } from 'lucide-react';
+import { Image as ImageIcon, Search } from 'lucide-react';
 import { JEWELLERY_CATEGORIES } from '@/constants/categories';
 
 export function GalleryCatalogGrid({
@@ -27,19 +26,19 @@ export function GalleryCatalogGrid({
   }, [items, selectedCategory, searchQuery]);
 
   return (
-    <div className="rounded-xl border border-border/80 bg-card p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+    <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-border/60">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <h3 className="font-serif text-lg font-semibold text-foreground">
-              Masterpiece Vault Catalog
+              Gallery Catalog
             </h3>
-            <Badge variant="outline" className="font-mono text-[10px]">
-              {filteredItems.length} of {items.length}
-            </Badge>
+            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+              {filteredItems.length} / {items.length}
+            </span>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Full inventory of pieces published to client catalog and archive.
+            Published pieces in the showroom archive.
           </p>
         </div>
 

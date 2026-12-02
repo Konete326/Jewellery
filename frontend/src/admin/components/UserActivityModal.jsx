@@ -6,11 +6,9 @@ import {
   Mail,
   Calendar,
   Clock,
-  ShieldCheck,
   Shield,
   Heart,
   MessageSquare,
-  Gem,
   Key,
   CheckCircle2,
   AlertCircle,
@@ -171,15 +169,15 @@ export function UserActivityModal({
                   <span>{clientUser.email}</span>
                 </p>
                 <div className="flex items-center gap-2 mt-2 flex-wrap">
-                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase font-mono ${
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase font-mono ${
                     isAdmin
-                      ? 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/25'
+                      ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25'
                       : 'bg-muted text-muted-foreground border border-border'
                   }`}>
-                    {isAdmin ? <ShieldCheck className="size-3" /> : <Shield className="size-3" />}
+                    <Shield className="size-3" />
                     {isAdmin ? 'Administrator' : 'Customer'}
                   </span>
-                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase font-mono ${
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase font-mono ${
                     isActive
                       ? 'bg-muted/60 text-foreground border border-border/80'
                       : 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/25'
@@ -187,7 +185,7 @@ export function UserActivityModal({
                     {isActive ? <CheckCircle2 className="size-3" /> : <AlertCircle className="size-3" />}
                     {isActive ? 'Active' : 'Deactivated'}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted/60 text-muted-foreground border border-border">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-muted/60 text-muted-foreground border border-border">
                     {isGoogle ? <GoogleIcon className="size-2.5" /> : <Key className="size-2.5" />}
                     {isGoogle ? 'Google OAuth' : 'Password'}
                   </span>
@@ -280,11 +278,11 @@ export function UserActivityModal({
             ) : activeTab === 'inquiries' ? (
               <div className="space-y-3">
                 {inquiries.length === 0 ? (
-                  <div className="py-10 text-center border border-dashed border-border rounded-xl bg-muted/10">
-                    <Gem className="size-7 mx-auto text-muted-foreground/60 mb-2" />
-                    <p className="text-xs font-semibold text-foreground">No Bespoke Inquiries Yet</p>
+                  <div className="py-10 text-center border border-dashed border-border rounded-lg bg-muted/10">
+                    <MessageSquare className="size-6 mx-auto text-muted-foreground/50 mb-2" />
+                    <p className="text-xs font-semibold text-foreground">No bespoke inquiries</p>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
-                      This client has not submitted custom requests through the inquiry forms.
+                      This client has not submitted custom requests yet.
                     </p>
                   </div>
                 ) : (
@@ -307,7 +305,7 @@ export function UserActivityModal({
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium font-mono uppercase ${
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-medium font-mono uppercase ${
                             inq.status === 'Replied'
                               ? 'bg-muted/60 text-foreground border border-border/80'
                               : inq.status === 'Contacted'
@@ -405,7 +403,7 @@ export function UserActivityModal({
                   onClose();
                   onToggleRole(clientUser);
                 }}
-                className="px-3 py-1.5 rounded-lg border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-md border border-border bg-background hover:bg-muted text-foreground text-xs font-medium transition-none cursor-pointer flex items-center gap-1.5"
               >
                 <Shield className="size-3.5" />
                 <span>{isAdmin ? 'Demote to Customer' : 'Make Administrator'}</span>

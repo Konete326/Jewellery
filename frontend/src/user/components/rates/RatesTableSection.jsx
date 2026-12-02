@@ -80,7 +80,7 @@ export function RatesTableSection({ rates }) {
   const currentRows = activeTab === 'gold' ? goldRows : silverRows;
 
   return (
-    <div className="w-full rounded-2xl border border-border/80 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md p-4 sm:p-8 shadow-xs mb-12">
+    <div className="w-full rounded-xl border border-border bg-white dark:bg-neutral-900 p-4 sm:p-8 mb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-border/80 mb-6">
         <div className="inline-flex rounded-xl p-1 bg-muted/80 border border-border/80 self-start sm:self-auto">
           <button
@@ -137,7 +137,7 @@ export function RatesTableSection({ rates }) {
               <tr
                 key={row.hallmark}
                 className={cn(
-                  'hover:bg-muted/30 transition-colors',
+                  'hover:bg-muted/40 transition-none',
                   row.isPrimary && 'bg-amber-500/[0.03]'
                 )}
               >

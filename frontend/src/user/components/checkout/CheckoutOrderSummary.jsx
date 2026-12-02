@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Plus, Minus, Trash2 } from 'lucide-react';
+import { Plus, Minus, Trash2 } from 'lucide-react';
 import { formatPKR } from '@/utils/pricing';
 import { formatDetailedSizeBadge } from '@/utils/jewellerySizing';
 
@@ -14,14 +14,13 @@ export function CheckoutOrderSummary({
   onRemove
 }) {
   const rate22kPerTola = Number(goldRates?.rate22k?.perTola) || Number(goldRates?.k22?.perTola) || 0;
-  const rate24kPerTola = Number(goldRates?.rate24k?.perTola) || Number(goldRates?.k24?.perTola) || 0;
 
   return (
     <div className="space-y-4">
-      <div className="p-5 rounded-2xl border border-border bg-card shadow-xs space-y-4">
+      <div className="p-5 rounded-xl border border-border bg-card space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-border/80">
           <span className="font-serif text-base font-semibold text-foreground">Order Selection</span>
-          <span className="text-xs font-mono px-2 py-0.5 rounded-full border border-border bg-muted/60 text-muted-foreground">
+          <span className="text-xs font-mono text-muted-foreground">
             {items.reduce((sum, i) => sum + (Number(i.quantity) || 1), 0)} pieces
           </span>
         </div>
@@ -101,15 +100,12 @@ export function CheckoutOrderSummary({
           })}
         </div>
 
-        <div className="p-3 rounded-xl border border-amber-500/25 bg-amber-500/5 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
-            <ShieldCheck className="size-3.5 shrink-0" />
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider">
-              Assay Guaranteed Bullion & Gold Pricing
-            </span>
-          </div>
+        <div className="p-3.5 rounded-lg border border-border bg-muted/30 space-y-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300 block">
+            AU · 916.6 · Certified Gold Pricing
+          </span>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            All fine jewellery weights & making charges are certified at Saddar showroom.
+            Weights and making charges are certified at our Saddar showroom.
             {rate22kPerTola > 0 && ` Current 22K: ${formatPKR(rate22kPerTola)}/tola.`}
           </p>
         </div>

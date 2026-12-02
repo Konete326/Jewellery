@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { GoogleIcon } from '@/components/google-icon';
 import { Button } from '@/components/ui/button';
-import { X, Loader2, Gem } from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
 import { getAuthUser, loginWithGoogle } from '@/lib/auth';
 import { toast } from 'sonner';
 
@@ -89,7 +89,7 @@ export function GoogleOneTapOverlay() {
       aria-label="Google One-Tap Sign In"
       className="fixed bottom-4 right-4 left-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 sm:max-w-sm w-auto animate-in slide-in-from-bottom-5 fade-in duration-300"
     >
-      <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-card/95 backdrop-blur-md p-5 shadow-[0_12px_40px_-10px_rgba(217,119,6,0.22)]">
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card/95 backdrop-blur-md p-5 shadow-lg">
         <div className="flex items-center justify-between pb-3 border-b border-border/70">
           <div className="flex items-center gap-2.5">
             <img
@@ -108,21 +108,19 @@ export function GoogleOneTapOverlay() {
           </div>
 
           <button
+            type="button"
             onClick={handleDismiss}
             aria-label="Dismiss sign-in prompt"
-            className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="size-8 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
           >
             <X className="size-4" />
           </button>
         </div>
 
         <div className="py-3.5 space-y-1">
-          <div className="flex items-center gap-1.5 text-foreground">
-            <Gem className="size-3.5 text-neutral-600 dark:text-neutral-300" />
-            <h3 className="font-serif text-sm font-semibold text-foreground">
-              Sign In with Google
-            </h3>
-          </div>
+          <h3 className="font-serif text-sm font-semibold text-foreground">
+            Sign In with Google
+          </h3>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
             Sign in quickly to save your favorite jewellery, write reviews, and track your orders.
           </p>

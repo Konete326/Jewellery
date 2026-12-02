@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
 import { Pencil, Trash2, Calendar } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 export function GalleryProductCard({ item, onEdit, onDelete }) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   return (
-    <div className="group relative rounded-xl border border-border/80 bg-card overflow-hidden shadow-xs hover:border-foreground/40 transition-all duration-200 flex flex-col justify-between h-full">
-      <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-900 relative">
+    <div className="group relative rounded-lg border border-border bg-card overflow-hidden hover:border-foreground/30 transition-none flex flex-col justify-between h-full">
+      <div className="aspect-[4/3] w-full overflow-hidden bg-muted relative">
         {!imageLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-r from-muted/40 via-muted/70 to-muted/40 animate-pulse flex items-center justify-center">
-            <span className="size-4 rounded-full border-2 border-border/80 border-t-foreground animate-spin" />
+          <div className="absolute inset-0 bg-muted flex items-center justify-center">
+            <span className="size-4 rounded-full border-2 border-border border-t-foreground animate-spin" />
           </div>
         )}
         <img
@@ -19,26 +18,21 @@ export function GalleryProductCard({ item, onEdit, onDelete }) {
           alt={item.title}
           loading="lazy"
           onLoad={() => setImageLoaded(true)}
-          className={`size-full object-cover transition-all duration-500 group-hover:scale-105 ${
-            imageLoaded ? 'opacity-100 blur-0' : 'opacity-0 blur-xs'
+          className={`size-full object-cover ${
+            imageLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        
-        <div className="absolute top-2.5 left-2.5 z-10 flex flex-col items-start gap-1">
-          <Badge variant="secondary" className="font-mono text-[10px] uppercase tracking-wider backdrop-blur-md bg-background/90 shadow-xs">
+
+        <div className="absolute top-2.5 left-2.5 z-10">
+          <span className="inline-flex items-center px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-wider bg-background/95 text-foreground border border-border">
             {item.category || 'Bridal Sets'}
-          </Badge>
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-medium tracking-wide uppercase bg-black/80 text-amber-300 border border-amber-500/30 backdrop-blur-xs">
-            <span className="size-1 rounded-full bg-emerald-400 animate-pulse" />
-            Showcase Piece
           </span>
         </div>
       </div>
 
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+      <div className="p-3.5 flex flex-col flex-1 justify-between gap-3">
         <div>
-          <h4 className="font-serif text-sm sm:text-base font-semibold text-foreground line-clamp-1 group-hover:text-primary transition-colors">
+          <h4 className="font-serif text-sm sm:text-base font-semibold text-foreground line-clamp-1">
             {item.title}
           </h4>
           {item.description ? (
@@ -47,13 +41,13 @@ export function GalleryProductCard({ item, onEdit, onDelete }) {
             </p>
           ) : (
             <p className="text-xs text-muted-foreground/60 italic mt-1">
-              Bespoke artisanal design
+              Bespoke piece
             </p>
           )}
         </div>
 
         <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-2">
-          <span className="text-[10px] font-mono text-muted-foreground inline-flex items-center gap-1">
+          <span className="text-[10px] font-mono text-muted-foreground inline-flex items-center gap-1 tabular-nums">
             <Calendar className="size-3" />
             {new Date(item.createdAt).toLocaleDateString()}
           </span>

@@ -167,7 +167,7 @@ export function Ecommerce5({
               />
             )}
             {discount > 0 && (
-              <div className="absolute right-4 top-4 rounded-full bg-neutral-900 px-3 py-1 text-xs font-semibold text-white tracking-widest uppercase">
+              <div className="absolute right-4 top-4 rounded-md bg-neutral-900 px-3 py-1 text-xs font-semibold text-white tracking-widest uppercase">
                 -{discount}%
               </div>
             )}

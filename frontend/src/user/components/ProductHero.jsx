@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Star, MessageCircle, Calendar, ZoomIn, Maximize2, ShoppingBag, Ruler } from 'lucide-react';
+import { Star, MessageCircle, Calendar, Maximize2, ShoppingBag, Ruler } from 'lucide-react';
 import { SaveToVaultButton } from '@/components/ui/SaveToVaultButton';
 import { ZoomImage } from '@/components/ui/ZoomImage';
 import { getPersonalizedWhatsAppInquiry } from '@/utils/whatsapp';
@@ -88,17 +88,17 @@ export function ProductHero({
     <section className="w-full py-4 md:py-8">
       <div className="grid gap-10 lg:gap-14 lg:grid-cols-12 items-start">
         <div className="lg:col-span-6 xl:col-span-7">
-          <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-muted/20 shadow-xs group">
+          <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/20 group">
             <ZoomImage
               src={activeImageUrl}
               alt={title}
               zoomScale={1.5}
               transitionDuration={0.35}
-              borderRadius={24}
+              borderRadius={12}
               className="size-full"
             />
 
-            <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-md bg-background/85 backdrop-blur-md border border-border/70 text-foreground text-[10px] font-mono tracking-widest uppercase pointer-events-none">
+            <div className="absolute top-4 left-4 z-10 px-3 py-1 rounded-sm bg-background/90 border border-border text-foreground text-[10px] font-mono tracking-widest uppercase pointer-events-none">
               {hallmark} · SADDAR
             </div>
 
@@ -109,11 +109,11 @@ export function ProductHero({
             <button
               type="button"
               onClick={() => onOpenLightbox && onOpenLightbox(activeImageUrl)}
-              className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background/90 text-foreground backdrop-blur-md border border-border/70 text-xs font-mono uppercase tracking-wider hover:bg-background hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-xs"
-              title="Inspect 4K Details at 200% resolution"
+              className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background/95 text-foreground border border-border text-xs font-mono uppercase tracking-wider hover:bg-background transition-colors cursor-pointer"
+              title="Inspect details"
             >
               <Maximize2 className="size-3 text-amber-700 dark:text-amber-400" />
-              <span>Inspect 4K Details</span>
+              <span>Inspect Details</span>
             </button>
           </div>
 
@@ -125,10 +125,10 @@ export function ProductHero({
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
                   className={cn(
-                    "relative size-16 sm:size-20 rounded-xl overflow-hidden border transition-all shrink-0 cursor-pointer bg-muted/20",
+                    "relative size-16 sm:size-20 rounded-lg overflow-hidden border transition-colors shrink-0 cursor-pointer bg-muted/20",
                     activeImageIndex === idx
-                      ? "border-foreground ring-2 ring-foreground/20 scale-102"
-                      : "border-border/70 opacity-70 hover:opacity-100 hover:border-foreground/50"
+                      ? "border-foreground"
+                      : "border-border opacity-70 hover:opacity-100"
                   )}
                 >
                   <img src={img} alt={`${title} view ${idx + 1}`} className="size-full object-cover" />
@@ -140,11 +140,12 @@ export function ProductHero({
 
         <div className="lg:col-span-6 xl:col-span-5 space-y-6">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-800 dark:text-amber-300 font-mono text-[10px] tracking-widest uppercase">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono uppercase tracking-wider">
+              <span className="text-amber-800 dark:text-amber-300 font-medium">
                 {hallmark} Certified
               </span>
-              <span className="font-mono text-xs text-muted-foreground">{refCode}</span>
+              <span className="text-border">|</span>
+              <span className="text-muted-foreground">{refCode}</span>
             </div>
 
             <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-foreground tracking-tight">
@@ -175,7 +176,7 @@ export function ProductHero({
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-border/80 bg-muted/15 space-y-2">
+          <div className="p-4 rounded-xl border border-border bg-muted/20 space-y-2">
             <div className="flex items-baseline justify-between">
               <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                 Live Gold Valuation
@@ -185,7 +186,7 @@ export function ProductHero({
               </span>
             </div>
             <p className="text-[10px] font-mono text-muted-foreground leading-relaxed">
-              Calculated live based on current Karachi Sarafa market benchmark rates, verified net gold weight, and master craftsmanship.
+              Calculated from current Karachi Sarafa market rates, verified net gold weight, and making charges.
             </p>
           </div>
 
@@ -202,11 +203,9 @@ export function ProductHero({
             </div>
           )}
 
-          <div className="flex items-center justify-between p-3 rounded-xl border border-border/70 bg-card/60 hover:bg-muted/30 transition-colors">
+          <div className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-card">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="size-7 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
-                <Ruler className="size-3.5" />
-              </span>
+              <Ruler className="size-4 text-amber-800 dark:text-amber-400 shrink-0" />
               <div className="min-w-0">
                 <span className="text-xs font-medium text-foreground block truncate">
                   {sizingType ? `${getSizingMeta(sizingType)?.title} & Measurement Guide` : 'Jewellery Sizing & Measurement Guide'}
@@ -220,7 +219,7 @@ export function ProductHero({
             <button
               type="button"
               onClick={() => handleOpenGuide(sizingType || 'ring')}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border bg-background hover:bg-muted font-mono text-[11px] uppercase tracking-wider text-foreground hover:text-amber-700 transition-colors shrink-0 cursor-pointer shadow-2xs font-semibold"
+              className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-lg border border-border bg-background hover:bg-muted font-mono text-[11px] uppercase tracking-wider text-foreground transition-colors shrink-0 cursor-pointer font-semibold"
             >
               <span>Size Guide</span>
             </button>

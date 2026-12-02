@@ -32,11 +32,11 @@ function ReviewPieceThumbnail({ src, alt }) {
 
   if (hasError || !src) {
     return (
-      <div className="size-12 rounded-lg bg-gradient-to-br from-amber-500/10 via-muted to-amber-500/5 border border-amber-500/20 flex flex-col items-center justify-center text-center shrink-0 select-none">
-        <span className="font-serif italic text-xs font-semibold text-amber-900/90 dark:text-amber-300 leading-none">
+      <div className="size-11 rounded-md bg-muted border border-border flex flex-col items-center justify-center text-center shrink-0 select-none">
+        <span className="font-serif italic text-xs font-semibold text-foreground leading-none">
           AU
         </span>
-        <span className="text-[7px] font-mono tracking-widest text-muted-foreground/75 uppercase mt-0.5">
+        <span className="text-[7px] font-mono tracking-widest text-muted-foreground uppercase mt-0.5">
           Seal
         </span>
       </div>
@@ -48,7 +48,7 @@ function ReviewPieceThumbnail({ src, alt }) {
       src={src}
       alt={alt}
       onError={() => setHasError(true)}
-      className="size-12 rounded-lg object-cover border border-border shrink-0"
+      className="size-11 rounded-md object-cover border border-border shrink-0"
     />
   );
 }

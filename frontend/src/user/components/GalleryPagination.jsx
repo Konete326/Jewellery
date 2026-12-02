@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Loader2, ChevronDown, Gem } from "lucide-react";
+import { Loader2, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function GalleryPagination({
@@ -39,9 +39,9 @@ export function GalleryPagination({
         <span className="text-xs uppercase tracking-widest text-[#5a6061] font-mono font-medium">
           Showing {loadedCount} of {total} Masterpieces
         </span>
-        <div className="w-full h-1 bg-neutral-200 rounded-full overflow-hidden">
+        <div className="w-full h-1 bg-neutral-200 rounded-sm overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-amber-600 via-amber-500 to-amber-400 transition-all duration-500 rounded-full"
+            className="h-full bg-amber-700 transition-all duration-500"
             style={{ width: `${percentage}%` }}
           />
         </div>
@@ -54,27 +54,26 @@ export function GalleryPagination({
           type="button"
           onClick={onLoadMore}
           disabled={isLoading}
-          className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-neutral-300 bg-white text-xs uppercase tracking-widest font-mono font-medium text-[#2d3435] transition-all duration-300 hover:border-amber-500 hover:text-amber-700 hover:shadow-md active:scale-98 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
+          className="group relative inline-flex items-center gap-2.5 min-h-[44px] px-7 py-3 rounded-lg border border-neutral-300 bg-white text-xs uppercase tracking-widest font-mono font-medium text-[#2d3435] transition-colors hover:border-amber-700 hover:text-amber-800 disabled:opacity-70 disabled:pointer-events-none cursor-pointer"
         >
           {isLoading ? (
             <>
-              <Loader2 className="size-3.5 animate-spin text-amber-600" />
-              <span>Unveiling Masterpieces...</span>
+              <Loader2 className="size-3.5 animate-spin text-amber-700" />
+              <span>Loading Masterpieces...</span>
             </>
           ) : (
             <>
               <span>Load More Masterpieces</span>
-              <ChevronDown className="size-3.5 text-amber-600 transition-transform duration-300 group-hover:translate-y-0.5" />
+              <ChevronDown className="size-3.5 text-amber-700" />
             </>
           )}
         </button>
       ) : (
         <div className="flex items-center gap-3 pt-4 text-[#8a9091]">
           <span className="h-px w-12 bg-neutral-300" />
-          <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest font-mono">
-            <Gem className="size-3 text-amber-600/70" />
-            <span>Archive Completely Displayed</span>
-          </div>
+          <span className="text-[11px] uppercase tracking-widest font-mono">
+            AU · 916.6 · End of Collection
+          </span>
           <span className="h-px w-12 bg-neutral-300" />
         </div>
       )}

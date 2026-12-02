@@ -37,7 +37,7 @@ export function StoreStatusBadge({ variant = 'compact', className }) {
         onClick={handleNavigateToHours}
         title="Outlet Hours: Click for full schedule"
         className={cn(
-          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider border shadow-2xs select-none transition-all duration-200 cursor-pointer',
+          'inline-flex h-9 items-center gap-2 px-3 rounded-md text-[11px] font-mono tracking-wider uppercase border select-none transition-colors duration-200 cursor-pointer',
           isOpen
             ? 'border-border/80 bg-muted/40 text-foreground hover:bg-muted/70 hover:border-border'
             : 'border-border/60 bg-muted/20 text-muted-foreground hover:bg-muted/40',
@@ -67,7 +67,7 @@ export function StoreStatusBadge({ variant = 'compact', className }) {
           }
         }}
         className={cn(
-          'p-3.5 rounded-2xl border border-border/80 bg-card transition-all duration-200 select-none shadow-xs cursor-pointer hover:border-amber-500/40',
+          'p-3.5 rounded-lg border border-border/80 bg-card transition-colors duration-200 select-none cursor-pointer hover:border-amber-500/40',
           className
         )}
       >
@@ -105,7 +105,7 @@ export function StoreStatusBadge({ variant = 'compact', className }) {
       onClick={handleNavigateToHours}
       title="Outlet Hours: Click for full schedule"
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider border select-none transition-all duration-200 cursor-pointer',
+        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-[10px] font-mono tracking-wider uppercase border select-none transition-colors duration-200 cursor-pointer',
         isOpen
           ? 'border-border/80 bg-muted/40 text-foreground hover:bg-muted/70'
           : 'border-border/60 bg-muted/20 text-muted-foreground hover:bg-muted/40',

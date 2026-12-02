@@ -22,20 +22,18 @@ export function RatesHero({ rates, onRefresh, isRefreshing }) {
     lastSyncDate.getDay() === 0;
 
   return (
-    <div className="w-full rounded-2xl border border-border/80 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md p-6 sm:p-8 shadow-xs mb-8">
+    <div className="w-full rounded-xl border border-border bg-white dark:bg-neutral-900 p-6 sm:p-8 mb-8">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium shrink-0 ${
-              isWeekend
-                ? 'bg-muted text-muted-foreground border border-border'
-                : 'bg-amber-500/10 text-amber-900 dark:text-amber-300 border border-amber-500/30'
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+            <span className={`inline-flex items-center gap-1.5 uppercase tracking-wider font-medium ${
+              isWeekend ? 'text-muted-foreground' : 'text-amber-900 dark:text-amber-300'
             }`}>
-              <span className={`size-1.5 rounded-full shrink-0 ${isWeekend ? 'bg-muted-foreground' : 'bg-amber-600 animate-pulse'}`} />
+              <span className={`size-1.5 rounded-full shrink-0 ${isWeekend ? 'bg-muted-foreground' : 'bg-emerald-600'}`} />
               {isWeekend ? 'Market Closed' : 'Live Market Rates'}
             </span>
-
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 border border-border/60 text-muted-foreground text-xs font-mono shrink-0">
+            <span className="text-border">|</span>
+            <span className="inline-flex items-center gap-1.5">
               <Clock className="size-3 text-muted-foreground/80 shrink-0" />
               <span>{formattedDate} · {formattedTime}</span>
             </span>
@@ -51,14 +49,11 @@ export function RatesHero({ rates, onRefresh, isRefreshing }) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
-          <motion.button
+          <button
             type="button"
             onClick={onRefresh}
             disabled={isRefreshing}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-background hover:bg-amber-500/10 hover:border-amber-500/40 text-xs uppercase tracking-wider font-medium text-foreground hover:text-amber-900 dark:hover:text-amber-300 transition-colors cursor-pointer disabled:opacity-50 select-none shadow-2xs w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg border border-border bg-background hover:bg-muted text-xs uppercase tracking-wider font-medium text-foreground transition-colors cursor-pointer disabled:opacity-50 select-none w-full sm:w-auto"
             title="Refresh rates"
           >
             <motion.span
@@ -69,7 +64,7 @@ export function RatesHero({ rates, onRefresh, isRefreshing }) {
               <RefreshCw className="size-3.5" />
             </motion.span>
             <span>{isRefreshing ? 'Syncing...' : 'Refresh'}</span>
-          </motion.button>
+          </button>
 
           <LuxuryButton
             type="button"

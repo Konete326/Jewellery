@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Lock, Unlock } from 'lucide-react';
+import { CheckCircle2, Lock, Unlock } from 'lucide-react';
 
 export function OrderVerificationSection({ formData, onChange }) {
   const isAvailabilityVerified = Boolean(formData.isAvailabilityVerified);
@@ -52,7 +52,7 @@ export function OrderVerificationSection({ formData, onChange }) {
       <div className="p-3.5 sm:p-4 rounded-xl border border-border/80 bg-card space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono uppercase tracking-wider text-[11px] text-foreground font-medium flex items-center gap-1.5">
-            <ShieldCheck className="size-3.5 text-amber-600 shrink-0" />
+            <CheckCircle2 className="size-3.5 text-amber-600 shrink-0" />
             <span>Inventory Verification</span>
           </span>
           <label className="relative inline-flex items-center cursor-pointer select-none">

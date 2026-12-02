@@ -1,5 +1,5 @@
 import React from 'react';
-import { CreditCard, Receipt, CheckCircle, XCircle, Clock, ShieldCheck } from 'lucide-react';
+import { CreditCard, Receipt, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatPKR } from '@/utils/pricing';
 
@@ -105,7 +105,7 @@ export function OrderPaymentsLedgerSection({
                         {p.paymentType || 'Advance'}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.2 rounded-full font-mono text-[10px] font-semibold border ${
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] font-semibold border ${
                           isApproved
                             ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                             : isRejected

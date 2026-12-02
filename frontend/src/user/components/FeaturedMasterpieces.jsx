@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Eye, Gem } from 'lucide-react'
+import { ArrowRight, Eye } from 'lucide-react'
 import { LuxuryButton } from './LuxuryButton'
 import { SaveToVaultButton } from '@/components/ui/SaveToVaultButton'
 import { galleryApi } from '@/api/galleryApi'
@@ -80,8 +80,10 @@ export function FeaturedMasterpieces() {
             ))}
           </div>
         ) : pieces.length === 0 ? (
-          <div className="rounded-2xl border border-neutral-300/80 bg-white p-12 text-center max-w-xl mx-auto shadow-sm">
-            <Gem className="size-8 text-neutral-600 mx-auto mb-4" />
+          <div className="rounded-xl border border-neutral-300/80 bg-white p-12 text-center max-w-xl mx-auto">
+            <span className="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-amber-800 border-b border-amber-600/40 pb-1 mb-4">
+              AU · 916.6
+            </span>
             <h3 className="font-headline text-2xl text-[#2d3435] mb-2 font-normal">
               New Designs Coming Soon
             </h3>
@@ -116,16 +118,9 @@ export function FeaturedMasterpieces() {
                         e.currentTarget.src = '/images/image-01.jpg'
                       }}
                     />
-                    <div className="absolute top-6 right-6 flex flex-col items-end gap-1.5 z-10">
-                      {piece.badge && (
-                        <span className="bg-[#e4e9ea] px-3 py-1 text-[10px] tracking-widest uppercase font-medium rounded-sm">
-                          {piece.badge}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-mono font-medium tracking-wide uppercase bg-white/90 text-amber-900 border border-amber-500/30 shadow-2xs backdrop-blur-xs">
-                        <span>AU · 916.6</span>
-                        <span className="text-amber-500/50">•</span>
-                        <span>Archive</span>
+                    <div className="absolute top-4 right-4 z-10">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[9px] font-mono font-medium tracking-wider uppercase bg-white/95 text-amber-900 border border-neutral-200">
+                        AU · 916.6
                       </span>
                     </div>
                     <div className="absolute bottom-4 right-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">

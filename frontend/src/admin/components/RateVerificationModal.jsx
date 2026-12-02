@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function RateVerificationModal({
@@ -35,18 +35,13 @@ export function RateVerificationModal({
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-4 pb-3 border-b border-border/70">
-          <div className="size-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
-            <AlertTriangle className="size-5" />
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground">
-              Verify Benchmark Rate
-            </h3>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400">
-              Out of Normal Range
-            </span>
-          </div>
+        <div className="mb-4 pb-3 border-b border-border/70">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 block mb-1">
+            Out of Normal Range
+          </span>
+          <h3 className="font-serif text-lg font-semibold text-foreground">
+            Verify Benchmark Rate
+          </h3>
         </div>
 
         <div className="space-y-3 mb-6">

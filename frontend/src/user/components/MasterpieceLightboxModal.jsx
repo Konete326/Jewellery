@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-react';
+import { X, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function MasterpieceLightboxModal({
@@ -97,28 +97,26 @@ export function MasterpieceLightboxModal({
     >
       <header className="w-full px-4 sm:px-8 py-4 bg-gradient-to-b from-black/80 to-transparent flex items-center justify-between gap-4 z-20">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300 font-mono text-[10px] uppercase tracking-widest shrink-0">
-            <span>AU · 916.6</span>
-            <span className="text-amber-500/40">•</span>
-            <span>4K INSPECT</span>
-          </div>
+          <span className="hidden sm:inline-block text-amber-300 font-mono text-[10px] uppercase tracking-[0.2em] shrink-0">
+            AU · 916.6 · INSPECT
+          </span>
           <div className="min-w-0">
             <h3 className="font-serif text-sm sm:text-base font-medium truncate text-neutral-100">
               {title}
             </h3>
             <p className="text-[10px] sm:text-xs text-neutral-400 font-mono uppercase tracking-wider hidden sm:block">
-              Drag to pan · Double resolution atelier inspection
+              Drag to pan · High-resolution inspection
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <div className="flex items-center rounded-xl border border-white/15 bg-white/5 p-1 backdrop-blur-md">
+          <div className="flex items-center rounded-lg border border-white/15 bg-white/5 p-1">
             <button
               type="button"
               onClick={handleZoomOut}
               disabled={zoomLevel <= 1}
-              className="p-1.5 sm:p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-md text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer"
               title="Zoom out (-)"
             >
               <ZoomOut className="size-4" />
@@ -132,7 +130,7 @@ export function MasterpieceLightboxModal({
               type="button"
               onClick={handleZoomIn}
               disabled={zoomLevel >= 2.5}
-              className="p-1.5 sm:p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-md text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent transition-colors cursor-pointer"
               title="Zoom in (+)"
             >
               <ZoomIn className="size-4" />
@@ -141,7 +139,7 @@ export function MasterpieceLightboxModal({
             <button
               type="button"
               onClick={handleResetZoom}
-              className="p-1.5 sm:p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-md text-neutral-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="Reset 100% (0)"
             >
               <RotateCcw className="size-4" />
@@ -151,7 +149,7 @@ export function MasterpieceLightboxModal({
           <button
             type="button"
             onClick={onClose}
-            className="size-9 sm:size-10 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer shadow-xs"
+            className="size-9 sm:size-10 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
             title="Close inspection (Esc)"
           >
             <X className="size-5" />
@@ -176,13 +174,13 @@ export function MasterpieceLightboxModal({
             src={imageUrl}
             alt={title}
             draggable={false}
-            className="max-h-[80vh] max-w-[90vw] object-contain rounded-lg shadow-2xl pointer-events-none"
+            className="max-h-[80vh] max-w-[90vw] object-contain rounded-lg shadow-lg pointer-events-none"
           />
         </div>
 
         {zoomLevel === 1 && (
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none px-3.5 py-1.5 rounded-full bg-black/60 border border-white/10 text-[11px] font-mono text-neutral-300 backdrop-blur-md">
-            Click + to inspect micro gold filigree at 200% resolution
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none px-3.5 py-1.5 rounded-md bg-black/70 border border-white/10 text-[11px] font-mono text-neutral-300">
+            Click + to inspect fine gold details
           </div>
         )}
       </main>

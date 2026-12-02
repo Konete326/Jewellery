@@ -199,14 +199,9 @@ export function ReviewsPage() {
 
       <section className="relative z-10 pt-28 pb-12 px-4 sm:px-8 lg:px-12 xl:px-16 w-full">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 text-xs font-mono tracking-widest uppercase mb-4">
-            <img
-              src="/assets/logo.png"
-              alt="Khalil & Sons"
-              className="size-4 object-contain"
-            />
-            <span>Customer Reviews</span>
-          </div>
+          <span className="block text-amber-800 text-xs font-mono tracking-[0.25em] uppercase mb-3">
+            Verified Patron Testimonials
+          </span>
           <InkHeadline
             as="h1"
             by="word"
@@ -223,7 +218,7 @@ export function ReviewsPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white/70 border border-neutral-200/80 p-4 sm:p-8 lg:p-12 backdrop-blur-xs shadow-xs mb-8 w-full">
+        <div className="rounded-xl bg-white border border-neutral-200 p-4 sm:p-8 lg:p-12 mb-8 w-full">
           <CircularTestimonials
             testimonials={heroTestimonials}
             autoplay={true}

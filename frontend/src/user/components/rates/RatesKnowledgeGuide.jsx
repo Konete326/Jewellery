@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { STORE_INFO } from '@/constants/storeInfo';
 
 export function RatesKnowledgeGuide() {
@@ -28,7 +28,7 @@ export function RatesKnowledgeGuide() {
 
   return (
     <div className="w-full space-y-10 mb-16">
-      <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-10 shadow-xs">
+      <div className="rounded-xl border border-border bg-card p-6 sm:p-10">
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
           <span className="text-xs uppercase tracking-[0.25em] text-amber-800 dark:text-amber-400 font-mono font-medium">
             Gold Purity Guide
@@ -45,15 +45,12 @@ export function RatesKnowledgeGuide() {
           {guides.map((g, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-border/70 bg-background/50 p-6 flex flex-col justify-between hover:border-border transition-all"
+              className="rounded-lg border border-border bg-background p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold">
-                    {g.karat}
-                  </span>
-                  <Award className="size-4 text-amber-700 dark:text-amber-400" />
-                </div>
+                <span className="block text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold mb-2">
+                  {g.karat}
+                </span>
                 <h3 className="text-base font-medium text-foreground tracking-tight mb-2">
                   {g.title}
                 </h3>
@@ -66,26 +63,24 @@ export function RatesKnowledgeGuide() {
         </div>
       </div>
 
-      <div className="rounded-3xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-start gap-4">
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-800 dark:text-amber-300 font-semibold block mb-1">
-              Purity Testing & Advice
-            </span>
-            <h3 className="text-lg font-serif font-medium text-foreground tracking-tight mb-1">
-              Visit Our Saddar Showroom for Purity Testing
-            </h3>
-            <p className="text-xs text-muted-foreground font-light max-w-xl">
-              See our 22K and 24K gold jewellery in person, verify purity marks, and discuss custom wedding designs at our showroom in Murshid Sunaar Tower, Saddar.
-            </p>
-          </div>
+      <div className="rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-amber-800 dark:text-amber-300 font-semibold block mb-1">
+            Purity Testing & Advice
+          </span>
+          <h3 className="text-lg font-serif font-medium text-foreground tracking-tight mb-1">
+            Visit Our Saddar Showroom for Purity Testing
+          </h3>
+          <p className="text-xs text-muted-foreground font-light max-w-xl">
+            See our 22K and 24K gold jewellery in person, verify purity marks, and discuss custom wedding designs at our showroom in Murshid Sunaar Tower, Saddar.
+          </p>
         </div>
 
         <a
           href={STORE_INFO.social.googleMapsDirections}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background hover:opacity-90 text-xs uppercase tracking-wider font-semibold shrink-0 transition-opacity w-full sm:w-auto text-center"
+          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-lg bg-foreground text-background hover:bg-neutral-800 text-xs uppercase tracking-wider font-semibold shrink-0 transition-colors w-full sm:w-auto text-center"
         >
           <MapPin className="size-3.5" />
           <span>Get Showroom Directions</span>

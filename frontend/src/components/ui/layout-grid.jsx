@@ -40,7 +40,7 @@ export function LayoutGrid({ cards = [] }) {
               card.className,
               'relative overflow-hidden cursor-pointer rounded-2xl group border border-border/70 hover:border-amber-500/50 transition-colors shadow-xs',
               selected?.id === card.id
-                ? 'rounded-2xl cursor-default fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-2xl h-[75vh] max-h-[600px] z-50 flex flex-col justify-end bg-background shadow-2xl border-amber-500/40'
+                ? 'rounded-xl cursor-default fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-2xl h-[75vh] max-h-[600px] z-50 flex flex-col justify-end bg-background shadow-lg border-amber-500/40'
                 : lastSelected?.id === card.id
                 ? 'z-40 bg-card rounded-2xl h-full w-full min-h-[300px]'
                 : 'bg-card rounded-2xl h-full w-full min-h-[300px]'

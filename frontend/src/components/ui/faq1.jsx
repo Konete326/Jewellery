@@ -43,9 +43,9 @@ export default function FAQSection({
       <div className={cn("mx-auto max-w-4xl px-4 sm:px-6 lg:px-8", containerClassName)}>
         <div className="mb-10 text-center">
           {category && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 text-xs font-mono uppercase tracking-wider mb-3">
-              <span>{category}</span>
-            </div>
+            <span className="block text-xs font-mono uppercase tracking-[0.22em] text-muted-foreground mb-3">
+              {category}
+            </span>
           )}
           <h2 className="text-2xl sm:text-4xl font-serif font-light tracking-tight text-foreground mb-3">
             {title}
@@ -57,7 +57,7 @@ export default function FAQSection({
           )}
         </div>
 
-        <div className="rounded-2xl border border-border/80 bg-white dark:bg-card p-4 sm:p-8 shadow-xs">
+        <div className="rounded-xl border border-border/80 bg-white dark:bg-card p-4 sm:p-8">
           <Accordion type="single" collapsible defaultValue="item-0">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="border-border/60 last:border-b-0">

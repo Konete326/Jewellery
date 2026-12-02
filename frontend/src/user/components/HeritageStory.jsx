@@ -19,7 +19,7 @@ export function HeritageStory() {
               }}
             />
           </div>
-          <div className="absolute -bottom-8 md:-bottom-10 left-0 right-0 w-full h-44 md:h-52 bg-white p-2.5 hidden sm:block shadow-xl rounded-xl border border-neutral-200/80 overflow-hidden">
+          <div className="absolute -bottom-8 md:-bottom-10 left-0 right-0 w-full h-44 md:h-52 bg-white p-2.5 hidden sm:block shadow-sm rounded-lg border border-neutral-200 overflow-hidden">
             <img
               alt="Detailed craftsmanship of bridal gold jewelry"
               className="w-full h-full object-cover"

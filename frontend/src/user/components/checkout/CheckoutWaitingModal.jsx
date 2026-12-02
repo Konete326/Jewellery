@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, Clock, CheckCircle2, ShieldCheck, ArrowRight, ShoppingBag } from 'lucide-react';
+import { X, ArrowRight, ShoppingBag } from 'lucide-react';
 import { formatPKR } from '@/utils/pricing';
 import { Button } from '@/components/ui/button';
 
@@ -16,14 +16,17 @@ export function CheckoutWaitingModal({ isOpen, onClose, orderData }) {
   const isBankTransfer = advancePaid > 0 || orderData.paymentDetails?.transactionRef;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-lg bg-background rounded-2xl border border-border shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+    <div
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65"
+    >
+      <div className="w-full max-w-lg bg-background rounded-xl border border-border shadow-lg overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border/80 flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-800 dark:text-amber-300 font-mono text-[10px] uppercase tracking-widest">
-            <span>AU · 916.6</span>
-            <span className="text-muted-foreground/40">•</span>
-            <span>RESERVATION LOGGED</span>
-          </div>
+          <span className="text-amber-800 dark:text-amber-300 font-mono text-[10px] uppercase tracking-[0.2em]">
+            AU · 916.6 · RESERVATION LOGGED
+          </span>
           <button
             onClick={onClose}
             className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg transition-colors cursor-pointer"

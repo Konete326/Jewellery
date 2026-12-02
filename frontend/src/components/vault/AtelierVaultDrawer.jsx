@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Heart, Trash2, ShieldCheck, MessageCircle } from 'lucide-react';
+import { X, Heart, Trash2, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GoogleIcon } from '@/components/google-icon';
 import { getAuthUser, getAuthToken, loginWithGoogle, isDifferentAccount, getActiveAccountKey } from '@/lib/auth';
@@ -140,18 +140,17 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
 
   return (
     <div
-      onClick={onClose}
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md h-full bg-card border-l border-border shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-300"
+        className="relative w-full max-w-md h-full bg-card border-l border-border shadow-lg flex flex-col justify-between animate-in slide-in-from-right duration-300"
       >
         <div className="p-5 border-b border-border/80 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center">
-              <Heart className="size-4 fill-rose-500 text-rose-500" />
-            </div>
+            <Heart className="size-4 fill-rose-500 text-rose-500 shrink-0" />
             <div>
               <h3 className="font-serif text-lg font-semibold text-foreground">
                 Saved Jewellery
@@ -163,8 +162,10 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+            aria-label="Close saved jewellery drawer"
+            className="size-9 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
           >
             <X className="size-5" />
           </button>
@@ -172,18 +173,15 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
 
         {!user && (
           <div className="px-5 py-3 bg-neutral-100 dark:bg-neutral-800 border-b border-border/80 flex items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck className="size-4 text-neutral-600 dark:text-neutral-400 shrink-0" />
-              <span className="text-foreground truncate text-[11px]">
-                Sign in to save and view your favorite items
-              </span>
-            </div>
+            <span className="text-foreground truncate text-[11px] min-w-0">
+              Sign in to save and view your favorite items
+            </span>
             <Button
               size="sm"
               variant="outline"
               disabled={googleLoading}
               onClick={handleGoogleConnect}
-              className="h-7 text-[11px] px-2.5 shrink-0 cursor-pointer"
+              className="h-8 text-[11px] px-3 shrink-0 cursor-pointer"
             >
               <GoogleIcon className="size-3 mr-1.5" />
               <span>{googleLoading ? 'Signing In...' : 'Sign In'}</span>
@@ -193,7 +191,7 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
 
         {user && (
           <div className="px-5 py-2.5 bg-muted/40 border-b border-border/60 flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="size-3.5 text-emerald-600" />
+            <span className="size-1.5 rounded-full bg-emerald-600 shrink-0" />
             <span className="truncate text-[11px]">
               Account: <strong>{user.name}</strong> ({user.email})
             </span>
@@ -210,9 +208,9 @@ export function AtelierVaultDrawer({ isOpen, onClose }) {
 
           {!loading && !items.length && (
             <div className="py-20 text-center flex flex-col items-center gap-3">
-              <div className="size-14 rounded-full bg-muted/50 border border-border flex items-center justify-center text-muted-foreground">
-                <Heart className="size-6 text-muted-foreground/60" />
-              </div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-700 dark:text-amber-400">
+                AU · 916.6 · Wishlist
+              </span>
               <div>
                 <h4 className="font-serif text-base font-medium text-foreground">
                   {user ? 'Your Saved List is Empty' : 'Sign In Required'}

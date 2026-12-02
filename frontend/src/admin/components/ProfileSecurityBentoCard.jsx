@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Award, AlertCircle } from 'lucide-react';
 import { getAuthUser } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 
@@ -112,10 +112,7 @@ export function ProfileSecurityBentoCard({
       </div>
 
       <div className="pt-2 mt-3 border-t border-border/60 text-[10px] font-mono text-muted-foreground flex items-center justify-between">
-        <span className="inline-flex items-center gap-1">
-          <ShieldCheck className="size-2.5" />
-          <span>Assay Laser Standard</span>
-        </span>
+        <span>Assay Laser Standard</span>
         <span>Karachi Central Vault</span>
       </div>
     </div>

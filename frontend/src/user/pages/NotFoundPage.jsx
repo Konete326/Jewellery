@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Gem, PhoneCall, ArrowRight } from 'lucide-react';
+import { PhoneCall, ArrowRight } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/user/components/Footer';
 import { NotFoundPage as NotFoundComponent } from '@/components/ui/not-found-page';
@@ -29,25 +29,24 @@ export function NotFoundPage() {
           <span className="text-[#99794d]">404 Not Found</span>
         </nav>
 
-        <div className="w-full bg-white/80 backdrop-blur-md border border-[#e8dfd5] rounded-3xl p-6 sm:p-12 shadow-sm">
+        <div className="w-full bg-white border border-[#e8dfd5] rounded-xl p-6 sm:p-12">
           <NotFoundComponent
             title="404 — Page Not Found"
             description="The page or jewellery item you are looking for is unavailable."
-            helperText="It may have been moved or the link may be outdated. You can return to our home page or browse our jewellery gallery below."
+            helperText="It may have been moved or the link may be outdated. Return to our home page or browse our jewellery gallery below."
             backLabel="Return to Home"
             homeHref="/"
             icon={
-              <div className="relative mx-auto mb-2 flex h-24 w-24 items-center justify-center rounded-full bg-[#f6f2ec] border border-[#e5dacd] text-[#99794d] shadow-inner">
-                <Compass className="h-12 w-12 stroke-[1.25]" />
-              </div>
+              <span className="inline-block font-mono text-xs uppercase tracking-[0.25em] text-[#99794d] border-b border-[#d8c8b4] pb-1 mb-2">
+                AU · 404
+              </span>
             }
-            buttonClassName="bg-[#1a1a1a] hover:bg-[#2b2b2b] text-[#fcfbfa] font-sans font-medium px-6 py-3 rounded-full text-xs tracking-widest uppercase border border-neutral-800 shadow-md transition-all hover:scale-[1.02]"
+            buttonClassName="bg-[#1a1a1a] hover:bg-[#2b2b2b] text-[#fcfbfa] font-sans font-medium min-h-[44px] px-6 py-3 rounded-lg text-xs tracking-widest uppercase border border-neutral-800 transition-colors"
             extraActions={
               <Link
                 to="/masterpieces"
-                className="inline-flex items-center rounded-full bg-transparent px-6 py-3 font-medium text-[#1a1a1a] text-xs uppercase tracking-widest transition-all hover:bg-[#f3ede4] border border-[#d8c8b4] shadow-xs cursor-pointer"
+                className="inline-flex items-center min-h-[44px] rounded-lg bg-transparent px-6 py-3 font-medium text-[#1a1a1a] text-xs uppercase tracking-widest transition-colors hover:bg-[#f3ede4] border border-[#d8c8b4] cursor-pointer"
               >
-                <Gem className="mr-2 h-4 w-4 text-[#99794d]" />
                 Browse Masterpieces
               </Link>
             }
@@ -56,35 +55,35 @@ export function NotFoundPage() {
           <div className="mt-12 pt-8 border-t border-[#f0e8de] grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Link
               to="/rates"
-              className="group p-4 rounded-2xl bg-[#faf7f2] border border-[#eee4d7] hover:border-[#c5a880] transition-all hover:shadow-xs flex flex-col justify-between"
+              className="group p-4 rounded-lg bg-[#faf7f2] border border-[#eee4d7] hover:border-[#c5a880] transition-none flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">Sarafa Rates</span>
-                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900" />
               </div>
               <p className="text-sm font-medium text-neutral-900">Today Gold & Silver Rates</p>
-              <p className="text-xs text-neutral-500 mt-1 font-light">Certified daily market spot prices in Karachi.</p>
+              <p className="text-xs text-neutral-500 mt-1 font-light">Daily Karachi Sarafa market prices.</p>
             </Link>
 
             <Link
               to="/reviews"
-              className="group p-4 rounded-2xl bg-[#faf7f2] border border-[#eee4d7] hover:border-[#c5a880] transition-all hover:shadow-xs flex flex-col justify-between"
+              className="group p-4 rounded-lg bg-[#faf7f2] border border-[#eee4d7] hover:border-[#c5a880] transition-none flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">Testimonials</span>
-                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900" />
               </div>
               <p className="text-sm font-medium text-neutral-900">Customer Reviews</p>
-              <p className="text-xs text-neutral-500 mt-1 font-light">Verified reviews from real customers.</p>
+              <p className="text-xs text-neutral-500 mt-1 font-light">Verified reviews from our patrons.</p>
             </Link>
 
             <Link
               to="/contact"
-              className="group p-4 rounded-2xl bg-[#faf7f2] border border-[#eee4d7] hover:border-[#c5a880] transition-all hover:shadow-xs flex flex-col justify-between"
+              className="group p-4 rounded-lg bg-[#faf7f2] border border-[#eee4d7] hover:border-[#c5a880] transition-none flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-neutral-500">Showroom</span>
-                <PhoneCall className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 transition-all" />
+                <PhoneCall className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900" />
               </div>
               <p className="text-sm font-medium text-neutral-900">Contact Showroom</p>
               <p className="text-xs text-neutral-500 mt-1 font-light">Murshid Sunaar Tower, Saddar, Karachi.</p>

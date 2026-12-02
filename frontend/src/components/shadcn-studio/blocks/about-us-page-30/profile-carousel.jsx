@@ -34,7 +34,7 @@ const ProfileCarousel = () => {
   const goNext = () => setIndex(prev => (prev + 1) % FOUNDER_SLIDES.length)
 
   return (
-    <div className='relative h-full min-h-[480px] lg:min-h-full overflow-hidden rounded-3xl bg-neutral-900 border border-border/80 shadow-md'>
+    <div className='relative h-full min-h-[480px] lg:min-h-full overflow-hidden rounded-xl bg-neutral-900 border border-border/80 shadow-sm'>
       {FOUNDER_SLIDES.map((slide, i) => (
         <div
           key={slide.src}

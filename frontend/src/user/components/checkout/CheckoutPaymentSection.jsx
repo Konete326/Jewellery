@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Building2, MapPin, ShieldCheck, Banknote } from 'lucide-react';
+import { Copy, Check, MapPin } from 'lucide-react';
 import { formatPKR } from '@/utils/pricing';
 import { BankLogo } from '@/components/BankLogo';
 import { toast } from 'sonner';
@@ -109,7 +109,7 @@ export function CheckoutPaymentSection({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl border border-border bg-card shadow-xs space-y-4">
+      <div className="p-5 rounded-xl border border-border bg-card space-y-4">
         <h3 className="font-serif text-base font-semibold text-foreground">Settlement Method</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -121,17 +121,17 @@ export function CheckoutPaymentSection({
                 setDepositAmount(String(minAdvanceRequired));
               }
             }}
-            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+            className={`p-4 rounded-lg border text-left transition-none cursor-pointer flex flex-col justify-between ${
               paymentMode === 'Bank Transfer'
-                ? 'border-amber-500/80 bg-amber-500/5 ring-1 ring-amber-500/40'
-                : 'border-border/80 bg-muted/10 hover:bg-muted/20'
+                ? 'border-amber-600 bg-amber-500/5'
+                : 'border-border bg-muted/10 hover:bg-muted/30'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <span className="font-serif text-sm font-semibold text-foreground">
                 Advance Bank Transfer
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">
                 Lock Rate
               </span>
             </div>
@@ -147,17 +147,17 @@ export function CheckoutPaymentSection({
               setDepositAmount('0');
               setTransactionRef('');
             }}
-            className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+            className={`p-4 rounded-lg border text-left transition-none cursor-pointer flex flex-col justify-between ${
               paymentMode === 'Showroom Payment'
-                ? 'border-amber-500/80 bg-amber-500/5 ring-1 ring-amber-500/40'
-                : 'border-border/80 bg-muted/10 hover:bg-muted/20'
+                ? 'border-amber-600 bg-amber-500/5'
+                : 'border-border bg-muted/10 hover:bg-muted/30'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <span className="font-serif text-sm font-semibold text-foreground">
                 Pay at Showroom
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-border bg-muted/50 text-muted-foreground">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                 Showroom Visit
               </span>
             </div>

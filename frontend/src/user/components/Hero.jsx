@@ -12,15 +12,14 @@ export function Hero({ onExploreClick }) {
           className="w-full h-full object-cover"
           src="/images/banner.jpg"
         />
-        <div className="absolute inset-0 bg-stone-900/40 backdrop-brightness-95"></div>
+        <div className="absolute inset-0 bg-stone-900/45"></div>
         <NeuralNoise
-          opacity={0.35}
+          opacity={0.25}
           speed={0.0008}
           position="absolute"
           className="absolute inset-0 size-full pointer-events-none"
           zIndex={1}
         />
-        <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-amber-500/15 blur-[120px] rounded-full pointer-events-none" />
       </div>
       <div className="relative z-10 max-w-3xl pt-8 sm:pt-14 md:pt-20">
         <span className="tracking-[0.2em] uppercase text-[10px] sm:text-xs text-white/90 mb-3 sm:mb-4 block font-medium font-mono">

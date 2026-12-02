@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Landmark, Copy, Check, ShieldCheck, Zap, MessageCircle } from 'lucide-react';
+import { X, Landmark, Copy, Check, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BankBadge } from '@/components/bank-badge';
 import { fetchActivePaymentAccounts } from '@/api/paymentAccountsApi';
@@ -57,7 +57,7 @@ export function BankSettlementModal({ isOpen, onClose }) {
         className="absolute inset-0 bg-black/60 backdrop-blur-xs cursor-default w-full h-full border-0 p-0 focus-visible:outline-none"
         tabIndex={-1}
       />
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl border border-border bg-card p-6 sm:p-8 shadow-lg animate-in fade-in zoom-in-95 duration-150">
         <button
           type="button"
           aria-label="Close"
@@ -67,31 +67,29 @@ export function BankSettlementModal({ isOpen, onClose }) {
           <X className="size-4" />
         </button>
 
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/70">
-          <div className="size-10 rounded-full border border-border bg-muted/40 flex items-center justify-center text-foreground shrink-0">
-            <Landmark className="size-5" />
-          </div>
+        <div className="flex items-start gap-3 mb-6 pb-4 border-b border-border/70">
+          <Landmark className="size-5 text-amber-800 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-serif text-lg sm:text-xl font-semibold text-foreground tracking-tight">
-                Bank Accounts & Instant Settlement
-              </h3>
-            </div>
+            <h3 className="font-serif text-lg sm:text-xl font-semibold text-foreground tracking-tight">
+              Bank Accounts &amp; Settlement
+            </h3>
             <p className="text-xs text-muted-foreground font-light">
-              Official verified accounts for custom bridal jewellery orders and bullion advances
+              Verified accounts for custom bridal jewellery orders and gold advances
             </p>
           </div>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-xs font-mono text-muted-foreground animate-pulse">
+          <div className="py-12 text-center text-xs font-mono text-muted-foreground">
             Loading verified accounts...
           </div>
         ) : accounts.length === 0 ? (
           <div className="py-10 text-center space-y-2">
-            <ShieldCheck className="size-8 mx-auto text-muted-foreground/60" />
+            <span className="inline-block text-[10px] font-mono uppercase tracking-[0.22em] text-amber-800 border-b border-amber-600/40 pb-1">
+              AU · 916.6
+            </span>
             <p className="text-xs font-mono text-muted-foreground">
-              Direct accounts available via WhatsApp concierge.
+              Direct accounts available via WhatsApp.
             </p>
           </div>
         ) : (
@@ -99,7 +97,7 @@ export function BankSettlementModal({ isOpen, onClose }) {
             {accounts.map((acc) => (
               <div
                 key={acc._id || acc.id}
-                className="p-5 rounded-2xl border border-border/80 bg-background/60 shadow-xs"
+                className="p-5 rounded-lg border border-border bg-background"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -114,9 +112,8 @@ export function BankSettlementModal({ isOpen, onClose }) {
 
                   <div className="flex items-center gap-2">
                     {acc.isInstantSettlement && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                        <Zap className="size-2.5" />
-                        <span>Instant Settlement</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
+                        Instant
                       </span>
                     )}
                     <button

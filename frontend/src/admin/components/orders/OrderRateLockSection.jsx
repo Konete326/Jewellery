@@ -29,12 +29,12 @@ export function OrderRateLockSection({ order }) {
         </span>
 
         {isLocked ? (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-amber-600/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono border border-amber-600/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold tabular-nums">
             <CheckCircle2 className="size-3" />
             <span>Rate Locked at PKR {snapshotRate.toLocaleString()} / tola</span>
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-border bg-muted/40 text-muted-foreground font-medium">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono border border-border bg-muted/40 text-muted-foreground font-medium">
             <ShieldAlert className="size-3 text-amber-600" />
             <span>Floating Market Rate</span>
           </span>

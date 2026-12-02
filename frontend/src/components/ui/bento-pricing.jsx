@@ -3,7 +3,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { CheckIcon, SparklesIcon } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 
 function FilledCheck() {
 	return (
@@ -63,28 +63,14 @@ export function BentoPricing() {
 			<div
 				className={cn(
 					'bg-background border-foreground/10 relative w-full overflow-hidden rounded-xl border',
-					'supports-[backdrop-filter]:bg-background/10 backdrop-blur',
 					'lg:col-span-5'
 				)}
 			>
-				<div className="pointer-events-none absolute top-0 left-1/2 -mt-2 -ml-20 h-full w-full [mask-image:linear-gradient(white,transparent)]">
-					<div className="from-foreground/5 to-foreground/2 absolute inset-0 bg-gradient-to-r [mask-image:radial-gradient(farthest-side_at_top,white,transparent)]">
-						<div
-							aria-hidden="true"
-							className={cn(
-								'absolute inset-0 size-full mix-blend-overlay',
-								'bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px)]',
-								'bg-[size:24px]'
-							)}
-						/>
-					</div>
-				</div>
 				<div className="flex items-center gap-3 p-4 relative z-10">
 					<Badge variant="secondary">CREATORS SPECIAL</Badge>
-					<Badge variant="outline" className="hidden lg:flex items-center gap-1">
-						<SparklesIcon className="size-3" />
-						<span>Most Recommended</span>
-					</Badge>
+					<span className="hidden lg:inline-block text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+						Recommended
+					</span>
 					<div className="ml-auto">
 						<Button size="sm">Subscribe</Button>
 					</div>
